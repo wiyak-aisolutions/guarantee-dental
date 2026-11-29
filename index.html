@@ -37,7 +37,7 @@ html,body{background:#FFFFFF;margin:0}
   --fs-small:14px;
   /* space (8pt) */
   --s1:8px; --s2:12px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
-  --section:clamp(72px,7vw + 24px,120px);
+  --section:clamp(64px,4vw + 40px,96px);
   --radius:16px; --radius-sm:12px; --radius-lg:20px;
   --wrap:min(1160px,calc(100% - 48px));
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -57,6 +57,7 @@ p{margin:0;text-wrap:pretty}
 .gold{color:var(--gold-display)}
 .eyebrow{display:inline-block;font-size:var(--fs-small);line-height:1.5;font-weight:700;color:var(--gold-text)}
 html[lang="en"] .eyebrow{letter-spacing:.02em}
+html[lang="en"] body{line-height:1.65}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);height:52px;padding:0 28px;border-radius:var(--radius-sm);font:600 16px/1 var(--font);cursor:pointer;border:0;white-space:nowrap;transition:background .25s,box-shadow .25s,color .25s,transform .25s var(--ease)}
@@ -82,7 +83,7 @@ html[lang="en"] .eyebrow{letter-spacing:.02em}
 .nav .btn b{font-weight:700;letter-spacing:.02em}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:min(100svh,820px);display:flex;align-items:center;padding:120px 0 var(--s8);isolation:isolate;overflow:hidden}
+.hero{position:relative;padding:136px 0 var(--s7);isolation:isolate;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
 .hero h1{font-size:var(--fs-display);line-height:1.35;letter-spacing:-.01em;margin:var(--s3) 0 var(--s4)}
 html[lang="en"] .hero h1{line-height:1.15;letter-spacing:-.025em}
@@ -112,17 +113,17 @@ html[lang="en"] .hero h1{line-height:1.15;letter-spacing:-.025em}
 /* ---------- sections ---------- */
 section{position:relative}
 .sec{padding:var(--section) 0}
-.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin-bottom:var(--s6);max-width:720px}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);margin-bottom:var(--s5);max-width:720px}
 .sec-head>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
 .sec-head h2,.promise h2{font-size:var(--fs-h2);line-height:1.4;letter-spacing:-.005em}
 html[lang="en"] .sec-head h2,html[lang="en"] .promise h2{line-height:1.2;letter-spacing:-.02em}
-.sec-head p{font-size:17px;line-height:1.8;color:var(--muted);max-width:36em}
+.sec-head p{font-size:17px;line-height:1.8;color:var(--muted);max-width:40em}
 
 /* promise */
 .promise{text-align:center;background:var(--sand)}
 .promise h2{max-width:20em;margin:var(--s2) auto var(--s3)}
-.promise .sub{font-size:var(--fs-lead);color:var(--muted);max-width:34em;margin:0 auto}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s7);text-align:start}
+.promise .sub{font-size:var(--fs-lead);color:var(--muted);max-width:34em;margin:0 auto;text-wrap:balance}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s6);text-align:start}
 .pillar{padding:var(--s5) var(--s4);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-card)}
 .pillar h3{font-size:var(--fs-h3);line-height:1.5;margin:0 0 var(--s1)}
 .pillar p{font-size:15.5px;line-height:1.8;color:var(--muted)}
@@ -145,7 +146,7 @@ html[dir="rtl"] .svc:hover b svg{transform:scaleX(-1) translateX(4px)}
 .results{background:var(--sand)}
 .res-grid{display:grid;grid-template-columns:1fr 280px;gap:var(--s5);align-items:start}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
-.thumb{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#111;opacity:.55;transition:opacity .25s,box-shadow .25s}
+.thumb{position:relative;aspect-ratio:3/2;border-radius:10px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#EAE2D5;opacity:.55;transition:opacity .25s,box-shadow .25s}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb:hover{opacity:.85}
 .thumb[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--sand),0 0 0 4px var(--gold)}
@@ -153,13 +154,14 @@ html[dir="rtl"] .svc:hover b svg{transform:scaleX(-1) translateX(4px)}
 .res-note strong{color:var(--ink);font-weight:700}
 
 /* doctors */
-.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
-.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);display:flex;flex-direction:column;transition:border-color .25s}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px var(--s4);display:grid;grid-template-columns:44px 1fr;column-gap:var(--s3);align-items:center;align-content:center;transition:border-color .25s}
 .doc:hover{border-color:var(--line-strong)}
-.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-weight:700;font-size:18px;line-height:1;color:var(--gold-text);margin-bottom:var(--s4)}
-.doc h3{font-size:17px;line-height:1.5;margin:0 0 2px}
+.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-weight:700;font-size:18px;line-height:1;color:var(--gold-text);grid-row:1 / span 3;align-self:start}
+.doc h3{font-size:17px;line-height:1.5;margin:0}
+.doc p,.doc em{grid-column:2}
 .doc p{color:var(--muted);font-size:var(--fs-small);line-height:1.7}
-.doc em{display:block;font-style:normal;color:var(--gold-text);font-weight:600;font-size:13.5px;line-height:1.6;margin-top:var(--s1)}
+.doc em{display:block;font-style:normal;color:var(--gold-text);font-weight:600;font-size:13.5px;line-height:1.6;margin-top:4px}
 .doc.lead-doc{border-color:var(--gold)}
 
 /* reviews */
@@ -174,7 +176,7 @@ html[dir="rtl"] .svc:hover b svg{transform:scaleX(-1) translateX(4px)}
 
 /* booking */
 .book{background:var(--surface)}
-.book-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--s4);margin-bottom:var(--s4);align-items:stretch}
+.book-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s4);align-items:stretch}
 .bform{border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--s5);background:var(--surface);position:relative;box-shadow:var(--shadow-card)}
 .bform h3{font-size:24px;line-height:1.45;margin:0 0 4px}
 .bform .hint{max-width:40em;color:var(--muted);margin:0 0 var(--s4);font-size:15.5px;line-height:1.7}
@@ -217,22 +219,22 @@ html[dir="ltr"] .f input[type="tel"]{text-align:left}
 .done p{color:var(--muted);max-width:30em;margin:0 auto}
 .done dl{display:inline-grid;grid-template-columns:auto auto;gap:var(--s1) var(--s4);margin:var(--s4) auto var(--s5);padding:var(--s3) var(--s4);border-radius:var(--radius-sm);background:var(--sand);text-align:start;font-size:15px}
 .done dt{color:var(--muted)}.done dd{margin:0;color:var(--ink);font-weight:600}
-.hot2{border-radius:var(--radius-lg);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);background:var(--navy);color:#fff}
-.hot2 h3{color:#fff;font-size:22px;line-height:1.5}
-.hot2 p{color:#B7BEC7;margin:4px 0 0;font-size:15px}
-.hot2 a.num{font-weight:700;color:#E3B567;font-size:clamp(52px,4vw + 16px,76px);letter-spacing:.01em;line-height:1;font-variant-numeric:lining-nums;margin-block:auto}
-.hot2 ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
-.hot2 li{display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px;color:#B7BEC7}
-.hot2 li span:last-child{color:#fff;font-weight:600;letter-spacing:.02em}
+.side{display:flex;flex-direction:column;gap:var(--s3)}
+.hot2{border-radius:var(--radius-lg);padding:var(--s4) var(--s5);display:flex;align-items:center;justify-content:space-between;gap:var(--s4);background:var(--navy);color:#fff}
+.hot2 h3{color:#fff;font-size:18px;line-height:1.5;max-width:12em}
+.hot2 p{color:#B7BEC7;margin:2px 0 0;font-size:14px}
+.hot2 a.num{font-weight:700;color:#E3B567;font-size:44px;letter-spacing:.01em;line-height:1;font-variant-numeric:lining-nums}
 
 /* branches */
-.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
-.br{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4);display:flex;flex-direction:column;background:var(--surface);box-shadow:var(--shadow-card)}
-.br h3{font-size:var(--fs-h3);line-height:1.5;margin:0 0 var(--s1)}
-.br address{font-style:normal;color:var(--muted);font-size:15px;line-height:1.8;flex:1}
-.br .row{display:flex;gap:var(--s1);margin-top:var(--s4)}
-.br .btn{height:44px;padding:0 14px;font-size:15px;flex:1}
-.br .tel{direction:ltr;letter-spacing:.02em}
+.branches{display:flex;flex-direction:column;gap:var(--s3);flex:1}
+.br{flex:1;border:1px solid var(--line);border-radius:var(--radius);padding:20px var(--s4);display:flex;flex-direction:column;justify-content:center;background:var(--surface)}
+.br h3{font-size:17px;line-height:1.5;margin:0 0 2px}
+.br address{font-style:normal;color:var(--muted);font-size:14.5px;line-height:1.7}
+.br .row{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s2)}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--gold-text);border-radius:6px}
+.lnk:hover{color:var(--gold-btn-hover);text-decoration:underline;text-underline-offset:4px}
+.lnk svg{width:16px;height:16px;flex:none}
+.lnk.tel span{direction:ltr;letter-spacing:.02em}
 
 /* footer */
 footer.site{background:var(--navy);color:#B7BEC7;padding:var(--s6) 0 var(--s5)}
@@ -249,11 +251,11 @@ footer.site img{height:72px;width:auto}
 
 /* ---------- tablet ---------- */
 @media (max-width:1080px){
-  .hero{min-height:0;padding:120px 0 var(--s7)}
+  .hero{padding:112px 0 var(--s6)}
   .hero-grid{grid-template-columns:1fr;gap:var(--s6)}
   .hero-visual{max-width:none}
-  .svc-grid,.revs,.branches{grid-template-columns:1fr 1fr}
-  .docs{grid-template-columns:repeat(3,1fr)}
+  .svc-grid,.revs{grid-template-columns:1fr 1fr}
+  .docs{grid-template-columns:1fr 1fr}
   .res-grid{grid-template-columns:1fr}
   .book-grid{grid-template-columns:1fr}
   .thumbs{grid-template-columns:repeat(6,1fr)}
@@ -266,7 +268,7 @@ footer.site img{height:72px;width:auto}
   .nav .wrap{height:64px}
   .brand img{height:38px}
   .nav .btn{display:none}
-  .hero{padding:96px 0 var(--s6)}
+  .hero{padding:88px 0 var(--s5)}
   .hero h1{margin:var(--s2) 0 var(--s3)}
   .lead{margin-bottom:var(--s4)}
   .ctas .btn{flex:1 1 100%}
@@ -280,16 +282,15 @@ footer.site img{height:72px;width:auto}
   .sec-head p{font-size:16px}
   .pillars{grid-template-columns:1fr;margin-top:var(--s5);gap:var(--s2)}
   .pillar{padding:var(--s4)}
-  .svc-grid,.revs,.branches,.docs{grid-template-columns:1fr}
+  .svc-grid,.revs,.docs{grid-template-columns:1fr}
   .docs{gap:var(--s1)}
-  .doc{display:grid;grid-template-columns:44px 1fr;column-gap:var(--s3);align-items:center;padding:var(--s3)}
-  .doc .mono{margin:0;grid-row:1 / span 3;align-self:start}
-  .doc p,.doc em{grid-column:2}
+  .doc{padding:var(--s3)}
   .thumbs{grid-template-columns:repeat(3,1fr);gap:var(--s1)}
   .bform{padding:var(--s4) var(--s3)}
   .bform h3{font-size:22px}
   .fields{grid-template-columns:1fr;gap:var(--s3)}
   .hot2{padding:var(--s4)}
+  .hot2 a.num{font-size:38px}
   .bform .send .btn{width:100%}
   .callbar{display:flex;position:fixed;z-index:60;inset:auto 16px calc(16px + env(safe-area-inset-bottom)) 16px}
   .callbar .btn{flex:1;height:52px;box-shadow:0 10px 30px -10px rgba(11,31,58,.45)}
@@ -324,7 +325,7 @@ footer.site img{height:72px;width:auto}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow rv" data-en="Implant &amp; Cosmetic Dentistry · Cairo">مراكز جرانتي لزراعة وتجميل الأسنان</span>
-      <h1 class="rv" style="--d:.1s"><span data-en="A smile designed for you,">ابتسامة تُصمَّم لك،</span><span class="l2 gold shine" data-en="a guarantee that stays.">وضمانٌ يبقى معك.</span></h1>
+      <h1 class="rv" style="--d:.1s"><span data-en="A smile designed for you,">ابتسامة تُصمَّم لك،</span><span class="gold" data-en="a guarantee that stays.">وضمانٌ يبقى معك.</span></h1>
       <p class="lead rv" style="--d:.2s" data-en="Implants and smile design by specialist consultants, with a <strong>lifetime guarantee on dental implants and prosthetics</strong>. Three centres across Greater Cairo.">زراعة وتجميل الأسنان على يد استشاريين متخصصين، مع <strong>ضمان مدى الحياة على زراعة الأسنان والتركيبات</strong>. ثلاثة مراكز في القاهرة الكبرى.</p>
       <div class="ctas rv" style="--d:.3s">
         <a class="btn btn-gold" href="#booking" data-en="Book a consultation">احجز استشارتك</a>
@@ -379,17 +380,18 @@ footer.site img{height:72px;width:auto}
         <a class="svc" href="#book"><b><span data-en="Cosmetic fillings">الحشو التجميلي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Tooth-coloured repairs for front teeth.">بلون السن الطبيعي للأسنان الأمامية.</small></a>
       </article>
       <article class="svc-col rv" style="--d:.1s">
-        <header><h3 data-en="Implants &amp; prosthetics">الزراعة والتركيبات</h3></header>
+        <header><h3 data-en="Implants &amp; treatment">الزراعة والعلاج</h3></header>
         <a class="svc" href="#book"><b><span data-en="Dental implants">زراعة الأسنان</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Strong roots, natural look, lifetime guarantee.">جذور قوية ومظهر طبيعي، بضمان مدى الحياة.</small></a>
         <a class="svc" href="#book"><b><span data-en="Crowns &amp; prosthetics">التيجان والتركيبات</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Fixed and removable, guaranteed for life.">ثابتة ومتحركة، مضمونة مدى الحياة.</small></a>
         <a class="svc" href="#book"><b><span data-en="Root canal treatment">علاج العصب</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Saving the natural tooth with an endodontist.">إنقاذ السن الطبيعي مع أخصائي الجذور.</small></a>
+        <a class="svc" href="#book"><b><span data-en="Gum treatment">علاج اللثة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Healthy gums, stable smile.">لثة صحية وابتسامة مستقرة.</small></a>
       </article>
       <article class="svc-col rv" style="--d:.2s">
         <header><h3 data-en="Care">الرعاية</h3></header>
         <a class="svc" href="#book"><b><span data-en="Orthodontics">تقويم الأسنان</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="The right braces for your case.">أحدث أنواع التقويم المناسبة لحالتك.</small></a>
-        <a class="svc" href="#book"><b><span data-en="Gum treatment">علاج اللثة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Healthy gums, stable smile.">لثة صحية وابتسامة مستقرة.</small></a>
         <a class="svc" href="#book"><b><span data-en="Children’s dentistry">أسنان الأطفال</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="A calm, safe space for little ones.">بيئة مريحة وآمنة للصغار.</small></a>
-        <a class="svc" href="#book"><b><span data-en="Cleaning &amp; check-up">التنظيف والكشف</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Where every good plan begins.">حيث تبدأ كل خطة علاج.</small></a>
+        <a class="svc" href="#book"><b><span data-en="Cleaning">تنظيف الأسنان</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Removing tartar for healthier gums.">إزالة الجير للثة أصح.</small></a>
+        <a class="svc" href="#book"><b><span data-en="Check-up &amp; consultation">كشف واستشارة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b><small data-en="Where every treatment plan begins.">حيث تبدأ كل خطة علاج.</small></a>
       </article>
     </div>
   </div>
@@ -404,20 +406,20 @@ footer.site img{height:72px;width:auto}
     <div class="res-grid">
       <div class="rv">
         <div class="ba" id="galBA" style="--p:50%">
-          <img id="galB" loading="lazy" decoding="async" src="assets/ba-1-11-before.webp" alt="قبل العلاج" width="900" height="600">
-          <img id="galA" class="after" loading="lazy" decoding="async" src="assets/ba-1-11-after.webp" alt="بعد العلاج" width="900" height="600">
+          <img id="galB" src="assets/ba-1-11-before.webp" alt="قبل العلاج" width="900" height="600">
+          <img id="galA" class="after" src="assets/ba-1-11-after.webp" alt="بعد العلاج" width="900" height="600">
           <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
           <input type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد">
         </div>
       </div>
       <div class="rv" style="--d:.15s">
         <div class="thumbs" id="thumbs">
-          <button class="thumb" type="button" aria-pressed="true" data-k="1-11" aria-label="حالة 1"><img src="assets/ba-1-11-after.webp" alt="" loading="lazy" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="2" aria-label="حالة 2"><img src="assets/ba-2-after.webp" alt="" loading="lazy" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="5-6" aria-label="حالة 3"><img src="assets/ba-5-6-after.webp" alt="" loading="lazy" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="3-7" aria-label="حالة 4"><img src="assets/ba-3-7-after.webp" alt="" loading="lazy" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="7-3" aria-label="حالة 5"><img src="assets/ba-7-3-after.webp" alt="" loading="lazy" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="0" aria-label="حالة 6"><img src="assets/ba-0-after.webp" alt="" loading="lazy" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="true" data-k="1-11" aria-label="حالة 1"><img src="assets/ba-1-11-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="2" aria-label="حالة 2"><img src="assets/ba-2-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="5-6" aria-label="حالة 3"><img src="assets/ba-5-6-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="3-7" aria-label="حالة 4"><img src="assets/ba-3-7-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="7-3" aria-label="حالة 5"><img src="assets/ba-7-3-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="0" aria-label="حالة 6"><img src="assets/ba-0-after.webp" alt="" decoding="async" width="900" height="600"></button>
         </div>
         <p class="res-note" data-en="<strong>Every case is different.</strong> Your doctor will explain what suits your teeth at your first visit."><strong>كل حالة مختلفة.</strong> يشرح لك الطبيب ما يناسب أسنانك في الزيارة الأولى.</p>
       </div>
@@ -507,8 +509,8 @@ footer.site img{height:72px;width:auto}
               </select>
               <span class="err" data-ar-err="اختر الخدمة، أو «كشف واستشارة» لو مش متأكد." data-en-err="Choose a treatment, or “Check-up” if unsure."></span></div>
             <div class="f"><label for="bDate"><span data-en="Preferred day">اليوم المناسب</span> <i>*</i></label>
-              <input id="bDate" name="date" type="date" required>
-              <span class="err" data-ar-err="اختر يوم من النهارده لحد 60 يوم قدام." data-en-err="Pick a day from today up to 60 days ahead."></span></div>
+              <select id="bDate" name="date" required><option value="" disabled selected data-en="Choose a day">اختر اليوم</option></select>
+              <span class="err" data-ar-err="اختر اليوم المناسب لك." data-en-err="Please choose a day."></span></div>
             <div class="f"><span class="lbl" data-en="Preferred time">الوقت المناسب</span>
               <div class="times" role="radiogroup">
                 <input type="radio" name="time" id="t1" value="صباحًا" checked><label for="t1" data-en="Morning">صباحًا</label>
@@ -531,23 +533,20 @@ footer.site img{height:72px;width:auto}
           <div><button class="btn btn-ghost" type="button" id="again" data-en="New request">طلب جديد</button></div>
         </div>
       </div>
-      <aside class="hot2 rv" style="--d:.1s">
-        <div><h3 data-en="Prefer to talk? One number for all centres.">تفضّل تتكلم معانا؟ رقم واحد لكل الفروع.</h3><p data-en="Hotline">الخط الساخن</p></div>
-        <a class="num gold shine" href="tel:15723">15723</a>
-        <ul>
-          <li><span data-en="Nasr City">مدينة نصر</span><span dir="ltr">01050800530</span></li>
-          <li><span data-en="New Cairo">القاهرة الجديدة</span><span dir="ltr">01050509111</span></li>
-          <li><span data-en="Sheikh Zayed">الشيخ زايد</span><span dir="ltr">01050800532</span></li>
-        </ul>
-      </aside>
-    </div>
-    <div class="branches">
-      <article class="br rv"><h3 data-en="Nasr City">مدينة نصر</h3><address data-en="Delta Towers, Tower 4, 5th floor, Clinic 501, El-Nasr Road">طريق النصر، أبراج دلتا، برج 4، الدور الخامس، عيادة 501</address>
-        <div class="row"><a class="btn btn-gold tel" href="tel:+201050800530">01050800530</a><a class="btn btn-ghost" href="https://maps.app.goo.gl/dxHmkJurYytyUZR68" target="_blank" rel="noopener" data-en="Directions">الاتجاهات</a></div></article>
-      <article class="br rv" style="--d:.1s"><h3 data-en="New Cairo">القاهرة الجديدة</h3><address data-en="164 North 90th Street, next to Shefa Hospital">164 شارع التسعين الشمالي، بجوار مستشفى شفا</address>
-        <div class="row"><a class="btn btn-gold tel" href="tel:+201050509111">01050509111</a><a class="btn btn-ghost" href="https://maps.app.goo.gl/HS6h1tKwG7zWcB7DA" target="_blank" rel="noopener" data-en="Directions">الاتجاهات</a></div></article>
-      <article class="br rv" style="--d:.2s"><h3 data-en="Sheikh Zayed">الشيخ زايد</h3><address data-en="Centrada Plaza Mall, Building B1, 1st floor, Unit 134A, Juhayna Square, opposite Nile University">ميدان جهينة، مول سنترادا بلازا أمام جامعة النيل، مبنى B1، الدور الأول، وحدة 134A</address>
-        <div class="row"><a class="btn btn-gold tel" href="tel:+201050800532">01050800532</a><a class="btn btn-ghost" href="https://maps.app.goo.gl/bguZjo31B2idFygf7" target="_blank" rel="noopener" data-en="Directions">الاتجاهات</a></div></article>
+      <div class="side">
+        <aside class="hot2">
+          <div><h3 data-en="Prefer to talk? One number for all centres.">تفضّل تتكلم معانا؟ رقم واحد لكل الفروع.</h3><p data-en="Hotline">الخط الساخن</p></div>
+          <a class="num" href="tel:15723">15723</a>
+        </aside>
+        <div class="branches">
+          <article class="br"><h3 data-en="Nasr City">مدينة نصر</h3><address data-en="Delta Towers, Tower 4, 5th floor, Clinic 501, El-Nasr Road">طريق النصر، أبراج دلتا، برج 4، الدور الخامس، عيادة 501</address>
+            <div class="row"><a class="lnk tel" href="tel:+201050800530"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>01050800530</span></a><a class="lnk" href="https://maps.app.goo.gl/dxHmkJurYytyUZR68" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Directions">الاتجاهات</span></a></div></article>
+          <article class="br"><h3 data-en="New Cairo">القاهرة الجديدة</h3><address data-en="164 North 90th Street, next to Shefa Hospital">164 شارع التسعين الشمالي، بجوار مستشفى شفا</address>
+            <div class="row"><a class="lnk tel" href="tel:+201050509111"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>01050509111</span></a><a class="lnk" href="https://maps.app.goo.gl/HS6h1tKwG7zWcB7DA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Directions">الاتجاهات</span></a></div></article>
+          <article class="br"><h3 data-en="Sheikh Zayed">الشيخ زايد</h3><address data-en="Centrada Plaza Mall, Building B1, 1st floor, Unit 134A, Juhayna Square, opposite Nile University">ميدان جهينة، مول سنترادا بلازا أمام جامعة النيل، مبنى B1، الدور الأول، وحدة 134A</address>
+            <div class="row"><a class="lnk tel" href="tel:+201050800532"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>01050800532</span></a><a class="lnk" href="https://maps.app.goo.gl/bguZjo31B2idFygf7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Directions">الاتجاهات</span></a></div></article>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -620,7 +619,16 @@ footer.site img{height:72px;width:auto}
   phs.forEach(function(n){n.placeholder=n.dataset.ph});
   var dateIn=document.getElementById('bDate');
   function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-  var today=new Date();dateIn.min=iso(today);var mx=new Date();mx.setDate(mx.getDate()+60);dateIn.max=iso(mx);
+  function fillDays(){
+    var en=document.documentElement.lang==='en',keep=dateIn.value,first=dateIn.options[0];
+    dateIn.innerHTML='';dateIn.appendChild(first);
+    for(var i=0;i<21;i++){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);
+      var t=d.toLocaleDateString(en?'en-GB':'ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+      if(i===0)t=(en?'Today · ':'النهارده · ')+t;else if(i===1)t=(en?'Tomorrow · ':'بكره · ')+t;
+      var o=document.createElement('option');o.value=iso(d);o.textContent=t;dateIn.appendChild(o)}
+    dateIn.value=keep;if(!keep)first.selected=true;
+  }
+  fillDays();
   function digits(v){return String(v).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/\D/g,'')}
   function normPhone(v){var d=digits(v);if(d.indexOf('0020')===0)d=d.slice(4);else if(d.indexOf('20')===0&&d.length===12)d=d.slice(2);if(d.length===10&&d[0]==='1')d='0'+d;return d}
   function showErr(f){var e=f.querySelector('.err');if(e)e.textContent=lang==='en'?e.dataset.enErr:e.dataset.arErr}
@@ -628,7 +636,6 @@ footer.site img{height:72px;width:auto}
     var f=el.closest('.f'),v=el.value.trim(),ok=true;
     if(el.name==='name')ok=v.length>=2&&v.length<=60;
     else if(el.name==='phone')ok=/^01[0125]\d{8}$/.test(normPhone(v));
-    else if(el.name==='date')ok=!!v&&v>=dateIn.min&&v<=dateIn.max;
     else ok=!!v;
     f.classList.toggle('bad',!ok);if(!ok)showErr(f);return ok;
   }
@@ -682,6 +689,7 @@ footer.site img{height:72px;width:auto}
     nodes.forEach(function(n){n.innerHTML=en?n.dataset.en:n.dataset.ar});
     btn.textContent=en?'عربي':'EN';
     phs.forEach(function(n){n.placeholder=en?n.dataset.enPh:n.dataset.ph});
+    fillDays();
     document.querySelectorAll('.f.bad').forEach(function(f){showErr(f)});
     if(lastBooking)renderDone(lastBooking);
     try{localStorage.setItem('gdc-lang',l)}catch(e){}
