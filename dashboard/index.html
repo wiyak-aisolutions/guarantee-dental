@@ -2811,6 +2811,7 @@ html[data-theme] .btn,html[data-theme] .nav button,html[data-theme] input,html[d
 <div class="card" style="margin-bottom:16px"><div class="card-head"><h2 data-i18n="finTitle">ملخص الحسابات</h2><div class="seg" role="tablist"><button type="button" data-fin="today" data-i18n="finToday">اليوم</button><button type="button" data-fin="week" class="on" data-i18n="finWeek">الأسبوع</button><button type="button" data-fin="month" data-i18n="finMonth">الشهر</button><button type="button" data-fin="all" data-i18n="finAll">الكل</button></div></div><div class="card-body"><div class="fin-kpis" id="finKpis"></div><div class="fin-note" id="finRange"></div></div></div>
 <div class="card" style="margin-bottom:16px"><div class="card-head"><h2 data-i18n="finBranchTitle">الدخل والإشغال لكل فرع</h2></div><div class="table-wrap"><table class="table"><thead><tr><th data-i18n="navBranches">الفرع</th><th data-i18n="colBookings">الحجوزات</th><th data-i18n="colArrivedShort">حضروا</th><th data-i18n="colCollected">المحصّل</th><th data-i18n="colNet">الصافي</th><th data-i18n="colExpected">المتوقع</th><th data-i18n="colOccupancy">الإشغال</th></tr></thead><tbody id="finBranches"></tbody></table></div></div>
 <div class="bottom-grid"><div class="card"><div class="card-head"><h2 data-i18n="revByService">الدخل حسب الخدمة</h2></div><div class="card-body" id="finServices"></div></div><div class="card"><div class="card-head"><h2 data-i18n="revByDoctor">الدخل حسب الدكتور</h2></div><div class="card-body" id="finDoctors"></div></div><div class="card"><div class="card-head"><h2 data-i18n="finByPayment">الدخل حسب طريقة الدفع</h2></div><div class="card-body" id="finPay"></div></div></div>
+<div class="card" id="priceCard" style="margin-top:16px" hidden><div class="card-head"><h2 data-i18n="pricesTitle">الخدمات والأسعار</h2><small data-i18n="pricesSub">السعر وتكلفة الخامات لكل خدمة. اضغط تعديل لتغييرهم.</small></div><div class="table-wrap"><table class="table"><thead><tr><th data-i18n="colService">الخدمة</th><th data-i18n="colMinutes">المدة</th><th data-i18n="colPrice">السعر</th><th data-i18n="colMaterials">تكلفة الخامات</th><th></th></tr></thead><tbody id="priceRows"></tbody></table></div></div>
 </section>
 
 <section id="reports" class="section" hidden>
@@ -2956,7 +2957,7 @@ const I18N = {
   finCollected:"المحصّل (حضروا)", finExpected:"المتوقع (مؤكد وبانتظار)", finAvg:"متوسط قيمة الزيارة", finOccupancy:"نسبة الإشغال", finOccSub:"ساعات محجوزة من ساعات العمل", finVisits:"زيارة", finRange:"الفترة", finNote:"الأسعار الافتراضية من قائمة الخدمات، والمبلغ الفعلي يُسجَّل عند تأكيد الحضور.", finTotal:"الإجمالي",
   waReminder:"تذكير واتساب", remSent:"تم الإرسال، بانتظار الرد", remConfirmed:"أكّد المريض", remCancelled:"ألغى المريض عبر واتساب", fbLbl:"تقييم المريض", fb3:"ممتاز", fb2:"جيد", fb1:"يحتاج تحسينًا",
   fuNone:"لا توجد متابعة", fuDays:"بعد {n} أيام", fuWeek:"بعد أسبوع", fuTwoWeeks:"بعد أسبوعين", fuMonth:"بعد شهر", fuPickDate:"تاريخ محدد", fuNeeded:"هل تحتاج متابعة؟", fuDateLbl:"تاريخ المتابعة", fuNoteLbl:"سبب المتابعة", fuNotePh:"مثال: حشو مؤقت، ثم تركيب الحشو النهائي", fuDateMissing:"اختر تاريخ المتابعة", materialsCost:"تكلفة الخامات", netLbl:"الصافي", toastAttendedFu:"تم تأكيد الحضور، المتابعة {d}", followupLbl:"المتابعة", fuPending:"بانتظار", fuDone:"تمت", fuCancelled:"ملغاة", fuBooked:"تم حجزها", fuMarkDone:"تمت المتابعة", fuCancel:"إلغاء المتابعة", qfFollowup:"متابعات مستحقة", invalidFollowup:"تاريخ المتابعة يجب أن يكون بعد اليوم",
-  colNet:"الصافي", finMaterials:"خامات", finNet:"الصافي بعد الخامات", finNetSub:"المحصّل ناقص تكلفة الخامات", colCollected:"المحصّل", colExpected:"المتوقع", colOccupancy:"الإشغال", amountLbl:"المبلغ", defaultPrice:"سعر الخدمة الافتراضي", recordedAmount:"مبلغ مسجّل", nextUp:"التالي", noFinData:"لا توجد حجوزات في هذه الفترة",
+  pricesTitle:"الخدمات والأسعار", pricesSub:"السعر وتكلفة الخامات لكل خدمة. اضغط تعديل لتغييرهم.", colMinutes:"المدة", colPrice:"السعر", colMaterials:"تكلفة الخامات", minShort:"دقيقة", priceNone:"لم يحدد", priceSaved:"تم حفظ الأسعار", priceSaveErr:"تعذر الحفظ. جرّب تاني.", colNet:"الصافي", finMaterials:"خامات", finNet:"الصافي بعد الخامات", finNetSub:"المحصّل ناقص تكلفة الخامات", colCollected:"المحصّل", colExpected:"المتوقع", colOccupancy:"الإشغال", amountLbl:"المبلغ", defaultPrice:"سعر الخدمة الافتراضي", recordedAmount:"مبلغ مسجّل", nextUp:"التالي", noFinData:"لا توجد حجوزات في هذه الفترة",
   btnAddLead:"ليد جديد", newLeadTitle:"ليد جديد", fieldLeadName:"اسم العميل", fieldCampaign:"الحملة (اختياري)", fieldAgent:"الموظف المسؤول (اختياري)", optionalService:"الخدمة المطلوبة (اختياري)", saveLead:"حفظ الليد", toastLeadSaved:"تم إضافة الليد", toastDupLead:"يوجد ليد مفتوح بنفس الرقم",
   rescheduleBtn:"إعادة جدولة", rescheduleTitle:"إعادة جدولة حجز", saveReschedule:"تأكيد الموعد الجديد", toastRescheduled:"تمت إعادة الجدولة",
   viewList:"قائمة", viewAgenda:"جدول اليوم", agendaEmpty:"لا يوجد أطباء يعملون في هذا اليوم",
@@ -3027,7 +3028,7 @@ const I18N = {
   finCollected:"Collected (attended)", finExpected:"Expected (confirmed & pending)", finAvg:"Average visit value", finOccupancy:"Occupancy", finOccSub:"booked hours of working hours", finVisits:"visits", finRange:"Period", finNote:"Default prices come from the service list; the actual amount is the one recorded when attendance is confirmed.", finTotal:"Total",
   waReminder:"WhatsApp reminder", remSent:"Sent, awaiting reply", remConfirmed:"Patient confirmed ✅", remCancelled:"Patient cancelled on WhatsApp", fbLbl:"Patient feedback", fb3:"Excellent", fb2:"Good", fb1:"Needs improvement",
   fuNone:"No follow-up", fuDays:"In {n} days", fuWeek:"In a week", fuTwoWeeks:"In two weeks", fuMonth:"In a month", fuPickDate:"Pick a date", fuNeeded:"Follow-up needed?", fuDateLbl:"Follow-up date", fuNoteLbl:"Follow-up reason", fuNotePh:"e.g. temporary filling, place the final filling", fuDateMissing:"Pick the follow-up date", materialsCost:"Material cost", netLbl:"Net", toastAttendedFu:"Attendance confirmed, follow-up {d}", followupLbl:"Follow-up", fuPending:"Pending", fuDone:"Done", fuCancelled:"Cancelled", fuBooked:"Booked", fuMarkDone:"Follow-up done", fuCancel:"Cancel follow-up", qfFollowup:"Follow-ups due", invalidFollowup:"The follow-up date must be after today",
-  colNet:"Net", finMaterials:"materials", finNet:"Net after materials", finNetSub:"Collected minus material costs", colCollected:"Collected", colExpected:"Expected", colOccupancy:"Occupancy", amountLbl:"Amount", defaultPrice:"Default service price", recordedAmount:"Recorded amount", nextUp:"Next", noFinData:"No bookings in this period",
+  pricesTitle:"Services and prices", pricesSub:"Price and material cost for each service. Press Edit to change them.", colMinutes:"Duration", colPrice:"Price", colMaterials:"Material cost", minShort:"min", priceNone:"Not set", priceSaved:"Prices saved", priceSaveErr:"Could not save. Try again.", colNet:"Net", finMaterials:"materials", finNet:"Net after materials", finNetSub:"Collected minus material costs", colCollected:"Collected", colExpected:"Expected", colOccupancy:"Occupancy", amountLbl:"Amount", defaultPrice:"Default service price", recordedAmount:"Recorded amount", nextUp:"Next", noFinData:"No bookings in this period",
   btnAddLead:"New lead", newLeadTitle:"New lead", fieldLeadName:"Customer name", fieldCampaign:"Campaign (optional)", fieldAgent:"Responsible agent (optional)", optionalService:"Requested service (optional)", saveLead:"Save lead", toastLeadSaved:"Lead added", toastDupLead:"An open lead with this number already exists",
   rescheduleBtn:"Reschedule", rescheduleTitle:"Reschedule booking", saveReschedule:"Confirm new time", toastRescheduled:"Booking rescheduled",
   viewList:"List", viewAgenda:"Day schedule", agendaEmpty:"No doctors are working that day",
@@ -3622,7 +3623,7 @@ function renderReports(){
 function renderActivity(){
   const list=D.activity.map((a,i)=>[a,i]).sort((x,y)=>String(y[0].time||'').localeCompare(String(x[0].time||''))||y[1]-x[1]).map(x=>x[0]).slice(0,100);
   $("#activityCount").textContent=list.length;
-  $("#activityList").innerHTML=list.map(a=>`<div class="audit-item"><span class="kpi-ico blue"><svg><use href="#i-history"/></svg></span><div><b>${escHtml(a.action)}</b><br><span>${escHtml(a.details)}</span><br><small>${escHtml(a.time)} · ${t('by')} ${escHtml(a.actor||'—')}</small></div></div>`).join('')||`<div class="panel-empty"><svg><use href="#i-history"/></svg>${t('noActivity')}</div>`;
+  $("#activityList").innerHTML=list.map(a=>`<div class="audit-item"><span class="kpi-ico blue"><svg><use href="#i-history"/></svg></span><div><b>${escHtml(a.action)}</b><br><span>${escHtml(String(a.details||'').replace(/\s—\s/g,' · '))}</span><br><small>${escHtml(a.time)} · ${t('by')} ${escHtml(a.actor||'—')}</small></div></div>`).join('')||`<div class="panel-empty"><svg><use href="#i-history"/></svg>${t('noActivity')}</div>`;
 }
 const U_PERMS=[['appointments','navAppointments'],['leads','navLeads'],['doctors','navDoctors'],['branches','navBranches'],['patients','navPatients'],['finance','navFinance'],['reports','navReports'],['activity','navActivity'],['attendance','permAttendance']];
 function renderUsers(){
@@ -3736,8 +3737,35 @@ function showSection(id){
   window.scrollTo(0,0); const mn=document.querySelector('.main'); if(mn) mn.scrollTop=0; document.documentElement.scrollTop=0; document.body.scrollTop=0;
   if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
 }
+function renderPrices(){
+  const card=$("#priceCard"); if(!card) return; const admin=!!P().admin; card.hidden=!admin; if(!admin) return;
+  const num=v=>(v===''||v===null||v===undefined)?t('priceNone'):money(v);
+  $("#priceRows").innerHTML=(D.services||[]).map((sv,i)=>`<tr><td><b>${escHtml(sv.service)}</b></td><td>${escHtml(String(sv.minutes||''))} ${t('minShort')}</td><td>${escHtml(num(sv.price))}</td><td>${escHtml(num(sv.materials))}</td><td><button type="button" class="btn" data-price-edit="${i}">${t('uEdit')}</button></td></tr>`).join('')||`<tr><td colspan="5">${t('noData')}</td></tr>`;
+}
+function openPriceEditor(i){
+  const sv=(D.services||[])[i]; if(!sv||!P().admin) return;
+  const v=x=>(x===null||x===undefined)?'':escHtml(String(x));
+  openModal(sv.service,`<form id="prForm"><div class="fgrid">
+    <div class="fld"><label>${t('colPrice')} (${t('currency')})</label><input id="prPrice" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="${v(sv.price)}" placeholder="0"></div>
+    <div class="fld"><label>${t('colMaterials')} (${t('currency')})</label><input id="prMat" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="${v(sv.materials)}" placeholder="0"></div>
+    <div class="fld"><label>${t('colMinutes')} (${t('minShort')})</label><input id="prMin" type="number" min="5" max="600" step="5" inputmode="numeric" required value="${v(sv.minutes||30)}"></div>
+  </div><div class="login-error" id="prErr" hidden></div><button type="submit" class="btn primary auth-submit" id="prSave"><svg><use href="#i-check"/></svg><span>${t('uSave')}</span></button></form>`);
+  $("#prForm").addEventListener('submit',async e=>{
+    e.preventDefault(); const btn=$("#prSave"); if(btn.disabled) return; const err=$("#prErr"); err.hidden=true;
+    const price=$("#prPrice").value.trim(), materials=$("#prMat").value.trim(), minutes=$("#prMin").value.trim();
+    if((price!==''&&Number(price)<0)||(materials!==''&&Number(materials)<0)||!(Number(minutes)>=5&&Number(minutes)<=600)){ err.hidden=false; err.textContent=t('fillAll'); return; }
+    btn.disabled=true;
+    try{
+      const d=await act('service_update',{service:sv.service,price,materials,minutes});
+      if(d&&d.ok){ toast(t('priceSaved')); closeModal(); await loadData(); return; }
+      err.hidden=false; err.textContent=d&&d.code===403?t('toastForbidden'):t('priceSaveErr');
+    }catch(ex){ if(ex&&ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('priceSaveErr'); } }
+    btn.disabled=false;
+  });
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-price-edit]'); if(b) openPriceEditor(Number(b.dataset.priceEdit)); });
 function renderAll(){
-  renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
+  renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderPrices(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
   const u=D.user||getUser(); if($("#roleChip")&&u) $("#roleChip").textContent=u.role||'—';
 }
 function openDrawer(){ $(".sidebar").classList.add("open"); $("#drawerBackdrop").classList.add("show"); }
