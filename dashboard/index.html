@@ -2249,6 +2249,35 @@ html.gl-pill .nav button.active{background:var(--sel)!important;box-shadow:inset
 html.gl-pill[dir="ltr"] .nav button.active{box-shadow:inset 3px 0 0 var(--blue)!important}
 html.gl-pill .m-bottomnav button.active{background:var(--sel)!important}
 </style>
+<style id="login-motion">
+/* Login screen only: calm moving background + living logo. Colours follow the ERP blue. No motion if the device asks for less. */
+html[data-theme] .login-screen{background:
+  radial-gradient(circle at 1px 1px,rgba(15,108,189,.10) 1px,transparent 1.5px) 0 0/22px 22px,
+  linear-gradient(165deg,#F7FAFD 0%,#EAF2FA 55%,#DCEAF7 100%)!important;overflow-x:hidden}
+html[data-theme="dark"] .login-screen{background:
+  radial-gradient(circle at 1px 1px,rgba(120,180,240,.09) 1px,transparent 1.5px) 0 0/22px 22px,
+  linear-gradient(165deg,#0E1722 0%,#101D2C 55%,#0B2440 100%)!important}
+html[data-theme] .login-screen::before,html[data-theme] .login-screen::after{display:block!important;content:"";position:fixed;border-radius:50%;filter:blur(64px);pointer-events:none;z-index:0;will-change:transform}
+html[data-theme] .login-screen::before{width:540px;height:540px;inset-block-start:-180px;inset-inline-end:-140px;background:radial-gradient(circle,rgba(15,108,189,.34),rgba(15,108,189,0) 70%);animation:lgDriftA 22s ease-in-out infinite alternate}
+html[data-theme] .login-screen::after{width:600px;height:600px;inset-block-end:-220px;inset-inline-start:-180px;background:radial-gradient(circle,rgba(56,168,214,.30),rgba(56,168,214,0) 70%);animation:lgDriftB 28s ease-in-out infinite alternate}
+html[data-theme="dark"] .login-screen::before{background:radial-gradient(circle,rgba(15,108,189,.50),rgba(15,108,189,0) 70%)}
+html[data-theme="dark"] .login-screen::after{background:radial-gradient(circle,rgba(56,168,214,.28),rgba(56,168,214,0) 70%)}
+@keyframes lgDriftA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-90px,110px,0) scale(1.18)}}
+@keyframes lgDriftB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(110px,-90px,0) scale(1.12)}}
+html[data-theme] .login-stack .login-card{box-shadow:0 1px 2px rgba(16,42,67,.06),0 18px 44px rgba(15,74,130,.14)!important;animation:lgRise .55s cubic-bezier(.2,.7,.2,1) both!important}
+html[data-theme="dark"] .login-stack .login-card{box-shadow:0 18px 44px rgba(0,0,0,.5)!important}
+html[data-theme] .login-lang,html[data-theme] .login-links{animation:lgRise .55s cubic-bezier(.2,.7,.2,1) .12s both}
+@keyframes lgRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html[data-theme] .login-logo{position:relative;animation:lgFloat 5.5s ease-in-out infinite}
+html[data-theme] .login-logo::before,html[data-theme] .login-logo::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid rgba(15,108,189,.45);opacity:0;pointer-events:none;animation:lgRing 3.6s ease-out infinite}
+html[data-theme] .login-logo::after{animation-delay:1.8s}
+@keyframes lgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lgRing{0%{opacity:.55;transform:scale(.98)}70%,100%{opacity:0;transform:scale(1.16)}}
+@media (max-width:600px){html[data-theme] .login-screen::before{width:360px;height:360px}html[data-theme] .login-screen::after{width:400px;height:400px}}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] .login-screen::before,html[data-theme] .login-screen::after,html[data-theme] .login-logo,html[data-theme] .login-logo::before,html[data-theme] .login-logo::after,html[data-theme] .login-stack .login-card,html[data-theme] .login-lang,html[data-theme] .login-links{animation:none!important}
+}
+</style>
 
 </head>
 <body>
