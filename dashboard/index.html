@@ -2834,6 +2834,41 @@ html[data-theme="dark"] #pipe .pipe-chip:hover{background:var(--hover)!important
 }
 /* v58: the page refreshes itself every minute, so the manual sync buttons are gone */
 html[data-theme] #refresh,html[data-theme] #mSyncBtn{display:none!important}
+/* ===== v59: quieter stat tables on phone, patients as one line, finance summary as one panel ===== */
+html[data-theme] .fin-kpis{gap:0!important;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+html[data-theme] .fin-kpis .fin-kpi{background:transparent!important;border:0!important;border-inline-start:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 10px!important}
+html[data-theme] .fin-kpis .fin-kpi:first-child{border-inline-start:0!important}
+html[data-theme] .fin-kpis .fin-kpi.hl{background:var(--blue-soft)!important}
+html[data-theme] .fin-kpis .fin-kpi.hl,html[data-theme] .fin-kpis .fin-kpi.hl *{color:var(--ink)!important}
+html[data-theme] .fin-kpis .fin-kpi.hl b{color:var(--hero)!important}
+html[data-theme] .fin-kpis .fin-kpi small{font-weight:700!important;color:var(--muted)!important}
+@media (max-width:860px){
+  html[data-theme] .fin-kpis .fin-kpi{padding:12px 8px!important}
+  html[data-theme] .fin-kpis .fin-kpi:nth-child(odd){border-inline-start:0!important}
+  html[data-theme] .fin-kpis .fin-kpi:nth-child(n+3){border-top:1px solid var(--line)!important}
+  html[data-theme] .fin-kpis .fin-kpi b{font-size:21px!important}
+
+  html[data-theme] #branchesTable tr,html[data-theme] #finBranches tr,html[data-theme] #repSources tr,html[data-theme] #repCampaigns tr,html[data-theme] #priceRows tr{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 8px!important;padding:12px!important}
+  html[data-theme] #branchesTable td,html[data-theme] #finBranches td,html[data-theme] #repSources td,html[data-theme] #repCampaigns td,html[data-theme] #priceRows td{border:0!important;padding:0!important;gap:0!important;font-size:15px!important;font-weight:700!important;font-family:var(--head)}
+  html[data-theme] #branchesTable td::before,html[data-theme] #finBranches td::before,html[data-theme] #repSources td::before,html[data-theme] #repCampaigns td::before,html[data-theme] #priceRows td::before{font-family:var(--font);font-size:12px!important;font-weight:600!important}
+  html[data-theme] #branchesTable td:first-child,html[data-theme] #finBranches td:first-child,html[data-theme] #repSources td:first-child,html[data-theme] #repCampaigns td:first-child,html[data-theme] #priceRows td:first-child{grid-column:1/-1!important;justify-content:flex-start!important;text-align:start!important;font-family:var(--head);font-size:16px!important;color:var(--ink)!important;padding-bottom:8px!important;border-bottom:1px solid var(--line)!important}
+  html[data-theme] #priceRows td:last-child{grid-column:1/-1!important}
+
+  html[data-theme] #patientsTable{padding:10px!important;gap:8px!important}
+  html[data-theme] #patientsTable tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name next" "phone visits";gap:2px 12px!important;padding:11px 12px!important;align-items:center}
+  html[data-theme] #patientsTable td{display:block!important;border:0!important;padding:0!important;text-align:start!important;font-size:13px!important;min-width:0;overflow-wrap:anywhere}
+  html[data-theme] #patientsTable td::before{display:none!important}
+  html[data-theme] #patientsTable td[colspan]{grid-column:1/-1!important;text-align:center!important}
+  html[data-theme] #patientsTable td:nth-child(1){grid-area:name}
+  html[data-theme] #patientsTable td:nth-child(1) b{font-size:15px!important}
+  html[data-theme] #patientsTable td:nth-child(2){grid-area:phone;color:var(--muted);text-align:end!important}
+  html[dir="ltr"] #patientsTable td:nth-child(2){text-align:start!important}
+  html[data-theme] #patientsTable td:nth-child(3){grid-area:visits;justify-self:end;color:var(--muted)}
+  html[data-theme] #patientsTable td:nth-child(3)::before{display:inline!important;content:attr(data-label) " "!important;font-size:12.5px!important;font-weight:400!important}
+  html[data-theme] #patientsTable td:nth-child(7){grid-area:next;justify-self:end;font-weight:700}
+  html[data-theme] #patientsTable td:nth-child(7)::before{display:inline!important;content:attr(data-label) " "!important;font-size:12.5px!important;font-weight:400!important;color:var(--muted)!important}
+  html[data-theme] #patientsTable td:nth-child(4),html[data-theme] #patientsTable td:nth-child(5),html[data-theme] #patientsTable td:nth-child(6){display:none!important}
+}
 </style>
 
 </head>
