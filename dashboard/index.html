@@ -2492,6 +2492,35 @@ html[data-theme="light"]{--ink:#2A1F1B;--muted:#62524A}
 html[data-theme] .kpi-top span:first-child,html[data-theme] .card-head h2{font-weight:600!important}
 html[data-theme] .greet{font-weight:500!important}
 @media (max-width:720px){html[data-theme] .kpis .kpi:not(:nth-child(2)) .num{font-size:22px!important}html[data-theme] .kpis .kpi:nth-child(2) .num{font-size:28px!important}html[data-theme] .title h1{font-size:20px!important}}
+/* ===== very soft palette everywhere (light): muted caramel instead of deep brown, pastel status tints ===== */
+html[data-theme="light"]{
+  --blue:#9C7A58; --gold:#9C7A58; --hero:#A9845F; --hero-hover:#957250; --blue-light:#C2A585; --blue-soft:#F5EEE4; --gold-soft:#F5EEE4; --gold-border:#E4D5C1;
+  --pink:#8C735D; --line:#E8DFD2; --line-soft:#F0EAE0;
+  --success-bg:#ECF3E8; --success-ink:#557A4B; --warning-bg:#F8F0DE; --warning-ink:#8A6A2E; --danger-bg:#F6E7E3; --danger-ink:#A05A4C;
+  --sel:#F3EBDF; --sel-ink:#6E5236}
+/* headline card: soft caramel glass */
+html[data-theme="light"] .kpis .kpi:nth-child(2){background:radial-gradient(120% 90% at 0% 0%,rgba(255,246,232,.55),transparent 55%),linear-gradient(135deg,#C9AA87 0%,#B08D69 55%,#9A7856 100%)!important;box-shadow:0 20px 44px -26px rgba(122,92,62,.55),inset 0 1px 0 rgba(255,248,236,.7)!important;border-color:rgba(255,246,232,.5)!important}
+/* card icons: pastel tiles with a soft raised feel */
+html[data-theme="light"] .kpi .kpi-ico[class]{box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 10px -6px rgba(122,92,62,.35)!important}
+html[data-theme="light"] .kpi .kpi-ico[class]::before{display:none}
+html[data-theme="light"] .kpi .kpi-ico[class] svg{filter:none!important}
+html[data-theme="light"] .kpi .kpi-ico.blue{background:linear-gradient(160deg,#F7EFE4,#EADBC7)!important}
+html[data-theme="light"] .kpi .kpi-ico.blue svg{color:#8C6A48!important;stroke:#8C6A48!important}
+html[data-theme="light"] .kpi .kpi-ico.green{background:linear-gradient(160deg,#F0F6EC,#DDEAD6)!important}
+html[data-theme="light"] .kpi .kpi-ico.green svg{color:#5E8254!important;stroke:#5E8254!important}
+html[data-theme="light"] .kpi .kpi-ico.amber{background:linear-gradient(160deg,#FBF4E6,#F0E2C4)!important}
+html[data-theme="light"] .kpi .kpi-ico.amber svg{color:#97773A!important;stroke:#97773A!important}
+html[data-theme="light"] .kpi .kpi-ico.red{background:linear-gradient(160deg,#F9EEEB,#EFD9D3)!important}
+html[data-theme="light"] .kpi .kpi-ico.red svg{color:#A6604F!important;stroke:#A6604F!important}
+html[data-theme="light"] .kpis .kpi:nth-child(2) .kpi-ico[class]{background:linear-gradient(155deg,rgba(255,255,255,.45),rgba(255,255,255,.18))!important}
+html[data-theme="light"] .kpis .kpi:nth-child(2) .kpi-ico[class] svg{color:#FFFFFF!important;stroke:#FFFFFF!important}
+/* sign-in panel: soft caramel instead of dark brown */
+html[data-theme="light"] .login-hero{background:radial-gradient(120% 120% at 100% 0%,rgba(255,246,232,.35),transparent 55%),linear-gradient(160deg,#B9976F,#9E7C59 55%,#8A6A4A)!important}
+html[data-theme="light"] .login-hero .lh-text div,html[data-theme="light"] .login-hero .lh-clock span{color:#FBF2E4!important}
+html[data-theme="light"] .login-screen{--hero:#A9845F;--hero-hover:#957250}
+html[data-theme="light"] .kpi .kpi-ico.pink{background:linear-gradient(160deg,#F7EFE4,#EADBC7)!important}
+html[data-theme="light"] .kpi .kpi-ico.pink svg{color:#8C6A48!important;stroke:#8C6A48!important}
+html[data-theme="light"] .bar-col.today .bar-fill{background:linear-gradient(180deg,#C2A585,#A9845F)!important}
 </style>
 
 </head>
@@ -3266,8 +3295,25 @@ function detectNew(){
 function pushNotif(n){
   if(notifItems.some(x=>x.id===n.id)) return;
   notifItems.unshift({...n,read:false}); notifItems=notifItems.slice(0,30);
-  toast(n.text);
+  toast(n.text); alertNew(n);
 }
+// Sound + vibration + system notification for a new booking or lead (one chime per refresh, however many arrive).
+let audioCtx=null, lastChime=0;
+function unlockAudio(){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch(e){} }
+function chime(){
+  if(!audioCtx||Date.now()-lastChime<1500) return; lastChime=Date.now();
+  try{ const t0=audioCtx.currentTime; [[880,0],[1318.5,.16]].forEach(([f,d])=>{ const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t0+d); g.gain.exponentialRampToValueAtTime(0.18,t0+d+.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+d+.45); o.connect(g).connect(audioCtx.destination); o.start(t0+d); o.stop(t0+d+.5); }); }catch(e){}
+}
+function alertNew(n){
+  chime(); try{ if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)) navigator.vibrate([120,60,120]); }catch(e){}
+  if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden) return;
+  const opts={body:n.text,icon:'assets/logo-192.jpg',badge:'assets/logo-192.jpg',tag:n.id,lang:LANG,dir:LANG==='ar'?'rtl':'ltr',vibrate:[120,60,120],data:{section:n.section}};
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r=>r.showNotification('Guarantee Dental Center',opts)).catch(()=>{});
+  else try{ new Notification('Guarantee Dental Center',opts); }catch(e){}
+}
+// First tap inside the dashboard: unlock sound and ask once for notification permission (browsers allow it only after a tap).
+document.addEventListener('pointerdown',()=>{ if($("#appRoot").hidden) return; unlockAudio(); try{ if('Notification' in window&&Notification.permission==='default'&&!localStorage.getItem('gdc-notif-asked')){ localStorage.setItem('gdc-notif-asked','1'); Notification.requestPermission().catch(()=>{}); } }catch(e){} },{passive:true});
+if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.type==='open-section'&&SECTIONS.includes(e.data.section)) showSection(e.data.section); });
 // Number on the installed app icon = bookings waiting for confirmation (only where the browser supports app badges).
 function updateAppBadge(){
   try{
@@ -4120,7 +4166,7 @@ if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   });
 }
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(SECTIONS.includes(h)&&h!==currentSection&&!$("#appRoot").hidden) showSection(h); });
-setInterval(()=>{ if(!document.hidden&&getToken()&&!$("#appRoot").hidden&&!$("#modal").classList.contains('open')) loadData(false); },REFRESH_MS);
+setInterval(()=>{ if(getToken()&&!$("#appRoot").hidden&&!$("#modal").classList.contains('open')) loadData(false); },REFRESH_MS); // keeps checking in a background tab so new bookings still ring
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&getToken()&&!$("#appRoot").hidden&&lastSync&&Date.now()-lastSync>30000) loadData(false); });
 
 /* ========================= AUTH ========================= */

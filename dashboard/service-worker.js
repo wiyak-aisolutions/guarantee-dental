@@ -1,4 +1,4 @@
-const CACHE_NAME = "gdc-dashboard-v48";
+const CACHE_NAME = "gdc-dashboard-v50";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -43,4 +43,15 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() => caches.match(event.request))
   );
+});
+
+// Tapping a notification opens (or focuses) the dashboard on the right page.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const section = (event.notification.data && event.notification.data.section) || "home";
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) { if (c.url.includes("/dashboard/")) { await c.focus(); c.postMessage({ type: "open-section", section }); return; } }
+    await self.clients.openWindow("./#" + section);
+  })());
 });
