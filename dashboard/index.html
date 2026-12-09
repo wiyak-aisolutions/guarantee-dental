@@ -2332,24 +2332,19 @@ html[data-theme] .login-links{margin-top:14px}
 html[data-theme] .login-links a{background:#FFFFFF!important;border:1px solid #E1D3BD!important;border-radius:9px!important;color:#2A1D10!important;font-weight:600!important;font-size:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;transition:border-color .15s ease,background-color .15s ease!important}
 html[data-theme] .login-links a:hover{border-color:#9A7B55!important;background:#FBF6EE!important}
 html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .login-lang{background:#221910!important;border-color:#3A2B1B!important;color:#F0E4D2!important}
-/* wide screens: panel and form side by side as one sheet in the middle */
+/* wide screens: one centred column, the brown panel sits on top of the form */
 @media (min-width:940px){
-  html[data-theme] .login-stack{width:min(940px,100%)!important;display:grid!important;grid-template-columns:1fr 430px;grid-template-areas:"lang lang" "hero card" "links links"}
-  html[data-theme] .login-stack .login-lang{grid-area:lang;justify-self:end}
-  html[data-theme] .login-stack .login-links{grid-area:links;grid-template-columns:repeat(4,1fr)}
-  .login-hero{grid-area:hero;padding:40px 38px;gap:0;justify-content:space-between;border-radius:0;border-start-start-radius:18px;border-end-start-radius:18px;min-height:560px}
-  html[data-theme] .login-stack .login-card{grid-area:card;border-radius:0!important;border-start-end-radius:18px!important;border-end-end-radius:18px!important;border-top:1px solid #E1D3BD!important;border-inline-start:0!important;padding:38px 36px 24px!important;display:flex;flex-direction:column;justify-content:center}
-  html[data-theme="dark"] .login-stack .login-card{border-top-color:#3A2B1B!important}
+  html[data-theme] .login-stack{width:min(480px,100%)!important}
+  .login-hero{padding:26px 30px 24px;gap:14px}
   .lh-mid{display:block}
-  .lh-mid .lh-kicker{display:block;font-size:17px;animation:lgUp .55s .1s both}
-  .lh-title{font-size:36px;line-height:1.3;margin-top:6px;animation:lgUp .55s .16s both}
-  .lh-sub{display:block;margin-top:12px;font-size:17px;font-weight:500;color:#EAD7B9;animation:lgUp .55s .22s both}
+  .lh-mid .lh-kicker{display:block;font-size:15px;animation:lgUp .55s .1s both}
+  .lh-title{font-size:26px;margin-top:2px;animation:lgUp .55s .16s both}
+  .lh-sub{display:block;margin-top:4px;font-size:15px;font-weight:500;color:#EAD7B9;animation:lgUp .55s .22s both}
   .lh-branches{display:flex;flex-wrap:wrap;gap:8px}
-  .lh-branches span{border:1px solid rgba(234,215,185,.55);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:600;color:#F6EAD6;animation:lgUp .5s both}
+  .lh-branches span{border:1px solid rgba(234,215,185,.55);border-radius:99px;padding:6px 13px;font-size:13.5px;font-weight:600;color:#F6EAD6;animation:lgUp .5s both}
   .lh-branches span:nth-child(1){animation-delay:.3s}.lh-branches span:nth-child(2){animation-delay:.37s}.lh-branches span:nth-child(3){animation-delay:.44s}
-  .lh-top-k{display:none}
-  .login-hero::before{width:380px;height:380px;inset-inline-end:-130px;inset-block-end:-150px}
-  .login-hero::after{width:580px;height:580px;inset-inline-end:-230px;inset-block-end:-250px}
+  html[data-theme] .login-stack .login-card{padding:30px 34px 22px!important}
+  html[data-theme] .login-stack .login-links{grid-template-columns:repeat(4,1fr)}
 }
 @keyframes lgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
