@@ -2270,8 +2270,8 @@ html.gl-pill .m-bottomnav button.active{background:var(--sel)!important}
 html[data-theme] .login-screen{--hero:#8A5A2B;--hero-hover:#74491F;background:#F6EEE1!important;overflow-x:hidden;overflow-y:auto!important;padding:24px 16px}
 html[data-theme="dark"] .login-screen{background:#17110B!important}
 html[data-theme] .login-screen::before,html[data-theme] .login-screen::after{display:block!important;content:"";position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:none!important;filter:none!important;border:1.5px solid rgba(154,107,53,.30);will-change:transform}
-html[data-theme] .login-screen::before{width:70vmax;height:70vmax;inset-block-start:-34vmax;inset-inline-end:-22vmax;box-shadow:0 0 0 7vmax rgba(154,107,53,.05),0 0 0 7.1vmax rgba(154,107,53,.22);animation:lgOrbitA 38s ease-in-out infinite alternate}
-html[data-theme] .login-screen::after{width:56vmax;height:56vmax;inset-block-end:-30vmax;inset-inline-start:-18vmax;box-shadow:0 0 0 6vmax rgba(154,107,53,.05),0 0 0 6.1vmax rgba(154,107,53,.2);animation:lgOrbitB 46s ease-in-out infinite alternate}
+html[data-theme] .login-screen::before{width:70vmax;height:70vmax;inset-block-start:-34vmax;inset-inline-end:-22vmax;outline:1.5px solid rgba(154,107,53,.18);outline-offset:6vmax;animation:lgOrbitA 38s ease-in-out infinite alternate}
+html[data-theme] .login-screen::after{width:56vmax;height:56vmax;inset-block-end:-30vmax;inset-inline-start:-18vmax;outline:1.5px solid rgba(154,107,53,.16);outline-offset:5vmax;animation:lgOrbitB 46s ease-in-out infinite alternate}
 html[data-theme="dark"] .login-screen::before,html[data-theme="dark"] .login-screen::after{border-color:rgba(214,176,122,.22)}
 @keyframes lgOrbitA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-5vmax,6vmax,0) scale(1.08)}}
 @keyframes lgOrbitB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-4vmax,0) scale(1.1)}}
@@ -2280,7 +2280,15 @@ html[data-theme] .login-stack{position:relative;z-index:1;margin:auto!important;
 html[data-theme] .login-stack .login-lang{order:-1;align-self:flex-end;margin-bottom:12px;border-radius:9px!important;background:#FFFFFF!important;border:1px solid #E1D3BD!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-theme] .login-stack .login-lang .lang-btn{font-weight:600;color:#4A3A28}
 /* brown panel */
-.login-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px 24px;background:#5B3E22;color:#FFFFFF;border-radius:16px 16px 0 0}
+.login-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px 24px;color:#FFFFFF;border-radius:16px 16px 0 0;
+  background:
+    radial-gradient(120% 90% at 100% 0%,rgba(214,168,108,.55) 0%,rgba(214,168,108,0) 55%),
+    radial-gradient(90% 80% at 0% 100%,rgba(30,18,8,.55) 0%,rgba(30,18,8,0) 60%),
+    linear-gradient(160deg,#7A5230 0%,#5B3E22 48%,#3E2914 100%);
+  box-shadow:inset 0 1px 0 rgba(255,236,206,.22)}
+.login-hero>.lh-grain{position:absolute;inset:0;z-index:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.login-hero .lh-sheen{position:absolute;z-index:0;inset:-40% -20% auto auto;width:70%;height:180%;background:linear-gradient(105deg,transparent 35%,rgba(255,232,196,.10) 50%,transparent 65%);transform:rotate(8deg);animation:lgSheen 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes lgSheen{from{transform:translateX(30%) rotate(8deg)}to{transform:translateX(-60%) rotate(8deg)}}
 .login-hero::before,.login-hero::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(214,176,122,.45);pointer-events:none;animation:lgRing 1.2s cubic-bezier(.2,.7,.2,1) both}
 .login-hero::before{width:300px;height:300px;inset-inline-end:-110px;inset-block-end:-170px}
 .login-hero::after{width:460px;height:460px;inset-inline-end:-190px;inset-block-end:-270px;border-color:rgba(214,176,122,.28);animation-delay:.12s}
@@ -2290,7 +2298,7 @@ html[data-theme] .login-stack .login-lang .lang-btn{font-weight:600;color:#4A3A2
 .lh-now span:last-child{font-variant-numeric:tabular-nums}
 .lh-kicker{font-size:15px;font-weight:600;color:#EAD7B9}
 .lh-title{margin:0;font-size:24px;line-height:1.35;font-weight:700;color:#FFFFFF}
-.lh-sub,.lh-branches,.lh-mid .lh-kicker{display:none}
+.lh-sub,.lh-mid .lh-kicker{display:none}
 /* form card */
 html[data-theme] .login-stack .login-card{margin:0!important;width:100%!important;border-radius:0 0 16px 16px!important;border:1px solid #E1D3BD!important;border-top:0!important;background:#FFFFFF!important;padding:28px 24px 20px!important;box-shadow:0 14px 40px rgba(91,62,34,.14)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
 html[data-theme="dark"] .login-stack .login-card{background:#221910!important;border-color:#3A2B1B!important;box-shadow:none!important}
@@ -2351,6 +2359,10 @@ html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .log
   html[data-theme] .login-screen::before,html[data-theme] .login-screen::after,html[data-theme] .login-stack,html[data-theme] .login-stack .auth-form,html[data-theme] .login-stack .login-error,.login-hero,.login-hero *,.login-hero::before,.login-hero::after{animation:none!important}
   html[data-theme] .login-stack .auth-tabs::before{transition:none}
 }
+html[data-theme] .wy-login{flex-direction:column;gap:6px;margin-top:20px;padding-top:16px}
+html[data-theme] .wy-login .wy-by{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7A6A55}
+html[data-theme="dark"] .wy-login .wy-by{color:#B8A68C}
+@media (prefers-reduced-motion:reduce){.login-hero .lh-sheen{animation:none}}
 </style>
 
 </head>
@@ -2428,9 +2440,9 @@ html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .log
 <div id="loginScreen" class="login-screen" hidden>
   <div class="login-stack">
   <aside class="login-hero">
+    <span class="lh-grain" aria-hidden="true"></span><span class="lh-sheen" aria-hidden="true"></span>
     <div class="lh-now"><span id="lhGreet"></span><span id="lhTime"></span></div>
     <div class="lh-mid"><div class="lh-kicker" data-i18n="heroDesk">مكتب المركز</div><h2 class="lh-title">Guarantee Dental Center</h2><div class="lh-sub" id="lhDate"></div></div>
-    <div class="lh-branches"><span data-i18n="heroB1">مدينة نصر</span><span data-i18n="heroB2">التجمع الخامس</span><span data-i18n="heroB3">الشيخ زايد</span></div>
   </aside>
   <div class="login-lang" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="ar">العربية</button><button type="button" class="lang-btn" data-lang="en">English</button></div>
   <div class="login-card">
@@ -2456,7 +2468,7 @@ html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .log
       <div id="signupMsg" class="login-error" hidden></div>
       <button type="submit" class="btn primary auth-submit" id="signupSubmit"><svg><use href="#i-plus"/></svg><span data-i18n="createAccount">إنشاء الحساب</span></button>
     </form>
-    <a class="wy-credit wy-login" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><img class="wy-light" src="assets/wy-horizontal.png" alt="ويّاك WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="ويّاك WIYAK"></a>
+    <a class="wy-credit wy-login" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><span class="wy-by">Powered by</span><img class="wy-light" src="assets/wy-horizontal.png" alt="ويّاك WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="ويّاك WIYAK"></a>
   </div>
   <nav class="login-links" aria-label="Guarantee Dental Center">
     <a href="https://guarantee-dental.net" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span data-i18n="linkWeb">الموقع</span></a>
@@ -2756,11 +2768,11 @@ const I18N = {
   addressLbl:"العنوان", areaLbl:"المنطقة", branchPhone:"تليفون الفرع", visitsWord:"زيارة", noShowWord:"لم يحضر",
   installTitle:"تثبيت تطبيق Guarantee", installSub:"افتح اللوحة مباشرة من الشاشة الرئيسية", installBtn:"تثبيت", iosSheetTitle:"تثبيت التطبيق على آيفون", iosStep1:"اضغط زر المشاركة في شريط Safari", iosStep2:"اختر «إضافة إلى الشاشة الرئيسية»", iosStep3:"اضغط «إضافة» ليظهر التطبيق مع باقي تطبيقاتك", gotIt:"تم",
   themeToDark:"تفعيل الوضع الليلي", themeToLight:"تفعيل الوضع النهاري",
-  heroDesk:"مكتب المركز", heroB1:"مدينة نصر", heroB2:"التجمع الخامس", heroB3:"الشيخ زايد", heroMorning:"صباح الخير", heroEvening:"مساء الخير",
+  heroDesk:"مكتب المركز",  heroMorning:"صباح الخير", heroEvening:"مساء الخير",
   loginSub:"سجّل الدخول للمتابعة", tabSignIn:"تسجيل الدخول", tabSignUp:"إنشاء حساب", fieldEmail:"البريد الإلكتروني", fieldPassword:"كلمة المرور", fieldName:"الاسم", fieldConfirmPassword:"تأكيد كلمة المرور",
   rememberMe:"تذكرني على هذا الجهاز", signIn:"تسجيل الدخول", createAccount:"إنشاء الحساب", logout:"تسجيل الخروج",
   loginFailed:"البريد الإلكتروني أو كلمة المرور غير صحيحة", tooMany:"محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة", idleOut:"تم تسجيل خروجك بسبب عدم الاستخدام", loginConnFailed:"تعذر الاتصال بخادم تسجيل الدخول", sessionExpired:"انتهت الجلسة. سجّل الدخول مرة أخرى",
-  pwTooShort:"كلمة المرور 8 أحرف على الأقل", pwMismatch:"كلمتا المرور غير متطابقتين", signupPending:"تم إنشاء الحساب. بانتظار موافقة الإدارة",
+  pwTooShort:"كلمة المرور 8 أحرف على الأقل", pwMismatch:"كلمتا المرور غير متطابقتين", signupPending:"تم إنشاء الحساب. تقدر تدخل بعد موافقة الإدارة",
   accountPending:"حسابك بانتظار موافقة الإدارة", signupFailed:"تعذر إنشاء الحساب", accountDisabled:"هذا الحساب موقوف. تواصل مع الإدارة",
   emailTaken:"هذا البريد مسجّل من قبل. سجّل الدخول", invalidEmail:"البريد الإلكتروني غير صحيح", invalidName:"اكتب الاسم (80 حرفًا كحد أقصى)",
   greetMorning:"صباح الخير", greetEvening:"مساء الخير", noNotifs:"لا توجد تنبيهات جديدة", markRead:"تعليم الكل كمقروء", currency:"ج", payCash:"نقدي", attendTitle:"تأكيد الحضور والدفع", amountPaid:"المبلغ المدفوع", paymentMethod:"طريقة الدفع", payPickHint:"اختر طريقة الدفع", confirmAttend:"تأكيد الحضور والدفع", editAmount:"تعديل المبلغ", saveAmount:"حفظ التعديل", confirmedByLbl:"تم التأكيد بواسطة", toastAttended:"تم تأكيد الحضور والدفع", toastAmountSaved:"تم تحديث المبلغ", needAttendPerm:"تحتاج صلاحية تأكيد الحضور", qfBookedPending:"حجزوا ولم يحضروا بعد", qfAttended:"حضروا", colBooking:"الحجز", finByPayment:"الدخل حسب طريقة الدفع", noPayment:"غير محدد", defaultAmountNote:"المبلغ معبّأ بسعر الخدمة الافتراضي. عدّله إذا اختلف المبلغ المحصّل.", qfAll:"الكل", qfToday:"اليوم", qfPending:"بانتظار التأكيد", qfLate:"فائتة وتحتاج تحديثًا", qfUpcoming:"مؤكدة قادمة", qfNoShow:"لم يحضروا", qfCancelled:"ملغية", qfNew:"جديدة", qfStale:"متأخرة أكثر من ساعتين", qfNoAgent:"بدون موظف", qfFollow:"تحتاج متابعة (أكثر من يوم)", qfLost:"مفقودة", back:"رجوع", phAppointments:"ابحث باسم المريض أو الهاتف أو رقم الحجز...", phLeads:"ابحث باسم العميل أو الهاتف أو الحملة...", phDoctors:"ابحث باسم الطبيب أو التخصص أو الخدمة...", phPatients:"ابحث باسم المريض أو رقم الهاتف...", pickDay:"اختر اليوم", pickDoctor:"اختر الطبيب", tomorrowWord:"غدًا", slotsCount:"مواعيد", firstAt:"أول موعد", otherDate:"تاريخ آخر:", noAvailAny:"لا توجد مواعيد متاحة خلال 3 أسابيع لهذه الخدمة والفرع. جرّب فرعًا آخر", pickDoctorHint:"اختر الطبيب لعرض مواعيده", toastForbidden:"لا تملك صلاحية لهذه العملية", upcomingGroup:"القادمة", doneGroup:"منتهية", lateGroup:"فائتة وتحتاج تحديث الحالة",
@@ -2827,11 +2839,11 @@ const I18N = {
   addressLbl:"Address", areaLbl:"Area", branchPhone:"Branch phone", visitsWord:"visits", noShowWord:"no-show",
   installTitle:"Install the Guarantee app", installSub:"Open the dashboard in one tap from your home screen", installBtn:"Install", iosSheetTitle:"Install on iPhone", iosStep1:"Tap the Share button in Safari's toolbar", iosStep2:"Choose “Add to Home Screen”", iosStep3:"Tap “Add”, the app appears with your other apps", gotIt:"Got it",
   themeToDark:"Switch to dark mode", themeToLight:"Switch to light mode",
-  heroDesk:"Clinic office", heroB1:"Nasr City", heroB2:"Fifth Settlement", heroB3:"Sheikh Zayed", heroMorning:"Good morning", heroEvening:"Good evening",
+  heroDesk:"Clinic office",  heroMorning:"Good morning", heroEvening:"Good evening",
   loginSub:"Sign in to continue", tabSignIn:"Sign in", tabSignUp:"Create account", fieldEmail:"Email", fieldPassword:"Password", fieldName:"Name", fieldConfirmPassword:"Confirm password",
   rememberMe:"Remember me on this device", signIn:"Sign in", createAccount:"Create account", logout:"Log out",
   loginFailed:"Incorrect email or password", tooMany:"Too many attempts. Try again in 15 minutes", idleOut:"You were signed out because the dashboard was left unused", loginConnFailed:"Couldn't reach the login server", sessionExpired:"Your session expired, please sign in again",
-  pwTooShort:"Password must be at least 8 characters", pwMismatch:"Passwords don't match", signupPending:"Account created, waiting for admin approval before you can sign in",
+  pwTooShort:"Password must be at least 8 characters", pwMismatch:"Passwords don't match", signupPending:"Account created. You can sign in once an admin approves it",
   accountPending:"Your account is still waiting for admin approval", signupFailed:"Couldn't create the account", accountDisabled:"This account is disabled, contact the admin",
   emailTaken:"This email is already registered, sign in instead", invalidEmail:"That email address isn't valid", invalidName:"Enter your name (80 characters max)",
   greetMorning:"Good morning", greetEvening:"Good evening", noNotifs:"No new notifications", markRead:"Mark all as read", currency:"EGP", payCash:"Cash", attendTitle:"Confirm attendance & payment", amountPaid:"Amount paid", paymentMethod:"Payment method", payPickHint:"Choose a payment method", confirmAttend:"Confirm attendance & payment", editAmount:"Edit amount", saveAmount:"Save changes", confirmedByLbl:"Confirmed by", toastAttended:"Attendance and payment confirmed", toastAmountSaved:"Amount updated", needAttendPerm:"Needs the attendance permission", qfBookedPending:"Booked, not attended yet", qfAttended:"Attended", colBooking:"Booking", finByPayment:"Revenue by payment method", noPayment:"Unspecified", defaultAmountNote:"Pre-filled with the default service price, change it if the bill is different (extra service, for example).", qfAll:"All", qfToday:"Today", qfPending:"Awaiting confirmation", qfLate:"Past time, update", qfUpcoming:"Confirmed upcoming", qfNoShow:"No-shows", qfCancelled:"Cancelled", qfNew:"New", qfStale:"Overdue 2h+", qfNoAgent:"No agent", qfFollow:"Needs follow-up (1d+)", qfLost:"Lost", back:"Back", phAppointments:"Search patient, phone or booking ID...", phLeads:"Search customer, phone or campaign...", phDoctors:"Search doctor, specialty or service...", phPatients:"Search patient name or phone...", pickDay:"Pick a day", pickDoctor:"Pick a doctor", tomorrowWord:"Tomorrow", slotsCount:"slots", firstAt:"first at", otherDate:"Other date:", noAvailAny:"No availability in the next 3 weeks for this service and branch, try another branch", pickDoctorHint:"Pick a doctor to see their times", toastForbidden:"You do not have permission for this action", upcomingGroup:"Upcoming", doneGroup:"Finished", lateGroup:"Past time, update status",
@@ -4023,7 +4035,7 @@ $("#signupForm").addEventListener("submit",async e=>{
   $("#signupSubmit").disabled=true;
   try{
     const data=await fetchJson(API.auth,{method:"POST",body:new URLSearchParams({action:"signup",name,email,password:pass})});
-    if(data&&data.ok){ authMsg(msg,t('signupPending'),true); $("#signupForm").reset(); }
+    if(data&&data.ok){ $("#signupForm").reset(); switchAuthTab('login'); $("#loginEmail").value=email; authMsg($("#loginError"),t('signupPending'),true); $("#loginPass").focus(); }
     else authMsg(msg,authErr(data,'signupFailed'));
   }catch(err){ authMsg(msg,t('loginConnFailed')); }
   $("#signupSubmit").disabled=false;
