@@ -1,4 +1,4 @@
-const CACHE_NAME = "gdc-dashboard-v59";
+const CACHE_NAME = "gdc-dashboard-v60";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -46,6 +46,15 @@ self.addEventListener("fetch", (event) => {
 });
 
 // Tapping a notification opens (or focuses) the dashboard on the right page.
+// A push arrives with no content (nothing private travels through the push service): show a short note.
+self.addEventListener("push", (event) => {
+  event.waitUntil(self.registration.showNotification("Guarantee Dental Center", {
+    body: "جديد في اللوحة: حجز أو ليد أو محادثة",
+    icon: "assets/logo-192.jpg", badge: "assets/logo-192.jpg",
+    tag: "gdc-new", renotify: true, lang: "ar", dir: "rtl", vibrate: [120, 60, 120], data: { section: "home" }
+  }));
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const section = (event.notification.data && event.notification.data.section) || "home";

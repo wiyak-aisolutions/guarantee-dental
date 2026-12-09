@@ -2869,6 +2869,8 @@ html[data-theme] .fin-kpis .fin-kpi small{font-weight:700!important;color:var(--
   html[data-theme] #patientsTable td:nth-child(7)::before{display:inline!important;content:attr(data-label) " "!important;font-size:12.5px!important;font-weight:400!important;color:var(--muted)!important}
   html[data-theme] #patientsTable td:nth-child(4),html[data-theme] #patientsTable td:nth-child(5),html[data-theme] #patientsTable td:nth-child(6){display:none!important}
 }
+/* v60: phone notifications button */
+html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);border-color:var(--success,#3E9B6B)}
 </style>
 
 </head>
@@ -3024,6 +3026,7 @@ html[data-theme] .fin-kpis .fin-kpi small{font-weight:700!important;color:var(--
   </nav>
   <div class="side-spacer"></div>
   <a class="wy-credit wy-side" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><img class="wy-light" src="assets/wy-horizontal.png" alt="ويّاك WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="ويّاك WIYAK"></a>
+  <button class="side-theme" id="pushBtn" type="button" data-state="off"><svg><use href="#i-bell"/></svg><span data-i18n="pushLabel">تفعيل إشعارات الموبايل</span></button>
   <button class="side-theme theme-toggle" type="button"><svg><use class="theme-use" href="#i-moon"/></svg><span data-i18n="themeLabel">الوضع الليلي</span></button>
   <div class="side-lang lang-switch"><button class="lang-btn" data-lang="ar">AR</button><button class="lang-btn" data-lang="en">EN</button></div>
   <div class="user-chip" id="userChip" hidden><span class="user-avatar" id="userAvatar"></span><div class="user-meta"><b id="userName"></b><small id="userEmail"></small></div><button class="user-logout" id="logoutBtn"><svg><use href="#i-logout"/></svg></button></div>
@@ -3225,6 +3228,7 @@ const API = {
   action: BASE + "wiyak-guarantee-dashboard-action",
   auth: BASE + "wiyak-guarantee-dashboard-auth",
   chats: BASE + "wiyak-guarantee-dashboard-chats",
+  push: BASE + "wiyak-guarantee-dashboard-push",
   timeout: 20000
 };
 const REFRESH_MS = 60000;
@@ -3244,7 +3248,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"روابط المركز", linksHint:"الروابط التي يرسلها البوت للعميل عند السؤال عن صفحات المركز.", linkWeb:"الموقع",
   navUsers:"المستخدمين", titleUsers:"المستخدمين", subUsers:"حسابات الدخول والصلاحيات", usersTitle:"المستخدمين والصلاحيات", usersHint:"كل حساب جديد من شاشة الدخول يظهر هنا بحالة «بانتظار الموافقة». اضغط «تعديل» لتفعيله وتحديد صلاحياته وفرعه.", uPending:"بانتظار الموافقة", uApproved:"مفعّل", uDisabled:"موقوف", uAdmin:"مدير النظام (كل الصلاحيات)", uStaff:"موظف", uAllBranches:"كل الفروع", uEdit:"تعديل", uSave:"حفظ", uSaved:"تم الحفظ", uSelfLock:"لا يمكنك إيقاف حسابك أو إزالة صلاحية مدير النظام عنه", uNoUsers:"لا يوجد مستخدمون", uStatusLbl:"الحالة", uRoleLbl:"النوع", uBranchLbl:"الفرع", uPermsLbl:"الصلاحيات", uNoPerms:"بدون صلاحيات", uLastLogin:"آخر دخول", uNever:"لم يسجّل بعد", uYou:"أنت", uAdminNote:"مدير النظام يرى كل البيانات في كل الفروع ويدير المستخدمين.", uBranchNote:"عند اختيار «كل الفروع» يرى الموظف بيانات كل الفروع.", permAttendance:"تأكيد الحضور والدفع", uSaveErr:"تعذّر الحفظ، حاول مرة أخرى", uResetPw:"إعادة تعيين كلمة المرور", uResetPwNote:"سيتم تسجيل خروج المستخدم من كل الأجهزة. أبلغه بكلمة المرور الجديدة بنفسك.", uResetPwSave:"حفظ كلمة المرور الجديدة", uResetPwDone:"تم تغيير كلمة المرور", uResetPwSelf:"تم تغيير كلمة مرورك. سجّل الدخول بالكلمة الجديدة",
-  chatLoading:"جاري التحميل", navChats:"المحادثات", titleChats:"المحادثات", subChats:"واتساب وإنستجرام وفيسبوك في مكان واحد", chatsInbox:"صندوق المحادثات", chatAll:"الكل", chatWaiting:"مستنية موظف", chatHuman:"مع موظف", chatBot:"مع المساعد الآلي", chatAllInboxes:"كل الأرقام والصفحات", chatTake:"استلم المحادثة", chatRelease:"رجّعها للمساعد الآلي", chatWith:"مع {n}", chatTaken:"المحادثة مع {n}", chatTakeFirst:"استلم المحادثة الأول عشان ترد", chatPh:"اكتب ردك هنا", chatSend:"إرسال", chatEmpty:"لا توجد محادثات بعد", chatNotReady:"المحادثات هتظهر هنا بعد تفعيلها وربط الأرقام والصفحات", chatPick:"اختار محادثة من القائمة", chatUnsent:"لم ترسل للعميل بعد", chatWants:"{n} طالب يكلم موظف", chatModeBot:"المساعد الآلي", chatModeWaiting:"مستني موظف", chatModeHuman:"مع موظف", chatErr:"تعذر التنفيذ. جرّب تاني.", chWhatsapp:"واتساب", chInstagram:"إنستجرام", chFacebook:"فيسبوك", chatBack:"رجوع", whoBot:"المساعد الآلي", themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
+  chatLoading:"جاري التحميل", pushLabel:"تفعيل إشعارات الموبايل", pushLabelOn:"إشعارات الموبايل شغالة", pushOn:"تمام، الإشعارات هتوصلك حتى واللوحة مقفولة", pushBlocked:"الإشعارات مقفولة من إعدادات المتصفح. افتحها من إعدادات الموقع وجرّب تاني.", pushNone:"على الآيفون: ضيف اللوحة للشاشة الرئيسية من زر المشاركة وافتحها من هناك، وبعدها فعّل الإشعارات.", pushErr:"تعذر تفعيل الإشعارات. جرّب تاني.", navChats:"المحادثات", titleChats:"المحادثات", subChats:"واتساب وإنستجرام وفيسبوك في مكان واحد", chatsInbox:"صندوق المحادثات", chatAll:"الكل", chatWaiting:"مستنية موظف", chatHuman:"مع موظف", chatBot:"مع المساعد الآلي", chatAllInboxes:"كل الأرقام والصفحات", chatTake:"استلم المحادثة", chatRelease:"رجّعها للمساعد الآلي", chatWith:"مع {n}", chatTaken:"المحادثة مع {n}", chatTakeFirst:"استلم المحادثة الأول عشان ترد", chatPh:"اكتب ردك هنا", chatSend:"إرسال", chatEmpty:"لا توجد محادثات بعد", chatNotReady:"المحادثات هتظهر هنا بعد تفعيلها وربط الأرقام والصفحات", chatPick:"اختار محادثة من القائمة", chatUnsent:"لم ترسل للعميل بعد", chatWants:"{n} طالب يكلم موظف", chatModeBot:"المساعد الآلي", chatModeWaiting:"مستني موظف", chatModeHuman:"مع موظف", chatErr:"تعذر التنفيذ. جرّب تاني.", chWhatsapp:"واتساب", chInstagram:"إنستجرام", chFacebook:"فيسبوك", chatBack:"رجوع", whoBot:"المساعد الآلي", themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
   kickerOperations:"العمليات", kickerInsights:"التحليلات", notifications:"التنبيهات", export:"تصدير",
   btnSync:"مزامنة الآن", btnAddBooking:"إضافة حجز", searchPlaceholder:"ابحث باسم المريض، الهاتف، رقم الحجز...",
   allBranches:"كل الفروع", allStatuses:"كل الحالات", allDoctors:"كل الأطباء", allSources:"كل المصادر", btnClearFilters:"مسح الفلاتر", advancedFilters:"فلاتر متقدمة", fromDate:"من تاريخ", toDate:"إلى تاريخ",
@@ -3315,7 +3319,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"Clinic links", linksHint:"The same links the bot sends when a patient asks for our pages.", linkWeb:"Website",
   navUsers:"Users", titleUsers:"Users", subUsers:"Who can open the dashboard and what they see", usersTitle:"Users & permissions", usersHint:"Anyone who signs up from the login screen shows up here as “Waiting for approval”. Press “Edit” to activate them and set their permissions and branch.", uPending:"Waiting for approval", uApproved:"Active", uDisabled:"Disabled", uAdmin:"Admin (full access)", uStaff:"Staff", uAllBranches:"All branches", uEdit:"Edit", uSave:"Save", uSaved:"Saved", uSelfLock:"You can't disable your own account or remove your own admin role", uNoUsers:"No users yet", uStatusLbl:"Status", uRoleLbl:"Type", uBranchLbl:"Branch", uPermsLbl:"Permissions", uNoPerms:"No permissions", uLastLogin:"Last login", uNever:"never", uYou:"you", uAdminNote:"Admins see everything in every branch and manage users.", uBranchNote:"Leaving the branch on “All branches” lets this staff member see every branch.", permAttendance:"Attendance & payment", uSaveErr:"Couldn't save, try again", uResetPw:"Reset password", uResetPwNote:"The user will be signed out on every device. Give them the new password yourself.", uResetPwSave:"Save new password", uResetPwDone:"Password changed", uResetPwSelf:"Your password was changed. Sign in with the new one",
-  chatLoading:"Loading", navChats:"Chats", titleChats:"Chats", subChats:"WhatsApp, Instagram and Facebook in one place", chatsInbox:"Chats inbox", chatAll:"All", chatWaiting:"Waiting for staff", chatHuman:"With staff", chatBot:"With the assistant", chatAllInboxes:"All numbers and pages", chatTake:"Take this chat", chatRelease:"Hand back to the assistant", chatWith:"With {n}", chatTaken:"This chat is with {n}", chatTakeFirst:"Take the chat first to reply", chatPh:"Write your reply here", chatSend:"Send", chatEmpty:"No chats yet", chatNotReady:"Chats will show here once they are switched on and the numbers and pages are connected", chatPick:"Pick a chat from the list", chatUnsent:"not sent to the client yet", chatWants:"{n} asked for a staff member", chatModeBot:"Assistant", chatModeWaiting:"Waiting for staff", chatModeHuman:"With staff", chatErr:"Could not do that. Try again.", chWhatsapp:"WhatsApp", chInstagram:"Instagram", chFacebook:"Facebook", chatBack:"Back", whoBot:"Assistant", themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
+  chatLoading:"Loading", pushLabel:"Turn on phone notifications", pushLabelOn:"Phone notifications are on", pushOn:"Done. Notifications will reach you even when the dashboard is closed", pushBlocked:"Notifications are blocked in the browser settings. Allow them in the site settings and try again.", pushNone:"On iPhone: add the dashboard to the Home Screen from the Share button, open it from there, then turn on notifications.", pushErr:"Could not turn on notifications. Try again.", navChats:"Chats", titleChats:"Chats", subChats:"WhatsApp, Instagram and Facebook in one place", chatsInbox:"Chats inbox", chatAll:"All", chatWaiting:"Waiting for staff", chatHuman:"With staff", chatBot:"With the assistant", chatAllInboxes:"All numbers and pages", chatTake:"Take this chat", chatRelease:"Hand back to the assistant", chatWith:"With {n}", chatTaken:"This chat is with {n}", chatTakeFirst:"Take the chat first to reply", chatPh:"Write your reply here", chatSend:"Send", chatEmpty:"No chats yet", chatNotReady:"Chats will show here once they are switched on and the numbers and pages are connected", chatPick:"Pick a chat from the list", chatUnsent:"not sent to the client yet", chatWants:"{n} asked for a staff member", chatModeBot:"Assistant", chatModeWaiting:"Waiting for staff", chatModeHuman:"With staff", chatErr:"Could not do that. Try again.", chWhatsapp:"WhatsApp", chInstagram:"Instagram", chFacebook:"Facebook", chatBack:"Back", whoBot:"Assistant", themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
   kickerOperations:"Operations", kickerInsights:"Insights", notifications:"Notifications", export:"Export",
   btnSync:"Sync now", btnAddBooking:"Add booking", searchPlaceholder:"Search patient, phone, booking ID...",
   allBranches:"All branches", allStatuses:"All statuses", allDoctors:"All doctors", allSources:"All sources", btnClearFilters:"Clear filters", advancedFilters:"Advanced filters", fromDate:"From date", toDate:"To date",
@@ -4211,8 +4215,34 @@ setInterval(()=>{
   if(CH.ready===false?since<300000:(!here&&since<60000)) return;
   loadChats(); if(here&&CH.open&&!document.hidden) loadThread(CH.open,true);
 },20000);
+
+/* ========================= phone notifications while the dashboard is closed ========================= */
+const PUSH_PUB='BGhgpOmnkg1hJl1H5xl2OiXBudZXuV0_G6MWoM0B6dTQ_lga89XJqAfud7f2TclTYBuke_wGXjmTLet3Z4z863I';
+function pushSupported(){ return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window; }
+async function pushState(){ if(!pushSupported()) return 'none'; if(Notification.permission==='denied') return 'blocked'; if(Notification.permission!=='granted') return 'off'; const r=await navigator.serviceWorker.ready; return (await r.pushManager.getSubscription())?'on':'off'; }
+async function refreshPushBtn(){ const b=$("#pushBtn"); if(!b) return; let st='none'; try{ st=await pushState(); }catch(e){} b.dataset.state=st; b.querySelector('span').textContent=t(st==='on'?'pushLabelOn':'pushLabel'); }
+async function pushEnable(quiet){
+  if(!pushSupported()){ if(!quiet) toast(t('pushNone'),true); return; }
+  try{
+    if(Notification.permission==='default'&&!quiet) await Notification.requestPermission();
+    if(Notification.permission!=='granted'){ if(!quiet) toast(t('pushBlocked'),true); return refreshPushBtn(); }
+    const r=await navigator.serviceWorker.ready;
+    let sub=await r.pushManager.getSubscription();
+    if(!sub){ const raw=atob(PUSH_PUB.replace(/-/g,'+').replace(/_/g,'/')); sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))}); }
+    const mark=sub.endpoint+'|'+TODAY();
+    if(localStorage.getItem('gdc-push-sent')!==mark){
+      const d=await fetchJson(API.push,{method:'POST',body:new URLSearchParams({token:getToken()||'',action:'sub',endpoint:sub.endpoint})});
+      if(d&&d.ok) localStorage.setItem('gdc-push-sent',mark); else { if(!quiet) toast(t('pushErr'),true); return refreshPushBtn(); }
+    }
+    if(!quiet) toast(t('pushOn'));
+  }catch(e){ if(!quiet) toast(t('pushErr'),true); }
+  refreshPushBtn();
+}
+// On logout this device stops receiving notifications.
+async function pushLeave(tk){ try{ if(!pushSupported()||!tk) return; const r=await navigator.serviceWorker.ready; const sub=await r.pushManager.getSubscription(); if(!sub) return; localStorage.removeItem('gdc-push-sent'); fetch(API.push,{method:'POST',body:new URLSearchParams({token:tk,action:'unsub',endpoint:sub.endpoint}),keepalive:true}).catch(()=>{}); sub.unsubscribe().catch(()=>{}); }catch(e){} }
+$("#pushBtn").addEventListener('click',()=>pushEnable(false));
 function renderAll(){
-  renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderPrices(); renderChats(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
+  renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderPrices(); renderChats(); refreshPushBtn(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
   const u=D.user||getUser(); if($("#roleChip")&&u) $("#roleChip").textContent=u.role||'—';
 }
 function openDrawer(){ $(".sidebar").classList.add("open"); $("#drawerBackdrop").classList.add("show"); }
@@ -4711,7 +4741,7 @@ $("#signupForm").addEventListener("submit",async e=>{
 });
 $("#userChip").addEventListener("click",e=>{ if(e.target.closest('#logoutBtn')) return; openProfile(); });
 function serverLogout(){ const tk=getToken(); if(tk){ try{ fetch(API.action,{method:'POST',body:new URLSearchParams({token:tk,action:'logout'}),keepalive:true}).catch(()=>{}); }catch(e){} } }
-$("#logoutBtn").addEventListener("click",()=>{ serverLogout(); clearToken(); setUser(null); booted=false; showLogin(); });
+$("#logoutBtn").addEventListener("click",()=>{ pushLeave(getToken()); serverLogout(); clearToken(); setUser(null); booted=false; showLogin(); });
 /* shared computers: sign out after 30 idle minutes, unless "remember me" was ticked */
 const IDLE_MS=30*60000; let lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ lastAct=Date.now(); },{passive:true}));
@@ -4731,7 +4761,7 @@ let splashDone=false;
 function hideSplash(){ if(splashDone) return; splashDone=true; const s=$("#splash"); if(!s) return; s.classList.add('hide'); setTimeout(()=>s.remove(),600); }
 function boot(){
   if(booted){ loadData(false); return; }
-  booted=true;
+  booted=true; pushEnable(true);
   const h=location.hash.slice(1); showSection(SECTIONS.includes(h)?h:'home');
   loadData(false).then(()=>{ const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); }).finally(hideSplash);
   setTimeout(hideSplash,4000);
