@@ -2612,6 +2612,48 @@ html[data-theme] .pipe-chip small{font-size:13px!important}
   html[data-theme] .table td{font-size:13px!important}
   html[data-theme] .m-brand img{width:36px!important;height:36px!important}
 }
+/* ===== v54: Boom Meat distribution on phones, stronger and clearer everywhere ===== */
+html[data-theme="light"]{--muted:#54453D;--line:#DDD0BE;--hero:#9A7650;--hero-hover:#86643F;--blue:#8F6C49;--gold:#8F6C49}
+html[data-theme] .card{border:1px solid var(--line)!important}
+html[data-theme="light"] .card{box-shadow:0 1px 2px rgba(91,62,34,.06),0 12px 26px -16px rgba(91,62,34,.30)!important}
+html[data-theme] .card-head h2{font-weight:700!important}
+html[data-theme] .kpis .kpi .kpi-top span:first-child{font-weight:700!important}
+html[data-theme] .kpis .kpi .num,html[data-theme] .fin-kpi b{font-weight:800!important}
+html[data-theme] .btn{font-weight:700!important}
+html[data-theme] .nav button{font-weight:600!important}
+html[data-theme] .nav button.active{font-weight:700!important}
+html[data-theme] .table td b,html[data-theme] .td-main b{font-weight:700!important}
+html[data-theme] .m-title{display:none}
+@media (max-width:860px){
+  /* floating rounded top bar: logo, page name, sync */
+  html[data-theme] .m-topbar{top:8px!important;left:8px!important;right:8px!important;border-radius:18px!important;padding:8px 10px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--panel) 86%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important;box-shadow:0 10px 24px -14px rgba(91,62,34,.35)!important;gap:10px!important}
+  html[data-theme] #mMenuBtn{display:none!important}
+  html[data-theme] .m-brand{flex:none!important}
+  html[data-theme] .m-title{display:block;flex:1;min-width:0;margin:0;text-align:center;font:700 17px/1.3 var(--font);color:var(--ink);overflow-wrap:anywhere}
+  html[data-theme] .m-topbar .m-icon-btn{width:42px!important;height:42px!important;border-radius:13px!important}
+  /* number cards the Boom Meat way: label, number, note */
+  html[data-theme] .kpis .kpi{padding:14px 10px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important}
+  html[data-theme] .kpis .kpi .kpi-ico[class]{display:none!important}
+  html[data-theme] .kpis .kpi .kpi-top{font-size:13px!important;color:var(--muted)!important}
+  html[data-theme] .kpis .kpi:nth-child(2) .kpi-top{color:#FFF6EA!important}
+  html[data-theme] .kpis .kpi .num{font-size:23px!important;margin-top:2px!important}
+  html[data-theme] .kpis .kpi:nth-child(2) .num{font-size:28px!important}
+  html[data-theme] .kpis .kpi .trend{font-size:12.5px!important;font-weight:600!important}
+  /* cards and lists */
+  html[data-theme] .card-head{padding:14px 14px 10px!important}
+  html[data-theme] .card-head h2{font-size:16px!important}
+  html[data-theme] .table td{font-size:14px!important}
+  html[data-theme] .table td::before{font-size:12.5px!important;font-weight:700!important}
+  html[data-theme] .badge,html[data-theme] .status-action{font-size:12.5px!important}
+  /* bottom bar: frosted, bold labels, soft pill on the open page */
+  html[data-theme] .m-bottomnav{background:color-mix(in srgb,var(--panel) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important;border-top:1px solid var(--line)!important;box-shadow:0 -8px 24px -12px rgba(91,62,34,.28)!important}
+  html[data-theme] .m-bottomnav button{font-size:12px!important;font-weight:700!important;color:var(--muted)!important;border-radius:14px!important;min-height:52px!important}
+  html[data-theme] .m-bottomnav button.active{color:var(--hero-hover)!important;background:var(--blue-soft)!important}
+}
+@media (max-width:860px){
+  html[data-theme] .table td:has(>.badge:empty:only-child){display:none!important}
+  html[data-theme] .table td>.badge,html[data-theme] .table td>.status-action{align-self:center}
+}
 </style>
 
 </head>
@@ -2772,6 +2814,7 @@ html[data-theme] .pipe-chip small{font-size:13px!important}
 <div class="m-topbar">
   <button class="m-icon-btn" id="mMenuBtn" aria-label="menu"><svg><use href="#i-menu"/></svg></button>
   <div class="m-brand"><img src="assets/logo-192.jpg" alt=""><b data-i18n="brandWord">Guarantee Dental Center</b></div>
+  <h2 class="m-title" id="mTitle"></h2>
   <button class="m-icon-btn" id="mSyncBtn" aria-label="sync"><svg id="mSyncIco"><use href="#i-refresh"/></svg></button>
 </div>
 
@@ -3789,7 +3832,7 @@ const CAPS={ // which filter controls make sense per section
   doctors:{search:1,branch:1}, branches:{branch:1}, patients:{search:1,branch:1}, finance:{branch:1}, reports:{branch:1}, activity:{}, opstatus:{}, users:{}
 };
 function sectionTitle(id){ const k=id[0].toUpperCase()+id.slice(1); const sub=id==='home'?new Date().toLocaleDateString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):t('sub'+k); return {title:t('title'+k),sub:sub}; }
-function refreshSectionTitle(){ $("#search").placeholder=t(PH[currentSection]||'searchPlaceholder'); const s=sectionTitle(currentSection); $("#pageTitle").textContent=s.title; $("#pageSub").textContent=s.sub; renderGreeting(); }
+function refreshSectionTitle(){ $("#search").placeholder=t(PH[currentSection]||'searchPlaceholder'); const s=sectionTitle(currentSection); $("#pageTitle").textContent=s.title; $("#mTitle").textContent=s.title; $("#pageSub").textContent=s.sub; renderGreeting(); }
 function renderGreeting(){
   const el=$("#greet"); if(!el) return; const u=getUser(); const h=Number(nowStr().slice(11,13));
   const txt=currentSection==='home'?`${h<12?t('greetMorning'):t('greetEvening')}${u&&u.name?'، '+u.name.split(' ')[0]:''}`:'';
