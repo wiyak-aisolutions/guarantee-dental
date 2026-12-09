@@ -2726,6 +2726,59 @@ html[data-theme] .table tbody tr{transition:background .2s}
   html[data-theme] body{font-size:15px}
   html[data-theme="light"] .table tbody tr{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:16px!important;box-shadow:0 6px 16px -12px rgba(91,62,34,.3)}
 }
+/* ===== v57 home: one quiet numbers bar, today's appointments as the main thing ===== */
+html[data-theme] .daybar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.58));-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px -14px rgba(91,62,34,.22)}
+html[data-theme="dark"] .daybar{background:var(--panel);border-color:var(--line);box-shadow:none}
+html[data-theme] .dcell{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 10px;text-align:center;cursor:pointer;font-family:var(--font);color:var(--ink);border-inline-start:1px solid var(--line);transition:background .2s}
+html[data-theme] .dcell:first-child{border-inline-start:0}
+html[data-theme] .dcell:hover{background:rgba(255,255,255,.55)}
+html[data-theme="dark"] .dcell:hover{background:var(--hover)}
+html[data-theme] .dcell:focus-visible{outline:2px solid var(--hero);outline-offset:-3px}
+html[data-theme] .dcell[hidden]{display:none}
+html[data-theme] .dlabel{font-size:13px;font-weight:700;color:var(--muted)}
+html[data-theme] .dnum{font-family:var(--head);font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+html[data-theme] .dcell:first-child .dnum{color:var(--hero)}
+html[data-theme] .dcell small{font-size:12px;font-weight:600;color:var(--muted)}
+html[data-theme] .dcell small.down{color:var(--danger-ink,#A8433A)}
+html[data-theme="light"] .day-card{margin-bottom:16px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.74))!important;box-shadow:inset 0 1px 0 #fff,0 2px 2px rgba(60,30,15,.04),0 24px 48px -22px rgba(91,62,34,.42)!important}
+html[data-theme] .day-card{margin-bottom:16px}
+html[data-theme] .day-card .card-head h2{font-size:19px!important}
+html[data-theme] .day-card .tday{max-height:none!important;padding:8px 18px 18px!important;gap:10px!important}
+html[data-theme] .day-card .td-group{display:flex;align-items:center;gap:8px;font-size:13px!important;font-weight:700;padding:12px 2px 2px!important}
+html[data-theme] .td-group b{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:12px;color:var(--ink)}
+html[data-theme] .day-card .td-item{padding:13px 16px!important;border-radius:16px!important;gap:14px!important}
+html[data-theme] .day-card .td-item.next{background:var(--blue-soft)!important;border-color:var(--hero)!important;box-shadow:0 10px 24px -14px rgba(120,85,45,.5)!important}
+html[data-theme] .day-card .td-time{min-width:74px;border-radius:12px!important;padding:8px 6px!important}
+html[data-theme] .day-card .td-time b{font-family:var(--head);font-size:18px!important}
+html[data-theme] .day-card .td-time small{font-size:11.5px!important}
+html[data-theme] .day-card .td-main b{font-size:15.5px!important}
+html[data-theme] .td-main small{display:flex!important;flex-wrap:wrap;column-gap:14px;font-size:13px!important}
+html[data-theme] .home-sub{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+html[data-theme="light"] .home-sub .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -14px rgba(91,62,34,.2)!important}
+html[data-theme] .dminis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+html[data-theme] .dmini{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:0 6px;border-inline-start:1px solid var(--line)}
+html[data-theme] .dmini:first-child{border-inline-start:0}
+html[data-theme] .dmini[hidden]{display:none}
+html[data-theme] .dmini span{font-size:12.5px;font-weight:700;color:var(--muted)}
+html[data-theme] .dmini b{font-family:var(--head);font-size:19px;font-weight:700}
+html[data-theme] .dmini small{font-size:11.5px;color:var(--muted)}
+@media (max-width:1100px){html[data-theme] .home-sub{grid-template-columns:1fr}}
+@media (max-width:860px){
+  html[data-theme] .daybar{grid-template-columns:1fr 1fr;margin-bottom:12px;border-radius:18px}
+  html[data-theme] .dcell{padding:11px 8px}
+  html[data-theme] .dcell:nth-child(odd){border-inline-start:0}
+  html[data-theme] .dcell:nth-child(n+3){border-top:1px solid var(--line)}
+  html[data-theme] .dnum{font-size:25px}
+  html[data-theme] .dlabel{font-size:12.5px}
+  html[data-theme] .day-card .card-head{flex-direction:row!important;justify-content:space-between!important;text-align:start!important}
+  html[data-theme] .day-card .card-head h2{font-size:17px!important}
+  html[data-theme] .day-card .tday{padding:6px 12px 14px!important}
+  html[data-theme] .day-card .td-item{padding:11px 12px!important;gap:10px!important}
+  html[data-theme] .day-card .td-time{min-width:62px}
+  html[data-theme] .day-card .td-time b{font-size:16px!important}
+  html[data-theme] .day-card .td-main{text-align:start!important}
+  html[data-theme] .dmini b{font-size:17px}
+}
 </style>
 
 </head>
@@ -2929,20 +2982,16 @@ html[data-theme] .table tbody tr{transition:background .2s}
 </div>
 
 <section id="home" class="section">
-<div class="kpis">
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiPending">بانتظار التأكيد</span><span class="kpi-ico amber"><svg><use href="#i-clock"/></svg></span></div><div class="num" id="kPending" data-val="0">—</div><div class="trend" id="kPendingTrend" data-i18n="waitingData">بانتظار البيانات</div></div>
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiToday">حجوزات اليوم</span><span class="kpi-ico blue"><svg><use href="#i-calendar"/></svg></span></div><div class="num" id="kToday" data-val="0">—</div><div class="trend" id="kTodayTrend" data-i18n="waitingData">بانتظار البيانات</div></div>
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiArrived">حضروا اليوم</span><span class="kpi-ico green"><svg><use href="#i-check"/></svg></span></div><div class="num" id="kArrived" data-val="0">—</div><div class="trend up" id="kArrivedTrend" data-i18n="waitingData">بانتظار البيانات</div></div>
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiMissed">لم يحضروا / ملغي اليوم</span><span class="kpi-ico red"><svg><use href="#i-x"/></svg></span></div><div class="num" id="kMissed" data-val="0">—</div><div class="trend down" id="kMissedTrend" data-i18n="todayMetric">اليوم</div></div>
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiNewLeads">ليدز جديدة</span><span class="kpi-ico pink"><svg><use href="#i-funnel"/></svg></span></div><div class="num" id="kNewLeads" data-val="0">—</div><div class="trend" id="kNewLeadsTrend" data-i18n="waitingData">بانتظار البيانات</div></div>
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiConv">معدل تحويل الليدز</span><span class="kpi-ico blue"><svg><use href="#i-trend"/></svg></span></div><div class="num" id="kConv" data-val="0">—</div><div class="trend" id="kConvTrend" data-i18n="waitingData">بانتظار البيانات</div></div>
-  <div class="card kpi"><div class="kpi-top"><span data-i18n="kpiAttend">معدل الحضور</span><span class="kpi-ico green"><svg><use href="#i-heart"/></svg></span></div><div class="num" id="kAttend" data-val="0">—</div><div class="trend" id="kAttendTrend" data-i18n="waitingData">بانتظار البيانات</div></div>
+<div class="daybar">
+  <button type="button" class="dcell" data-go="appointments"><span class="dlabel" data-i18n="kpiToday">حجوزات اليوم</span><b class="dnum" id="kToday" data-val="0">—</b><small class="dnote" id="kTodayTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+  <button type="button" class="dcell" data-go="appointments"><span class="dlabel" data-i18n="kpiPending">بانتظار التأكيد</span><b class="dnum" id="kPending" data-val="0">—</b><small class="dnote" id="kPendingTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+  <button type="button" class="dcell" data-go="appointments"><span class="dlabel" data-i18n="kpiArrived">حضروا اليوم</span><b class="dnum" id="kArrived" data-val="0">—</b><small class="dnote" id="kArrivedTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+  <button type="button" class="dcell" data-go="leads"><span class="dlabel" data-i18n="kpiNewLeads">ليدز جديدة</span><b class="dnum" id="kNewLeads" data-val="0">—</b><small class="trend" id="kNewLeadsTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
 </div>
-<div class="grid">
-  <div class="card"><div class="card-head"><h2 data-i18n="weekBookingsTitle">الحجوزات خلال الأسبوع</h2><div class="week-total"><small data-i18n="windowTotalLabel">إجمالي 7 أيام</small><b id="weekTotal">—</b></div></div><div class="card-body"><div class="chart" id="chart"></div></div></div>
-  <div class="card"><div class="card-head"><h2 data-i18n="todayApptsTitle">مواعيد النهارده</h2><div class="card-head-tools"><span id="todayCount" class="badge b-blue"></span><button class="btn" data-go="appointments"><span data-i18n="viewAll">عرض الكل</span></button></div></div><div class="card-body tday" id="homeAppts"></div></div>
-</div>
-<div class="grid one">
+<div class="card day-card"><div class="card-head"><h2 data-i18n="todayApptsTitle">مواعيد النهارده</h2><div class="card-head-tools"><span id="todayCount" class="badge b-blue"></span><button class="btn" data-go="appointments"><span data-i18n="viewAll">عرض الكل</span></button></div></div><div class="card-body tday" id="homeAppts"></div></div>
+<div class="grid home-sub">
+  <div class="card"><div class="card-head"><h2 data-i18n="weekBookingsTitle">الحجوزات خلال الأسبوع</h2><div class="week-total"><small data-i18n="windowTotalLabel">إجمالي 7 أيام</small><b id="weekTotal">—</b></div></div><div class="card-body"><div class="chart" id="chart"></div>
+    <div class="dminis"><div class="dmini"><span data-i18n="kpiMissed">لم يحضروا / ملغي اليوم</span><b id="kMissed" data-val="0">—</b><small id="kMissedTrend"></small></div><div class="dmini"><span data-i18n="kpiConv">معدل تحويل الليدز</span><b id="kConv" data-val="0">—</b><small id="kConvTrend"></small></div><div class="dmini"><span data-i18n="kpiAttend">معدل الحضور</span><b id="kAttend" data-val="0">—</b><small id="kAttendTrend"></small></div></div></div></div>
   <div class="card"><div class="card-head"><h2 data-i18n="navBranches">الفروع</h2><button class="btn" data-go="branches"><span data-i18n="details">التفاصيل</span></button></div><div class="card-body" id="branchSummary"></div></div>
 </div>
 </section>
@@ -3290,7 +3339,7 @@ function applyPerms(){
   document.querySelectorAll('#nav .nav-group-label').forEach(l=>{ let el=l.nextElementSibling, any=false; while(el&&!el.classList.contains('nav-group-label')){ if(el.matches('button')&&!el.hidden) any=true; el=el.nextElementSibling; } l.hidden=!any; });
   $("#branch").hidden=!(CAPS[currentSection]||{}).branch||!!(D.user&&D.user.branch);
   $("#quick").hidden=!p.appointments; $("#quickLead").hidden=!p.leads; $("#mFabBook").hidden=!p.appointments; $("#mFabLead").hidden=!p.leads; $("#mFab").hidden=!(p.appointments||p.leads); $("#exportBtn").hidden=!(p.appointments||p.leads);
-  const cardOf=sel=>{ const el=document.querySelector(sel); return el?el.closest('.card'):null; };
+  const cardOf=sel=>{ const el=document.querySelector(sel); return el?el.closest('.dcell,.dmini,.card'):null; };
   [['#kToday',p.appointments],['#kPending',p.appointments],['#kArrived',p.appointments],['#kMissed',p.appointments],['#kAttend',p.appointments],['#kNewLeads',p.leads],['#kConv',p.leads],['#chart',p.appointments],['#homeAppts',p.appointments],['#branchSummary',p.branches]].forEach(([sel,ok])=>{ const c=cardOf(sel); if(c) c.hidden=!ok; });
 }
 let apptPage=1;
@@ -3661,8 +3710,8 @@ function renderHome(){
   const isDoneB=b=>(b.status==='حضر'||b.status==='لم يحضر'); const todoL=list.filter(b=>!isDoneB(b)&&toMin(b.time)>=nowMin), lateL=list.filter(b=>!isDoneB(b)&&toMin(b.time)<nowMin), doneL=list.filter(isDoneB);
   const card=b=>{ const m=BS[b.status]||{c:'blue'}; const tm=fmtTime(b.time).split(' '); const dn=isDoneB(b);
     const isNext=!dn&&toMin(b.time)>=nowMin&&!nextMarked; if(isNext) nextMarked=true;
-    return `<div class="td-item rs-${m.c}${dn?' done':''}${isNext?' next':''}" data-view="b:${escHtml(b.id)}"><div class="td-time"><b>${tm[0]}</b><small>${tm[1]||''}</small></div><div class="td-main"><b>${escHtml(b.patient)}${isNext?`<span class="td-now">${t('nextUp')}</span>`:''}</b><small>${escHtml(b.service)} · ${escHtml(b.doctor)}</small></div><span class="chip">${escHtml(b.branch)}</span><span class="badge b-${m.c}">${escHtml(bsLabel(b.status))}</span></div>`; };
-  $("#homeAppts").innerHTML=(lateL.length?`<div class="td-group late">${t('lateGroup')} · ${lateL.length}</div>`+lateL.map(card).join(''):'')+(todoL.length?`<div class="td-group">${t('upcomingGroup')} · ${todoL.length}</div>`+todoL.map(card).join(''):'')+(doneL.length?`<div class="td-group">${t('doneGroup')} · ${doneL.length}</div>`+doneL.map(card).join(''):'')||`<div class="panel-empty"><svg><use href="#i-calendar"/></svg>${t('noApptsToday')}</div>`;
+    return `<div class="td-item rs-${m.c}${dn?' done':''}${isNext?' next':''}" data-view="b:${escHtml(b.id)}"><div class="td-time"><b>${tm[0]}</b><small>${tm[1]||''}</small></div><div class="td-main"><b>${escHtml(b.patient)}${isNext?`<span class="td-now">${t('nextUp')}</span>`:''}</b><small><span>${escHtml(b.service)}</span><span>${escHtml(b.doctor)}</span></small></div><span class="chip">${escHtml(b.branch)}</span><span class="badge b-${m.c}">${escHtml(bsLabel(b.status))}</span></div>`; };
+  $("#homeAppts").innerHTML=(lateL.length?`<div class="td-group late">${t('lateGroup')}<b>${lateL.length}</b></div>`+lateL.map(card).join(''):'')+(todoL.length?`<div class="td-group">${t('upcomingGroup')}<b>${todoL.length}</b></div>`+todoL.map(card).join(''):'')+(doneL.length?`<div class="td-group">${t('doneGroup')}<b>${doneL.length}</b></div>`+doneL.map(card).join(''):'')||`<div class="panel-empty"><svg><use href="#i-calendar"/></svg>${t('noApptsToday')}</div>`;
   $("#todayCount").textContent=`${list.length} ${t('bookingsUnit')}`;
   const br=$("#branch").value; const bl=br==='all'?D.branches:D.branches.filter(b=>b.branch===br);
   $("#branchSummary").innerHTML=bl.map(b=>{ const s=branchStats(b.branch); const cls=s.pending>3?'yellow':'green';
