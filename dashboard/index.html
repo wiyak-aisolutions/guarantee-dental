@@ -2536,6 +2536,82 @@ html[data-theme] .login-card .btn.primary,html[data-theme] .login-card button[ty
 html[data-theme]{--r-lg:14px;--r-md:10px;--r-sm:8px;scroll-behavior:smooth}
 html[data-theme] .btn,html[data-theme] .nav button,html[data-theme] input,html[data-theme] select,html[data-theme] .badge,html[data-theme] .td-item{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.lg-mark,html[data-theme] .login-stack .login-card::after{animation:none}html[data-theme]{scroll-behavior:auto}}
+
+/* ===== v53 art direction: centred, clear, on palette ===== */
+/* night mode lives in the side menu */
+html[data-theme] .side-theme{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md,10px);background:var(--panel);color:var(--ink);font:600 13px var(--font);cursor:pointer;transition:background .2s,border-color .2s}
+html[data-theme] .side-theme:hover{background:var(--hover);border-color:var(--gold-border)}
+html[data-theme] .side-theme svg{width:17px;height:17px;flex:none}
+/* phone top bar: logo only, centred */
+html[data-theme] .m-brand{justify-content:center!important}
+html[data-theme] .m-brand b{display:none!important}
+html[data-theme] .m-brand img{width:40px!important;height:40px!important}
+/* number cards: icon on top, everything centred */
+html[data-theme] .kpis .kpi{text-align:center!important}
+html[data-theme] .kpis .kpi .kpi-top{flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;gap:10px!important;font-size:13.5px!important;text-align:center!important}
+html[data-theme] .kpis .kpi .num{text-align:center!important;margin-top:8px!important}
+html[data-theme] .kpis .kpi .trend{display:block!important;text-align:center!important;font-size:12.5px!important}
+html[data-theme] .fin-kpi{text-align:center!important}
+html[data-theme] .fin-kpi small{font-size:13px!important}
+html[data-theme] .fin-kpi span{font-size:12px!important}
+/* tables: centred cells, readable sizes */
+html[data-theme] .table th,html[data-theme] .table td{text-align:center!important;vertical-align:middle!important}
+html[data-theme] .table th{font-size:12.5px!important;font-weight:700!important;color:var(--ink)!important}
+html[data-theme] .table td{font-size:13.5px!important}
+html[data-theme] .table td small{font-size:12px!important;color:var(--muted)!important}
+html[data-theme] .table td .mini-actions{justify-content:center!important}
+html[data-theme] .table td .btn{font-size:12.5px!important}
+/* nothing faded */
+html[data-theme] .qf-chip.zero{opacity:1!important;color:var(--muted)!important}
+html[data-theme] .qf-chip{font-size:13px!important}
+html[data-theme] .wy-credit,html[data-theme] .wy-credit img{opacity:1!important;filter:none!important}
+html[data-theme] .nav-title,html[data-theme] .nav small{font-size:11.5px!important;color:var(--muted)!important;opacity:1!important}
+html[data-theme] .panel-empty{color:var(--muted)!important;font-size:13.5px!important;opacity:1!important}
+html[data-theme] .panel-empty svg{opacity:.75!important;color:var(--hero)!important}
+/* weekly chart on palette */
+html[data-theme="light"] .bar-fill{background:linear-gradient(180deg,#E2CFB4,#CDB391)!important}
+html[data-theme="dark"] .bar-fill{background:linear-gradient(180deg,#8E775C,#6F5B45)!important}
+html[data-theme] .bar-day{font-size:12px!important;color:var(--ink)!important}
+html[data-theme] .bar-date{font-size:11px!important;color:var(--muted)!important}
+html[data-theme] .bar-val{font-size:12.5px!important}
+/* finished and cancelled rows stay readable */
+html[data-theme] tr.rs-grey,html[data-theme] .td-item.done,html[data-theme] .tl-gap{opacity:1!important}
+html[data-theme] tr.rs-grey td{color:var(--muted)!important}
+/* small labels up to a readable size */
+html[data-theme] .status-action{font-size:12.5px!important}
+html[data-theme] .badge{font-size:12px!important}
+html[data-theme] .badge:empty{display:none!important}
+html[data-theme] .card-head small{font-size:12px!important}
+html[data-theme] .fin-note{font-size:12.5px!important;text-align:center!important}
+html[data-theme] .greet{font-size:13px!important}
+/* lead stage tiles centred */
+html[data-theme] .pipe-chip{text-align:center!important;align-items:center!important}
+html[data-theme] .pipe-chip small{font-size:13px!important}
+/* phone: card rows centred and tidy */
+@media (max-width:860px){
+  html[data-theme] .table tbody tr{gap:10px 12px!important;padding:14px!important}
+  html[data-theme] .table td{align-items:center!important;font-size:13.5px!important}
+  html[data-theme] .table td::before{font-size:11.5px!important;font-weight:600!important;color:var(--muted)!important}
+  html[data-theme] .table td:first-child{justify-content:center!important;font-weight:700}
+  html[data-theme] .table td .btn{width:100%;justify-content:center}
+  html[data-theme] .table td .mini-actions{width:100%}
+  html[data-theme] .card-head{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:10px!important}
+  html[data-theme] .card-head h2{text-align:center!important}
+  html[data-theme] .top .title,html[data-theme] .title{text-align:center!important}
+}
+/* phone: compact, not zoomed in */
+@media (max-width:860px){
+  html[data-theme] .kpis{gap:10px!important}
+  html[data-theme] .kpis .kpi{padding:12px 10px!important;min-height:0!important}
+  html[data-theme] .kpis .kpi .kpi-top{gap:6px!important;font-size:12.5px!important;line-height:1.35!important}
+  html[data-theme] .kpis .kpi .kpi-ico[class]{width:30px!important;height:30px!important;border-radius:9px!important}
+  html[data-theme] .kpis .kpi .kpi-ico[class] svg{width:15px!important;height:15px!important}
+  html[data-theme] .kpis .kpi .num{font-size:22px!important;line-height:1.15!important;margin-top:4px!important}
+  html[data-theme] .kpis .kpi:nth-child(2) .num{font-size:26px!important}
+  html[data-theme] .kpis .kpi .trend{font-size:11.5px!important;margin-top:2px!important}
+  html[data-theme] .table td{font-size:13px!important}
+  html[data-theme] .m-brand img{width:36px!important;height:36px!important}
+}
 </style>
 
 </head>
@@ -2687,6 +2763,7 @@ html[data-theme] .btn,html[data-theme] .nav button,html[data-theme] input,html[d
   </nav>
   <div class="side-spacer"></div>
   <a class="wy-credit wy-side" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><img class="wy-light" src="assets/wy-horizontal.png" alt="ويّاك WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="ويّاك WIYAK"></a>
+  <button class="side-theme theme-toggle" type="button"><svg><use class="theme-use" href="#i-moon"/></svg><span data-i18n="themeLabel">الوضع الليلي</span></button>
   <div class="side-lang lang-switch"><button class="lang-btn" data-lang="ar">AR</button><button class="lang-btn" data-lang="en">EN</button></div>
   <div class="user-chip" id="userChip" hidden><span class="user-avatar" id="userAvatar"></span><div class="user-meta"><b id="userName"></b><small id="userEmail"></small></div><button class="user-logout" id="logoutBtn"><svg><use href="#i-logout"/></svg></button></div>
 </aside>
@@ -2696,7 +2773,6 @@ html[data-theme] .btn,html[data-theme] .nav button,html[data-theme] input,html[d
   <button class="m-icon-btn" id="mMenuBtn" aria-label="menu"><svg><use href="#i-menu"/></svg></button>
   <div class="m-brand"><img src="assets/logo-192.jpg" alt=""><b data-i18n="brandWord">Guarantee Dental Center</b></div>
   <button class="m-icon-btn" id="mSyncBtn" aria-label="sync"><svg id="mSyncIco"><use href="#i-refresh"/></svg></button>
-  <button class="m-icon-btn theme-toggle" aria-label="theme"><svg><use class="theme-use" href="#i-moon"/></svg></button>
 </div>
 
 <header class="top">
@@ -2706,7 +2782,6 @@ html[data-theme] .btn,html[data-theme] .nav button,html[data-theme] input,html[d
       <button class="lang-btn" data-lang="ar" id="langAr">AR</button>
       <button class="lang-btn" data-lang="en" id="langEn">EN</button>
     </div>
-    <button class="btn icon-only ghost theme-toggle" id="themeToggle"><svg id="themeIcon"><use class="theme-use" href="#i-moon"/></svg></button>
     <div class="enterprise-toolbar">
       <div class="icon-btn-wrap">
         <button class="btn ghost" id="notifBtn" type="button" aria-label="notifications"><svg><use href="#i-bell"/></svg><span class="enterprise-label" data-i18n="notifications">التنبيهات</span><b class="notif-dot" id="notifCount" hidden>0</b></button>
@@ -2898,7 +2973,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"روابط المركز", linksHint:"الروابط التي يرسلها البوت للعميل عند السؤال عن صفحات المركز.", linkWeb:"الموقع",
   navUsers:"المستخدمين", titleUsers:"المستخدمين", subUsers:"حسابات الدخول والصلاحيات", usersTitle:"المستخدمين والصلاحيات", usersHint:"كل حساب جديد من شاشة الدخول يظهر هنا بحالة «بانتظار الموافقة». اضغط «تعديل» لتفعيله وتحديد صلاحياته وفرعه.", uPending:"بانتظار الموافقة", uApproved:"مفعّل", uDisabled:"موقوف", uAdmin:"مدير النظام (كل الصلاحيات)", uStaff:"موظف", uAllBranches:"كل الفروع", uEdit:"تعديل", uSave:"حفظ", uSaved:"تم الحفظ", uSelfLock:"لا يمكنك إيقاف حسابك أو إزالة صلاحية مدير النظام عنه", uNoUsers:"لا يوجد مستخدمون", uStatusLbl:"الحالة", uRoleLbl:"النوع", uBranchLbl:"الفرع", uPermsLbl:"الصلاحيات", uNoPerms:"بدون صلاحيات", uLastLogin:"آخر دخول", uNever:"لم يسجّل بعد", uYou:"أنت", uAdminNote:"مدير النظام يرى كل البيانات في كل الفروع ويدير المستخدمين.", uBranchNote:"عند اختيار «كل الفروع» يرى الموظف بيانات كل الفروع.", permAttendance:"تأكيد الحضور والدفع", uSaveErr:"تعذّر الحفظ، حاول مرة أخرى", uResetPw:"إعادة تعيين كلمة المرور", uResetPwNote:"سيتم تسجيل خروج المستخدم من كل الأجهزة. أبلغه بكلمة المرور الجديدة بنفسك.", uResetPwSave:"حفظ كلمة المرور الجديدة", uResetPwDone:"تم تغيير كلمة المرور", uResetPwSelf:"تم تغيير كلمة مرورك. سجّل الدخول بالكلمة الجديدة",
-  navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
+  themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
   kickerOperations:"العمليات", kickerInsights:"التحليلات", notifications:"التنبيهات", export:"تصدير",
   btnSync:"مزامنة الآن", btnAddBooking:"إضافة حجز", searchPlaceholder:"ابحث باسم المريض، الهاتف، رقم الحجز...",
   allBranches:"كل الفروع", allStatuses:"كل الحالات", allDoctors:"كل الأطباء", allSources:"كل المصادر", btnClearFilters:"مسح الفلاتر", advancedFilters:"فلاتر متقدمة", fromDate:"من تاريخ", toDate:"إلى تاريخ",
@@ -2969,7 +3044,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"Clinic links", linksHint:"The same links the bot sends when a patient asks for our pages.", linkWeb:"Website",
   navUsers:"Users", titleUsers:"Users", subUsers:"Who can open the dashboard and what they see", usersTitle:"Users & permissions", usersHint:"Anyone who signs up from the login screen shows up here as “Waiting for approval”. Press “Edit” to activate them and set their permissions and branch.", uPending:"Waiting for approval", uApproved:"Active", uDisabled:"Disabled", uAdmin:"Admin (full access)", uStaff:"Staff", uAllBranches:"All branches", uEdit:"Edit", uSave:"Save", uSaved:"Saved", uSelfLock:"You can't disable your own account or remove your own admin role", uNoUsers:"No users yet", uStatusLbl:"Status", uRoleLbl:"Type", uBranchLbl:"Branch", uPermsLbl:"Permissions", uNoPerms:"No permissions", uLastLogin:"Last login", uNever:"never", uYou:"you", uAdminNote:"Admins see everything in every branch and manage users.", uBranchNote:"Leaving the branch on “All branches” lets this staff member see every branch.", permAttendance:"Attendance & payment", uSaveErr:"Couldn't save, try again", uResetPw:"Reset password", uResetPwNote:"The user will be signed out on every device. Give them the new password yourself.", uResetPwSave:"Save new password", uResetPwDone:"Password changed", uResetPwSelf:"Your password was changed. Sign in with the new one",
-  navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
+  themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
   kickerOperations:"Operations", kickerInsights:"Insights", notifications:"Notifications", export:"Export",
   btnSync:"Sync now", btnAddBooking:"Add booking", searchPlaceholder:"Search patient, phone, booking ID...",
   allBranches:"All branches", allStatuses:"All statuses", allDoctors:"All doctors", allSources:"All sources", btnClearFilters:"Clear filters", advancedFilters:"Advanced filters", fromDate:"From date", toDate:"To date",
