@@ -2266,71 +2266,94 @@ html.gl-pill[dir="ltr"] .nav button.active{box-shadow:inset 3px 0 0 var(--blue)!
 html.gl-pill .m-bottomnav button.active{background:var(--sel)!important}
 </style>
 <style id="login-motion">
-/* Login screen. Flat colours, plain type, short one-time motion. Nothing loops, nothing glows. */
-html[data-theme] .login-screen{background:#F3F5F8!important;overflow-x:hidden;overflow-y:auto!important}
-html[data-theme="dark"] .login-screen{background:#0E151D!important}
-html[data-theme] .login-screen::before,html[data-theme] .login-screen::after{display:none!important}
-html[data-theme] .login-stack{width:min(420px,100%)!important;gap:14px;animation:lgRise .32s cubic-bezier(.3,0,.1,1) both}
-@keyframes lgRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-html[data-theme] .login-stack .login-card{border-radius:14px!important;border:1px solid #D9E0E7!important;background:#FFFFFF!important;padding:34px 30px 22px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
-html[data-theme="dark"] .login-stack .login-card{background:#16202B!important;border-color:#2A3847!important;box-shadow:none!important}
-html[data-theme] .login-logo{width:92px!important;height:92px!important;border-radius:20px!important;padding:4px!important;margin-bottom:16px!important;box-shadow:none!important;border:1px solid #E3E8EE;animation:lgLogo .4s cubic-bezier(.3,0,.1,1) .08s both}
+/* Login screen: the clinic's own brown and gold, one centred sheet, slow line rings behind it. */
+html[data-theme] .login-screen{--hero:#8A5A2B;--hero-hover:#74491F;background:#F6EEE1!important;overflow-x:hidden;overflow-y:auto!important;padding:24px 16px}
+html[data-theme="dark"] .login-screen{background:#17110B!important}
+html[data-theme] .login-screen::before,html[data-theme] .login-screen::after{display:block!important;content:"";position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:none!important;filter:none!important;border:1.5px solid rgba(154,107,53,.30);will-change:transform}
+html[data-theme] .login-screen::before{width:70vmax;height:70vmax;inset-block-start:-34vmax;inset-inline-end:-22vmax;box-shadow:0 0 0 7vmax rgba(154,107,53,.05),0 0 0 7.1vmax rgba(154,107,53,.22);animation:lgOrbitA 38s ease-in-out infinite alternate}
+html[data-theme] .login-screen::after{width:56vmax;height:56vmax;inset-block-end:-30vmax;inset-inline-start:-18vmax;box-shadow:0 0 0 6vmax rgba(154,107,53,.05),0 0 0 6.1vmax rgba(154,107,53,.2);animation:lgOrbitB 46s ease-in-out infinite alternate}
+html[data-theme="dark"] .login-screen::before,html[data-theme="dark"] .login-screen::after{border-color:rgba(214,176,122,.22)}
+@keyframes lgOrbitA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-5vmax,6vmax,0) scale(1.08)}}
+@keyframes lgOrbitB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-4vmax,0) scale(1.1)}}
+html[data-theme] .login-stack{position:relative;z-index:1;margin:auto!important;width:min(440px,100%)!important;display:flex;flex-direction:column;gap:0;animation:lgRise .4s cubic-bezier(.3,0,.1,1) both}
+@keyframes lgRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html[data-theme] .login-stack .login-lang{order:-1;align-self:flex-end;margin-bottom:12px;border-radius:9px!important;background:#FFFFFF!important;border:1px solid #E1D3BD!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme] .login-stack .login-lang .lang-btn{font-weight:600;color:#4A3A28}
+/* brown panel */
+.login-hero{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:22px 24px;background:#5B3E22;color:#FFFFFF;border-radius:16px 16px 0 0}
+.login-hero::before,.login-hero::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(214,176,122,.45);pointer-events:none;animation:lgRing 1.2s cubic-bezier(.2,.7,.2,1) both}
+.login-hero::before{width:300px;height:300px;inset-inline-end:-110px;inset-block-end:-170px}
+.login-hero::after{width:460px;height:460px;inset-inline-end:-190px;inset-block-end:-270px;border-color:rgba(214,176,122,.28);animation-delay:.12s}
+@keyframes lgRing{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.login-hero>*{position:relative;z-index:1}
+.lh-now{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:#EAD7B9}
+.lh-now span:last-child{font-variant-numeric:tabular-nums}
+.lh-kicker{font-size:15px;font-weight:600;color:#EAD7B9}
+.lh-title{margin:0;font-size:24px;line-height:1.35;font-weight:700;color:#FFFFFF}
+.lh-sub,.lh-branches,.lh-mid .lh-kicker{display:none}
+/* form card */
+html[data-theme] .login-stack .login-card{margin:0!important;width:100%!important;border-radius:0 0 16px 16px!important;border:1px solid #E1D3BD!important;border-top:0!important;background:#FFFFFF!important;padding:28px 24px 20px!important;box-shadow:0 14px 40px rgba(91,62,34,.14)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+html[data-theme="dark"] .login-stack .login-card{background:#221910!important;border-color:#3A2B1B!important;box-shadow:none!important}
+html[data-theme] .login-logo{width:84px!important;height:84px!important;border-radius:20px!important;padding:4px!important;margin-bottom:14px!important;box-shadow:none!important;border:1px solid #EADFCF;animation:none!important}
 html[data-theme] .login-logo img{border-radius:16px!important}
-@keyframes lgLogo{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-html[data-theme] .login-title{font-size:22px!important;font-weight:700!important;color:#101828!important;letter-spacing:0}
-html[data-theme] .login-sub{font-size:14.5px!important;font-weight:500!important;color:#344054!important;margin:6px 0 24px!important}
-html[data-theme="dark"] .login-title{color:#F2F5F8!important}
-html[data-theme="dark"] .login-sub{color:#C4CEDA!important}
-html[data-theme] .login-stack .auth-tabs{position:relative;border-radius:10px!important;padding:4px!important;background:#EEF1F5!important;border:1px solid #D9E0E7!important;margin-bottom:22px}
-html[data-theme] .login-stack .auth-tab{position:relative;z-index:1;border-radius:7px!important;font-size:14.5px!important;font-weight:600!important;color:#344054!important;padding:11px!important;transition:color .2s ease!important}
+html[data-theme] .login-title{font-size:21px!important;font-weight:700!important;color:#2A1D10!important;letter-spacing:0}
+html[data-theme] .login-card>.login-title{display:none}
+html[data-theme] .login-sub{font-size:15.5px!important;font-weight:600!important;color:#2A1D10!important;margin:2px 0 20px!important}
+html[data-theme="dark"] .login-title{color:#F6EEE1!important}
+html[data-theme="dark"] .login-sub{color:#D9C7AC!important}
+html[data-theme] .login-stack .auth-tabs{position:relative;border-radius:10px!important;padding:4px!important;background:#F3EADC!important;border:1px solid #E1D3BD!important;margin-bottom:20px}
+html[data-theme] .login-stack .auth-tab{position:relative;z-index:1;border-radius:7px!important;font-size:14.5px!important;font-weight:600!important;color:#4A3A28!important;padding:11px!important;transition:color .2s ease!important}
 html[data-theme] .login-stack .auth-tab.active{color:#FFFFFF!important;box-shadow:none!important}
 @supports selector(:has(*)){
   html[data-theme] .login-stack .auth-tabs::before{content:"";position:absolute;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:7px;background:var(--hero);transition:inset-inline-start .26s cubic-bezier(.3,0,.1,1)}
   html[data-theme] .login-stack .auth-tabs:has([data-auth-tab="signup"].active)::before{inset-inline-start:50%}
   html[data-theme] .login-stack .auth-tab.active{background:transparent!important}
 }
-html[data-theme="dark"] .login-stack .auth-tabs{background:#0E151D!important;border-color:#2A3847!important}
-html[data-theme="dark"] .login-stack .auth-tab{color:#C4CEDA!important}
-html[data-theme] .login-stack .auth-form{gap:16px}
+html[data-theme="dark"] .login-stack .auth-tabs{background:#17110B!important;border-color:#3A2B1B!important}
+html[data-theme="dark"] .login-stack .auth-tab{color:#D9C7AC!important}
+html[data-theme] .login-stack .auth-form{gap:15px}
 html[data-theme] .login-stack .auth-form:not([hidden]){animation:lgFade .18s ease both}
 @keyframes lgFade{from{opacity:0}to{opacity:1}}
-html[data-theme] .login-stack .auth-field label{font-size:13.5px!important;font-weight:600!important;color:#101828!important;margin-bottom:7px}
-html[data-theme="dark"] .login-stack .auth-field label{color:#E6EBF1!important}
-html[data-theme] .login-stack .auth-field input{min-height:48px;border-radius:8px!important;border:1.5px solid #AEB9C6!important;background:#FFFFFF!important;color:#101828!important;font-size:16px!important;font-weight:500;padding:11px 14px!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease!important}
-html[data-theme] .login-stack .auth-field input:hover{border-color:#7C8B9C!important}
-html[data-theme] .login-stack .auth-field input:focus{border-color:var(--hero)!important;box-shadow:0 0 0 3px rgba(15,108,189,.22)!important}
-html[data-theme="dark"] .login-stack .auth-field input{background:#0E151D!important;border-color:#3B4B5C!important;color:#F2F5F8!important}
-html[data-theme] .login-stack .remember-row{font-size:14px;font-weight:500;color:#344054!important}
-html[data-theme="dark"] .login-stack .remember-row{color:#C4CEDA!important}
-html[data-theme] .login-stack .auth-submit{min-height:50px;border-radius:8px!important;font-size:15.5px!important;font-weight:700!important;box-shadow:none!important;transition:background-color .15s ease,transform .1s ease-out!important}
+html[data-theme] .login-stack .auth-field label{font-size:13.5px!important;font-weight:600!important;color:#2A1D10!important;margin-bottom:7px}
+html[data-theme="dark"] .login-stack .auth-field label{color:#F0E4D2!important}
+html[data-theme] .login-stack .auth-field input{min-height:48px;border-radius:9px!important;border:1.5px solid #C9B595!important;background:#FFFFFF!important;color:#2A1D10!important;font-size:16px!important;font-weight:500;padding:11px 14px!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease!important}
+html[data-theme] .login-stack .auth-field input:hover{border-color:#9A7B55!important}
+html[data-theme] .login-stack .auth-field input:focus{border-color:var(--hero)!important;box-shadow:0 0 0 3px rgba(138,90,43,.24)!important}
+html[data-theme="dark"] .login-stack .auth-field input{background:#17110B!important;border-color:#5A452D!important;color:#F6EEE1!important}
+html[data-theme] .login-stack .remember-row{font-size:14px;font-weight:500;color:#4A3A28!important}
+html[data-theme] .login-stack .remember-row input{accent-color:#8A5A2B}
+html[data-theme="dark"] .login-stack .remember-row{color:#D9C7AC!important}
+html[data-theme] .login-stack .auth-submit{min-height:50px;border-radius:9px!important;font-size:15.5px!important;font-weight:700!important;box-shadow:none!important;transition:background-color .15s ease,transform .1s ease-out!important}
 html[data-theme] .login-stack .auth-submit:active{transform:scale(.985)!important}
-html[data-theme] .login-stack .login-error{font-size:13.5px;font-weight:600;border-radius:8px;animation:lgShake .36s ease both}
+html[data-theme] .login-stack .login-error{font-size:13.5px;font-weight:600;border-radius:9px;animation:lgShake .36s ease both}
 html[data-theme] .login-stack .login-error.login-ok{animation:lgFade .2s ease both}
 @keyframes lgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-html[data-theme] .login-stack .login-lang{border-radius:9px!important;background:#FFFFFF!important;border:1px solid #D9E0E7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-theme] .login-stack .login-lang .lang-btn{font-weight:600;color:#344054}
-html[data-theme] .login-links a{background:#FFFFFF!important;border:1px solid #D9E0E7!important;border-radius:9px!important;color:#101828!important;font-weight:600!important;font-size:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;transition:border-color .15s ease,background-color .15s ease!important}
-html[data-theme] .login-links a:hover{border-color:#7C8B9C!important;background:#F8FAFC!important}
-html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .login-lang{background:#16202B!important;border-color:#2A3847!important;color:#E6EBF1!important}
-@media (max-width:600px){html[data-theme] .login-stack .login-card{padding:28px 20px 18px!important}}
-/* Side panel on wide screens: greeting, today's date and the time. Plain navy, no effects. */
-.login-hero{display:none}
-@media (min-width:980px){
-  html[data-theme] .login-stack{width:min(960px,100%)!important;display:grid!important;grid-template-columns:1fr 420px;grid-template-areas:"hero lang" "hero card" "hero links";column-gap:24px;row-gap:14px;align-items:start}
+html[data-theme] .login-links{margin-top:14px}
+html[data-theme] .login-links a{background:#FFFFFF!important;border:1px solid #E1D3BD!important;border-radius:9px!important;color:#2A1D10!important;font-weight:600!important;font-size:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;transition:border-color .15s ease,background-color .15s ease!important}
+html[data-theme] .login-links a:hover{border-color:#9A7B55!important;background:#FBF6EE!important}
+html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .login-lang{background:#221910!important;border-color:#3A2B1B!important;color:#F0E4D2!important}
+/* wide screens: panel and form side by side as one sheet in the middle */
+@media (min-width:940px){
+  html[data-theme] .login-stack{width:min(940px,100%)!important;display:grid!important;grid-template-columns:1fr 430px;grid-template-areas:"lang lang" "hero card" "links links"}
   html[data-theme] .login-stack .login-lang{grid-area:lang;justify-self:end}
-  html[data-theme] .login-stack .login-card{grid-area:card}
-  html[data-theme] .login-stack .login-links{grid-area:links}
-  .login-hero{grid-area:hero;align-self:stretch;display:flex;flex-direction:column;border-radius:14px;padding:40px;color:#FFFFFF;background:#0B3A66}
-  .lh-kicker{font-size:14px;font-weight:600;color:#C9DCEF}
-  .lh-mid{margin-block:auto;padding-block:32px}
-  .lh-title{margin:0;font-size:38px;line-height:1.3;font-weight:700;color:#FFFFFF}
-  .lh-date{margin-top:10px;font-size:18px;font-weight:500;color:#DCE8F4}
-  .lh-time{margin-top:26px;font-size:56px;line-height:1;font-weight:600;color:#FFFFFF;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  .lh-foot{display:flex;align-items:center;gap:9px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:500;color:#DCE8F4}
-  .lh-foot svg{width:17px;height:17px;flex:none}
+  html[data-theme] .login-stack .login-links{grid-area:links;grid-template-columns:repeat(4,1fr)}
+  .login-hero{grid-area:hero;padding:40px 38px;gap:0;justify-content:space-between;border-radius:0;border-start-start-radius:18px;border-end-start-radius:18px;min-height:560px}
+  html[data-theme] .login-stack .login-card{grid-area:card;border-radius:0!important;border-start-end-radius:18px!important;border-end-end-radius:18px!important;border-top:1px solid #E1D3BD!important;border-inline-start:0!important;padding:38px 36px 24px!important;display:flex;flex-direction:column;justify-content:center}
+  html[data-theme="dark"] .login-stack .login-card{border-top-color:#3A2B1B!important}
+  .lh-mid{display:block}
+  .lh-mid .lh-kicker{display:block;font-size:17px;animation:lgUp .55s .1s both}
+  .lh-title{font-size:36px;line-height:1.3;margin-top:6px;animation:lgUp .55s .16s both}
+  .lh-sub{display:block;margin-top:12px;font-size:17px;font-weight:500;color:#EAD7B9;animation:lgUp .55s .22s both}
+  .lh-branches{display:flex;flex-wrap:wrap;gap:8px}
+  .lh-branches span{border:1px solid rgba(234,215,185,.55);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:600;color:#F6EAD6;animation:lgUp .5s both}
+  .lh-branches span:nth-child(1){animation-delay:.3s}.lh-branches span:nth-child(2){animation-delay:.37s}.lh-branches span:nth-child(3){animation-delay:.44s}
+  .lh-top-k{display:none}
+  .login-hero::before{width:380px;height:380px;inset-inline-end:-130px;inset-block-end:-150px}
+  .login-hero::after{width:580px;height:580px;inset-inline-end:-230px;inset-block-end:-250px}
 }
+@keyframes lgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  html[data-theme] .login-stack,html[data-theme] .login-logo,html[data-theme] .login-stack .auth-form,html[data-theme] .login-stack .login-error{animation:none!important}
+  html[data-theme] .login-screen::before,html[data-theme] .login-screen::after,html[data-theme] .login-stack,html[data-theme] .login-stack .auth-form,html[data-theme] .login-stack .login-error,.login-hero,.login-hero *,.login-hero::before,.login-hero::after{animation:none!important}
   html[data-theme] .login-stack .auth-tabs::before{transition:none}
 }
 </style>
@@ -2410,9 +2433,9 @@ html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .log
 <div id="loginScreen" class="login-screen" hidden>
   <div class="login-stack">
   <aside class="login-hero">
-    <div class="lh-kicker" data-i18n="heroDesk">مكتب المركز</div>
-    <div class="lh-mid"><h2 class="lh-title" id="lhGreet"></h2><div class="lh-date" id="lhDate"></div><div class="lh-time" id="lhTime"></div></div>
-    <div class="lh-foot"><svg><use href="#i-lock"/></svg><span data-i18n="heroStaff">الدخول لموظفي المركز فقط</span></div>
+    <div class="lh-now"><span id="lhGreet"></span><span id="lhTime"></span></div>
+    <div class="lh-mid"><div class="lh-kicker" data-i18n="heroDesk">مكتب المركز</div><h2 class="lh-title">Guarantee Dental Center</h2><div class="lh-sub" id="lhDate"></div></div>
+    <div class="lh-branches"><span data-i18n="heroB1">مدينة نصر</span><span data-i18n="heroB2">التجمع الخامس</span><span data-i18n="heroB3">الشيخ زايد</span></div>
   </aside>
   <div class="login-lang" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="ar">العربية</button><button type="button" class="lang-btn" data-lang="en">English</button></div>
   <div class="login-card">
@@ -2738,7 +2761,7 @@ const I18N = {
   addressLbl:"العنوان", areaLbl:"المنطقة", branchPhone:"تليفون الفرع", visitsWord:"زيارة", noShowWord:"لم يحضر",
   installTitle:"تثبيت تطبيق Guarantee", installSub:"افتح اللوحة مباشرة من الشاشة الرئيسية", installBtn:"تثبيت", iosSheetTitle:"تثبيت التطبيق على آيفون", iosStep1:"اضغط زر المشاركة في شريط Safari", iosStep2:"اختر «إضافة إلى الشاشة الرئيسية»", iosStep3:"اضغط «إضافة» ليظهر التطبيق مع باقي تطبيقاتك", gotIt:"تم",
   themeToDark:"تفعيل الوضع الليلي", themeToLight:"تفعيل الوضع النهاري",
-  heroDesk:"مكتب المركز", heroStaff:"الدخول لموظفي المركز فقط", heroMorning:"صباح الخير", heroEvening:"مساء الخير",
+  heroDesk:"مكتب المركز", heroB1:"مدينة نصر", heroB2:"التجمع الخامس", heroB3:"الشيخ زايد", heroMorning:"صباح الخير", heroEvening:"مساء الخير",
   loginSub:"سجّل الدخول للمتابعة", tabSignIn:"تسجيل الدخول", tabSignUp:"إنشاء حساب", fieldEmail:"البريد الإلكتروني", fieldPassword:"كلمة المرور", fieldName:"الاسم", fieldConfirmPassword:"تأكيد كلمة المرور",
   rememberMe:"تذكرني على هذا الجهاز", signIn:"تسجيل الدخول", createAccount:"إنشاء الحساب", logout:"تسجيل الخروج",
   loginFailed:"البريد الإلكتروني أو كلمة المرور غير صحيحة", tooMany:"محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة", idleOut:"تم تسجيل خروجك بسبب عدم الاستخدام", loginConnFailed:"تعذر الاتصال بخادم تسجيل الدخول", sessionExpired:"انتهت الجلسة. سجّل الدخول مرة أخرى",
@@ -2809,7 +2832,7 @@ const I18N = {
   addressLbl:"Address", areaLbl:"Area", branchPhone:"Branch phone", visitsWord:"visits", noShowWord:"no-show",
   installTitle:"Install the Guarantee app", installSub:"Open the dashboard in one tap from your home screen", installBtn:"Install", iosSheetTitle:"Install on iPhone", iosStep1:"Tap the Share button in Safari's toolbar", iosStep2:"Choose “Add to Home Screen”", iosStep3:"Tap “Add”, the app appears with your other apps", gotIt:"Got it",
   themeToDark:"Switch to dark mode", themeToLight:"Switch to light mode",
-  heroDesk:"Clinic office", heroStaff:"Clinic staff only", heroMorning:"Good morning", heroEvening:"Good evening",
+  heroDesk:"Clinic office", heroB1:"Nasr City", heroB2:"Fifth Settlement", heroB3:"Sheikh Zayed", heroMorning:"Good morning", heroEvening:"Good evening",
   loginSub:"Sign in to continue", tabSignIn:"Sign in", tabSignUp:"Create account", fieldEmail:"Email", fieldPassword:"Password", fieldName:"Name", fieldConfirmPassword:"Confirm password",
   rememberMe:"Remember me on this device", signIn:"Sign in", createAccount:"Create account", logout:"Log out",
   loginFailed:"Incorrect email or password", tooMany:"Too many attempts. Try again in 15 minutes", idleOut:"You were signed out because the dashboard was left unused", loginConnFailed:"Couldn't reach the login server", sessionExpired:"Your session expired, please sign in again",
