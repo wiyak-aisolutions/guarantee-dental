@@ -2654,6 +2654,60 @@ html[data-theme] .m-title{display:none}
   html[data-theme] .table td:has(>.badge:empty:only-child){display:none!important}
   html[data-theme] .table td>.badge,html[data-theme] .table td>.status-action{align-self:center}
 }
+/* ===== chats inbox ===== */
+html[data-theme] .chat-wrap{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;height:calc(100dvh - 150px);min-height:460px}
+html[data-theme] .chat-list-card,html[data-theme] .chat-thread-card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+html[data-theme] .chat-filters{padding:10px 12px 0;flex-wrap:wrap;gap:8px;margin:0}
+html[data-theme] .chat-list{flex:1;overflow-y:auto;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+html[data-theme] .chat-item{display:flex;align-items:flex-start;gap:10px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-family:var(--font);text-align:start;cursor:pointer;transition:background .2s,border-color .2s}
+html[data-theme] .chat-item:hover{background:var(--hover)}
+html[data-theme] .chat-item.on{background:var(--blue-soft);border-color:var(--blue)}
+html[data-theme] .chat-item.waiting{border-inline-start:4px solid var(--warning-ink,#B7791F)}
+html[data-theme] .chat-ava{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:#3E9B6B}
+html[data-theme] .chat-ava.ch-instagram{background:#B4577F}
+html[data-theme] .chat-ava.ch-facebook{background:#4F78B8}
+html[data-theme] .chat-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+html[data-theme] .chat-main b{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+html[data-theme] .chat-main small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+html[data-theme] .chat-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+html[data-theme] .chat-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+html[data-theme] .chat-side time{font-size:11.5px;color:var(--muted);white-space:nowrap}
+html[data-theme] .chat-unread{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--hero);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+html[data-theme] .chat-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+html[data-theme] .chat-who{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:2px}
+html[data-theme] .chat-who b{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+html[data-theme] .chat-who small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+html[data-theme] .chat-back{display:none}
+html[dir="ltr"] .chat-back svg{transform:scaleX(-1)}
+html[data-theme] .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);overscroll-behavior:contain}
+html[data-theme] .chat-msg{max-width:78%;display:flex;flex-direction:column;gap:3px;align-self:flex-start}
+html[data-theme] .chat-msg.m-bot,html[data-theme] .chat-msg.m-agent{align-self:flex-end;align-items:flex-end}
+html[data-theme] .chat-bub{padding:9px 13px;border-radius:16px;border-start-start-radius:5px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-theme] .chat-msg.m-bot .chat-bub{background:var(--blue-soft);border-color:var(--gold-border);border-start-start-radius:16px;border-start-end-radius:5px}
+html[data-theme] .chat-msg.m-agent .chat-bub{background:var(--hero);border-color:var(--hero);color:#fff;border-start-start-radius:16px;border-start-end-radius:5px}
+html[data-theme] .chat-msg small{font-size:11.5px;color:var(--muted)}
+html[data-theme] .chat-sys{align-self:center;text-align:center;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+html[data-theme] .chat-reply{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel)}
+html[data-theme] .chat-reply textarea{flex:1;min-height:44px;max-height:120px;resize:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font);field-sizing:content}
+html[data-theme] .chat-reply textarea:disabled{opacity:1;color:var(--muted);background:var(--panel-2)}
+html[data-theme] .chat-reply .btn{height:44px;flex:none}
+html[data-theme] .chat-pick{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+html[data-theme] .m-bottomnav button{position:relative}
+html[data-theme] .m-bottomnav .nav-count{position:absolute;top:4px;inset-inline-end:18%;margin:0;min-width:18px;height:18px;font-size:11px;padding:0 4px}
+@media (max-width:860px){
+  html[data-theme] .chat-wrap{grid-template-columns:1fr;height:calc(100dvh - 176px);min-height:0}
+  html[data-theme] .chat-wrap .chat-thread-card{display:none}
+  html[data-theme] .chat-wrap.open-thread .chat-list-card{display:none}
+  html[data-theme] .chat-wrap.open-thread .chat-thread-card{display:flex}
+  html[data-theme] .chat-back{display:inline-flex}
+  html[data-theme] .chat-head{flex-direction:row!important}
+  html[data-theme] .chat-reply .btn span{display:none}
+  html[data-theme] .chat-filters{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  html[data-theme] .chat-filters .qf-chip{flex:none}
+  html[data-theme] .chat-list-card .card-head{flex-direction:row!important;justify-content:center!important}
+  html[data-theme] .chat-reply textarea{font-size:16px}
+  html[data-theme] .chat-msg{max-width:88%}
+}
 </style>
 
 </head>
@@ -2670,6 +2724,9 @@ html[data-theme] .m-title{display:none}
 
 <!-- icon sprite -->
 <svg style="display:none">
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.4A7.5 7.5 0 1 1 20 12Z"/><path d="M9 11h6M9 14h3.5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 3.5 10.5l6.5 2.7 2.700 6.300Z"/><path d="M20 4 10 13.2"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l1.2 10.4A2 2 0 0 0 9.2 17h8.1a2 2 0 0 0 2-1.7L20.5 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.8V17l8 3.8 8-3.8V6.8Z"/><path d="M4 6.8 12 10.6l8-3.8"/><path d="M12 10.6V20.8"/></symbol>
@@ -2793,6 +2850,7 @@ html[data-theme] .m-title{display:none}
     <div class="nav-group-label" data-i18n="kickerOperations">العمليات</div>
     <button data-section="appointments"><svg><use href="#i-calendar"/></svg><span data-i18n="navAppointments">المواعيد</span><b class="nav-count" id="navApptCount" hidden></b></button>
     <button data-section="leads"><svg><use href="#i-funnel"/></svg><span data-i18n="navLeads">الليدز</span><b class="nav-count" id="navLeadCount" hidden></b></button>
+    <button data-section="chats"><svg><use href="#i-chat"/></svg><span data-i18n="navChats">المحادثات</span><b class="nav-count" id="navChatCount" hidden></b></button>
     <button data-section="doctors"><svg><use href="#i-tooth"/></svg><span data-i18n="navDoctors">الدكاترة</span></button>
     <button data-section="branches"><svg><use href="#i-building"/></svg><span data-i18n="navBranches">الفروع</span></button>
     <button data-section="patients"><svg><use href="#i-users"/></svg><span data-i18n="navPatients">المرضى</span></button>
@@ -2898,6 +2956,18 @@ html[data-theme] .m-title{display:none}
   </div></div>
 </section>
 
+<section id="chats" class="section" hidden>
+<div class="chat-wrap" id="chatWrap">
+  <div class="card chat-list-card">
+    <div class="card-head"><h2 data-i18n="chatsInbox">صندوق المحادثات</h2><span class="badge b-blue" id="chatCount">0</span></div>
+    <div class="qf chat-filters" id="chatFilters"></div>
+    <div class="qf chat-filters" id="chatInboxes" hidden></div>
+    <div class="chat-list" id="chatList"></div>
+  </div>
+  <div class="card chat-thread-card" id="chatThread"></div>
+</div>
+</section>
+
 <section id="appointments" class="section" hidden>
 <div class="qf" id="qfAppt"></div>
 <div class="card"><div class="card-head"><h2 data-i18n="apptsManageTitle">إدارة المواعيد</h2><div class="card-head-tools"><div class="seg" role="tablist"><button type="button" id="viewList" class="on" data-i18n="viewList">قائمة</button><button type="button" id="viewAgenda" data-i18n="viewAgenda">جدول اليوم</button></div><span id="apptCount" class="badge b-blue"></span></div></div>
@@ -2969,7 +3039,7 @@ html[data-theme] .m-title{display:none}
   <button data-section="home" class="active"><svg><use href="#i-home"/></svg><span data-i18n="navHome">الرئيسية</span></button>
   <button data-section="appointments"><svg><use href="#i-calendar"/></svg><span data-i18n="navAppointments">المواعيد</span></button>
   <button data-section="leads"><svg><use href="#i-funnel"/></svg><span data-i18n="navLeads">الليدز</span></button>
-  <button data-section="doctors"><svg><use href="#i-tooth"/></svg><span data-i18n="navDoctors">الدكاترة</span></button>
+  <button data-section="chats"><svg><use href="#i-chat"/></svg><span data-i18n="navChats">المحادثات</span><b class="nav-count" id="mChatCount" hidden></b></button>
   <button id="mMoreBtn" type="button"><svg><use href="#i-menu"/></svg><span data-i18n="navMore">المزيد</span></button>
 </nav>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -2997,6 +3067,7 @@ const API = {
   data: BASE + "wiyak-guarantee-dashboard-data",
   action: BASE + "wiyak-guarantee-dashboard-action",
   auth: BASE + "wiyak-guarantee-dashboard-auth",
+  chats: BASE + "wiyak-guarantee-dashboard-chats",
   timeout: 20000
 };
 const REFRESH_MS = 60000;
@@ -3016,7 +3087,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"روابط المركز", linksHint:"الروابط التي يرسلها البوت للعميل عند السؤال عن صفحات المركز.", linkWeb:"الموقع",
   navUsers:"المستخدمين", titleUsers:"المستخدمين", subUsers:"حسابات الدخول والصلاحيات", usersTitle:"المستخدمين والصلاحيات", usersHint:"كل حساب جديد من شاشة الدخول يظهر هنا بحالة «بانتظار الموافقة». اضغط «تعديل» لتفعيله وتحديد صلاحياته وفرعه.", uPending:"بانتظار الموافقة", uApproved:"مفعّل", uDisabled:"موقوف", uAdmin:"مدير النظام (كل الصلاحيات)", uStaff:"موظف", uAllBranches:"كل الفروع", uEdit:"تعديل", uSave:"حفظ", uSaved:"تم الحفظ", uSelfLock:"لا يمكنك إيقاف حسابك أو إزالة صلاحية مدير النظام عنه", uNoUsers:"لا يوجد مستخدمون", uStatusLbl:"الحالة", uRoleLbl:"النوع", uBranchLbl:"الفرع", uPermsLbl:"الصلاحيات", uNoPerms:"بدون صلاحيات", uLastLogin:"آخر دخول", uNever:"لم يسجّل بعد", uYou:"أنت", uAdminNote:"مدير النظام يرى كل البيانات في كل الفروع ويدير المستخدمين.", uBranchNote:"عند اختيار «كل الفروع» يرى الموظف بيانات كل الفروع.", permAttendance:"تأكيد الحضور والدفع", uSaveErr:"تعذّر الحفظ، حاول مرة أخرى", uResetPw:"إعادة تعيين كلمة المرور", uResetPwNote:"سيتم تسجيل خروج المستخدم من كل الأجهزة. أبلغه بكلمة المرور الجديدة بنفسك.", uResetPwSave:"حفظ كلمة المرور الجديدة", uResetPwDone:"تم تغيير كلمة المرور", uResetPwSelf:"تم تغيير كلمة مرورك. سجّل الدخول بالكلمة الجديدة",
-  themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
+  chatLoading:"جاري التحميل", navChats:"المحادثات", titleChats:"المحادثات", subChats:"واتساب وإنستجرام وفيسبوك في مكان واحد", chatsInbox:"صندوق المحادثات", chatAll:"الكل", chatWaiting:"مستنية موظف", chatHuman:"مع موظف", chatBot:"مع المساعد الآلي", chatAllInboxes:"كل الأرقام والصفحات", chatTake:"استلم المحادثة", chatRelease:"رجّعها للمساعد الآلي", chatWith:"مع {n}", chatTaken:"المحادثة مع {n}", chatTakeFirst:"استلم المحادثة الأول عشان ترد", chatPh:"اكتب ردك هنا", chatSend:"إرسال", chatEmpty:"لا توجد محادثات بعد", chatNotReady:"المحادثات هتظهر هنا بعد تفعيلها وربط الأرقام والصفحات", chatPick:"اختار محادثة من القائمة", chatUnsent:"لم ترسل للعميل بعد", chatWants:"{n} طالب يكلم موظف", chatModeBot:"المساعد الآلي", chatModeWaiting:"مستني موظف", chatModeHuman:"مع موظف", chatErr:"تعذر التنفيذ. جرّب تاني.", chWhatsapp:"واتساب", chInstagram:"إنستجرام", chFacebook:"فيسبوك", chatBack:"رجوع", whoBot:"المساعد الآلي", themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
   kickerOperations:"العمليات", kickerInsights:"التحليلات", notifications:"التنبيهات", export:"تصدير",
   btnSync:"مزامنة الآن", btnAddBooking:"إضافة حجز", searchPlaceholder:"ابحث باسم المريض، الهاتف، رقم الحجز...",
   allBranches:"كل الفروع", allStatuses:"كل الحالات", allDoctors:"كل الأطباء", allSources:"كل المصادر", btnClearFilters:"مسح الفلاتر", advancedFilters:"فلاتر متقدمة", fromDate:"من تاريخ", toDate:"إلى تاريخ",
@@ -3087,7 +3158,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"Clinic links", linksHint:"The same links the bot sends when a patient asks for our pages.", linkWeb:"Website",
   navUsers:"Users", titleUsers:"Users", subUsers:"Who can open the dashboard and what they see", usersTitle:"Users & permissions", usersHint:"Anyone who signs up from the login screen shows up here as “Waiting for approval”. Press “Edit” to activate them and set their permissions and branch.", uPending:"Waiting for approval", uApproved:"Active", uDisabled:"Disabled", uAdmin:"Admin (full access)", uStaff:"Staff", uAllBranches:"All branches", uEdit:"Edit", uSave:"Save", uSaved:"Saved", uSelfLock:"You can't disable your own account or remove your own admin role", uNoUsers:"No users yet", uStatusLbl:"Status", uRoleLbl:"Type", uBranchLbl:"Branch", uPermsLbl:"Permissions", uNoPerms:"No permissions", uLastLogin:"Last login", uNever:"never", uYou:"you", uAdminNote:"Admins see everything in every branch and manage users.", uBranchNote:"Leaving the branch on “All branches” lets this staff member see every branch.", permAttendance:"Attendance & payment", uSaveErr:"Couldn't save, try again", uResetPw:"Reset password", uResetPwNote:"The user will be signed out on every device. Give them the new password yourself.", uResetPwSave:"Save new password", uResetPwDone:"Password changed", uResetPwSelf:"Your password was changed. Sign in with the new one",
-  themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
+  chatLoading:"Loading", navChats:"Chats", titleChats:"Chats", subChats:"WhatsApp, Instagram and Facebook in one place", chatsInbox:"Chats inbox", chatAll:"All", chatWaiting:"Waiting for staff", chatHuman:"With staff", chatBot:"With the assistant", chatAllInboxes:"All numbers and pages", chatTake:"Take this chat", chatRelease:"Hand back to the assistant", chatWith:"With {n}", chatTaken:"This chat is with {n}", chatTakeFirst:"Take the chat first to reply", chatPh:"Write your reply here", chatSend:"Send", chatEmpty:"No chats yet", chatNotReady:"Chats will show here once they are switched on and the numbers and pages are connected", chatPick:"Pick a chat from the list", chatUnsent:"not sent to the client yet", chatWants:"{n} asked for a staff member", chatModeBot:"Assistant", chatModeWaiting:"Waiting for staff", chatModeHuman:"With staff", chatErr:"Could not do that. Try again.", chWhatsapp:"WhatsApp", chInstagram:"Instagram", chFacebook:"Facebook", chatBack:"Back", whoBot:"Assistant", themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
   kickerOperations:"Operations", kickerInsights:"Insights", notifications:"Notifications", export:"Export",
   btnSync:"Sync now", btnAddBooking:"Add booking", searchPlaceholder:"Search patient, phone, booking ID...",
   allBranches:"All branches", allStatuses:"All statuses", allDoctors:"All doctors", allSources:"All sources", btnClearFilters:"Clear filters", advancedFilters:"Advanced filters", fromDate:"From date", toDate:"To date",
@@ -3194,7 +3265,7 @@ function avatar(name){ return escHtml(String(name||'?').replace(/^د\.?\s*/,'').
 /* ========================= data ========================= */
 let D={now:'',bookings:[],leads:[],branches:[],services:[],doctors:[],schedule:[],activity:[]};
 function P(){ return (D.user&&D.user.perms)||{}; }
-function can(sec){ if(sec==='users') return !!P().admin; return (sec==='home'||sec==='opstatus') ? true : !!P()[sec]; }
+function can(sec){ if(sec==='users') return !!P().admin; if(sec==='chats') return !!(P().admin||P().chats||P().leads); return (sec==='home'||sec==='opstatus') ? true : !!P()[sec]; }
 function applyPerms(){
   const p=P();
   document.querySelectorAll('#nav button[data-section],#mBottomNav button[data-section]').forEach(b=>{ b.hidden=!can(b.dataset.section); });
@@ -3826,7 +3897,7 @@ function renderNotifications(){
 
 /* ========================= section handling ========================= */
 const secSearch={}; const PH={appointments:'phAppointments',leads:'phLeads',doctors:'phDoctors',patients:'phPatients'};
-const SECTIONS=['home','appointments','leads','doctors','branches','patients','finance','reports','activity','opstatus','users'];
+const SECTIONS=['home','appointments','leads','chats','doctors','branches','patients','finance','reports','activity','opstatus','users'];
 const CAPS={ // which filter controls make sense per section
   home:{search:1,branch:1}, appointments:{search:1,branch:1,status:1,adv:1,date:1,doctor:1,source:1}, leads:{search:1,status:1,adv:1,source:1},
   doctors:{search:1,branch:1}, branches:{branch:1}, patients:{search:1,branch:1}, finance:{branch:1}, reports:{branch:1}, activity:{}, opstatus:{}, users:{}
@@ -3851,7 +3922,7 @@ function showSection(id){
   $("#branch").hidden=!caps.branch||!!(D.user&&D.user.branch);
   $("#advancedToggle").hidden=!caps.adv; if(!caps.adv) $("#advancedFilters").classList.remove('open');
   const af=$("#advancedFilters").children; af[0].hidden=af[1].hidden=!caps.date; af[2].hidden=!caps.doctor; af[3].hidden=!caps.source;
-  fillSectionFilters(); refreshSectionTitle(); closeDrawer(); renderAll();
+  fillSectionFilters(); refreshSectionTitle(); closeDrawer(); renderAll(); if(id==='chats'||CH.ready===null) loadChats();
   window.scrollTo(0,0); const mn=document.querySelector('.main'); if(mn) mn.scrollTop=0; document.documentElement.scrollTop=0; document.body.scrollTop=0;
   if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
 }
@@ -3882,8 +3953,109 @@ function openPriceEditor(i){
   });
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-price-edit]'); if(b) openPriceEditor(Number(b.dataset.priceEdit)); });
+
+/* ========================= chats inbox (WhatsApp numbers, Instagram, Facebook) ========================= */
+const CH={list:[],open:null,thread:null,filter:'all',inbox:'',ready:null,lastTry:0,seen:null,busy:false};
+async function chatApi(action,params){
+  const d=await fetchJson(API.chats,{method:'POST',body:new URLSearchParams({token:getToken()||'',action,...(params||{})})});
+  if(d._http===401||d.code===401){ forceLogout(t('sessionExpired')); throw new Error('unauthorized'); }
+  return d;
+}
+function chatWhen(iso){ const st=cairoStamp(iso); return st.slice(0,10)===TODAY()?fmtTime(st.slice(11,16)):fmtDate(st.slice(0,10)); }
+function chatName(c){ return c.name||c.phone||c.key; }
+const CH_NAMES={whatsapp:'chWhatsapp',instagram:'chInstagram',facebook:'chFacebook'};
+const CH_MODE={bot:['chatModeBot','b-blue'],waiting:['chatModeWaiting','b-yellow'],human:['chatModeHuman','b-green']};
+async function loadChats(){
+  if(CH.busy||!can('chats')) return; CH.busy=true; CH.lastTry=Date.now();
+  try{
+    const d=await chatApi('list');
+    if(d&&d.ok){
+      CH.ready=true; CH.list=d.chats||[];
+      const waiting=CH.list.filter(c=>c.mode==='waiting');
+      if(CH.seen){ waiting.forEach(c=>{ const id='chat-'+c.key+'-'+c.mode_at; if(!CH.seen.has(id)) pushNotif({id,text:t('chatWants').replace('{n}',chatName(c)),section:'chats'}); }); }
+      CH.seen=new Set(waiting.map(c=>'chat-'+c.key+'-'+c.mode_at));
+    } else if(d&&(d.error==='not_ready'||d.code===503)) CH.ready=false;
+  }catch(e){}
+  CH.busy=false; renderChats();
+}
+async function loadThread(key,quiet){
+  try{
+    const d=await chatApi('thread',{key});
+    if(d&&d.ok&&CH.open===key){ const grew=!CH.thread||CH.thread.key!==key||(d.messages||[]).length!==CH.thread.messages.length; CH.thread={key,chat:d.chat,messages:d.messages||[]}; const c=CH.list.find(x=>x.key===key); if(c){ Object.assign(c,d.chat); c.unread=0; } renderChats(grew); }
+    else if(!quiet) toast(t('chatErr'),true);
+  }catch(e){ if(!quiet&&e.message!=='unauthorized') toast(t('chatErr'),true); }
+}
+function openChat(key){ CH.open=key; CH.thread=null; renderChats(); loadThread(key); }
+function closeChat(){ CH.open=null; CH.thread=null; renderChats(); }
+async function chatDo(action,body){
+  const key=CH.open; if(!key) return;
+  try{
+    const d=await chatApi(action,body!==undefined?{key,body}:{key});
+    if(d&&d.ok){ await loadThread(key,true); loadChats(); return true; }
+    toast(d&&d.error==='taken'?t('chatTaken').replace('{n}',d.agent_name||''):d&&d.error==='take_first'?t('chatTakeFirst'):d&&d.code===403?t('toastForbidden'):t('chatErr'),true);
+  }catch(e){ if(e.message!=='unauthorized') toast(t('chatErr'),true); }
+  return false;
+}
+function renderChats(scrollDown){
+  const wrap=$("#chatWrap"); if(!wrap) return;
+  const waitingN=CH.list.filter(c=>c.mode==='waiting').length;
+  [$("#navChatCount"),$("#mChatCount")].forEach(b=>{ if(b){ b.hidden=!waitingN; b.textContent=waitingN; } });
+  if(currentSection!=='chats') return;
+  $("#chatCount").textContent=CH.list.length;
+  const F=[['all','chatAll',CH.list.length],['waiting','chatWaiting',waitingN],['human','chatHuman',CH.list.filter(c=>c.mode==='human').length],['bot','chatBot',CH.list.filter(c=>c.mode==='bot').length]];
+  $("#chatFilters").innerHTML=F.map(f=>`<button type="button" class="qf-chip ${f[0]==='waiting'&&f[2]?'warn':''} ${CH.filter===f[0]?'on':''}" data-chat-filter="${f[0]}">${t(f[1])}<b>${f[2]}</b></button>`).join('');
+  const inboxes=[...new Set(CH.list.map(c=>c.inbox).filter(Boolean))];
+  const ib=$("#chatInboxes"); ib.hidden=inboxes.length<2;
+  ib.innerHTML=[['',t('chatAllInboxes')]].concat(inboxes.map(x=>[x,x])).map(x=>`<button type="button" class="qf-chip ${CH.inbox===x[0]?'on':''}" data-chat-inbox="${escHtml(x[0])}">${escHtml(x[1])}</button>`).join('');
+  const list=CH.list.filter(c=>(CH.filter==='all'||c.mode===CH.filter)&&(!CH.inbox||c.inbox===CH.inbox));
+  $("#chatList").innerHTML=CH.ready===false?`<div class="panel-empty"><svg><use href="#i-chat"/></svg>${t('chatNotReady')}</div>`
+    :list.map(c=>{ const m=CH_MODE[c.mode]||CH_MODE.bot; return `<button type="button" class="chat-item ${CH.open===c.key?'on':''} ${c.mode==='waiting'?'waiting':''}" data-chat="${escHtml(c.key)}">
+      <span class="chat-ava ch-${escHtml(c.channel)}">${escHtml(chatName(c).trim().charAt(0)||'؟')}</span>
+      <span class="chat-main"><b>${escHtml(chatName(c))}</b><small>${escHtml(c.last_text||'')}</small><span class="chat-tags"><span class="badge ${m[1]}">${t(m[0])}</span><span class="badge">${t(CH_NAMES[c.channel]||'chWhatsapp')}${c.inbox?' · '+escHtml(c.inbox):''}</span></span></span>
+      <span class="chat-side"><time>${escHtml(chatWhen(c.last_at))}</time>${c.unread?`<b class="chat-unread">${Number(c.unread)}</b>`:''}</span></button>`; }).join('')
+    ||`<div class="panel-empty"><svg><use href="#i-chat"/></svg>${t(CH.ready===null?'chatLoading':'chatEmpty')}</div>`;
+  wrap.classList.toggle('open-thread',!!CH.open);
+  const box=$("#chatThread"); const c=CH.open&&CH.list.find(x=>x.key===CH.open);
+  if(!c){ box.innerHTML=`<div class="panel-empty chat-pick"><svg><use href="#i-chat"/></svg>${t('chatPick')}</div>`; return; }
+  const me=String((getUser()||{}).email||(D.user&&D.user.email)||'').toLowerCase(); const mine=c.mode==='human'&&String(c.agent_email||'').toLowerCase()===me; const admin=!!P().admin;
+  const canReply=c.mode==='human'&&(mine||admin);
+  const m=CH_MODE[c.mode]||CH_MODE.bot;
+  const keep=$("#chatReply")?$("#chatReply").value:'';
+  const act=c.mode!=='human'?`<button type="button" class="btn primary" data-chat-act="take">${t('chatTake')}</button>`
+    :canReply?`<button type="button" class="btn" data-chat-act="release">${t('chatRelease')}</button>`
+    :`<span class="badge b-green">${escHtml(t('chatWith').replace('{n}',c.agent_name||''))}</span>`;
+  const msgs=CH.thread&&CH.thread.key===c.key?CH.thread.messages:null;
+  box.innerHTML=`<div class="chat-head"><button type="button" class="btn icon-only chat-back" data-chat-back aria-label="${t('chatBack')}"><svg><use href="#i-back"/></svg></button>
+      <div class="chat-who"><b>${escHtml(chatName(c))}</b><small>${t(CH_NAMES[c.channel]||'chWhatsapp')}${c.inbox?' · '+escHtml(c.inbox):''}${c.phone?' · <span dir="ltr">'+escHtml(c.phone)+'</span>':''}</small></div>
+      <span class="badge ${m[1]}">${t(m[0])}</span>${act}</div>
+    <div class="chat-msgs" id="chatMsgs">${msgs?msgs.map(x=>x.who==='system'?`<div class="chat-sys">${escHtml(x.author?x.author+' · ':'')}${escHtml(x.body)} · ${escHtml(chatWhen(x.created_at))}</div>`
+      :`<div class="chat-msg m-${escHtml(x.who)}"><div class="chat-bub">${escHtml(x.body)}</div><small>${escHtml(x.who==='client'?chatName(c):x.who==='bot'?t('whoBot'):(x.author||''))} · ${escHtml(chatWhen(x.created_at))}${x.who==='agent'&&x.sent===false?' · '+t('chatUnsent'):''}</small></div>`).join('')||`<div class="chat-sys">${t('chatEmpty')}</div>`
+      :`<div class="chat-sys">${t('chatLoading')}</div>`}</div>
+    <form class="chat-reply" id="chatForm"><textarea id="chatReply" rows="1" maxlength="2000" placeholder="${canReply?t('chatPh'):t('chatTakeFirst')}" ${canReply?'':'disabled'}></textarea><button type="submit" class="btn primary" id="chatSend" ${canReply?'':'disabled'} aria-label="${t('chatSend')}"><svg><use href="#i-send"/></svg><span>${t('chatSend')}</span></button></form>`;
+  if(canReply&&keep) $("#chatReply").value=keep;
+  const mb=$("#chatMsgs"); if(mb&&(scrollDown||!renderChats._k||renderChats._k!==c.key)) mb.scrollTop=mb.scrollHeight; renderChats._k=c.key;
+}
+document.addEventListener('click',e=>{
+  const it=e.target.closest('[data-chat]'); if(it) return openChat(it.dataset.chat);
+  const f=e.target.closest('[data-chat-filter]'); if(f){ CH.filter=f.dataset.chatFilter; return renderChats(); }
+  const ib=e.target.closest('[data-chat-inbox]'); if(ib){ CH.inbox=ib.dataset.chatInbox; return renderChats(); }
+  if(e.target.closest('[data-chat-back]')) return closeChat();
+  const a=e.target.closest('[data-chat-act]'); if(a){ a.disabled=true; chatDo(a.dataset.chatAct).then(()=>{ a.disabled=false; }); }
+});
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='chatForm') return; e.preventDefault();
+  const ta=$("#chatReply"), btn=$("#chatSend"); const body=ta.value.trim(); if(!body||btn.disabled) return;
+  btn.disabled=true; const ok=await chatDo('reply',body); if(ok&&$("#chatReply")) $("#chatReply").value=''; if($("#chatSend")) $("#chatSend").disabled=false;
+});
+document.addEventListener('keydown',e=>{ if(e.target.id==='chatReply'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); $("#chatForm").requestSubmit(); } });
+setInterval(()=>{
+  if(!getToken()||$("#appRoot").hidden||!can('chats')) return;
+  const since=Date.now()-CH.lastTry, here=currentSection==='chats';
+  if(CH.ready===false?since<300000:(!here&&since<60000)) return;
+  loadChats(); if(here&&CH.open&&!document.hidden) loadThread(CH.open,true);
+},20000);
 function renderAll(){
-  renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderPrices(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
+  renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderPrices(); renderChats(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
   const u=D.user||getUser(); if($("#roleChip")&&u) $("#roleChip").textContent=u.role||'—';
 }
 function openDrawer(){ $(".sidebar").classList.add("open"); $("#drawerBackdrop").classList.add("show"); }
