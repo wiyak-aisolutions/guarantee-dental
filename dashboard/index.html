@@ -2521,6 +2521,21 @@ html[data-theme="light"] .login-screen{--hero:#A9845F;--hero-hover:#957250}
 html[data-theme="light"] .kpi .kpi-ico.pink{background:linear-gradient(160deg,#F7EFE4,#EADBC7)!important}
 html[data-theme="light"] .kpi .kpi-ico.pink svg{color:#8C6A48!important;stroke:#8C6A48!important}
 html[data-theme="light"] .bar-col.today .bar-fill{background:linear-gradient(180deg,#C2A585,#A9845F)!important}
+/* sign-in: big faint logo drifting in the background, raised card with a slow soft sheen */
+.lg-mark{position:fixed;inset-inline-end:-6vmax;bottom:-8vmax;width:46vmax;max-width:720px;height:auto;border-radius:50%;opacity:.09;mix-blend-mode:multiply;filter:saturate(.7);pointer-events:none;z-index:0;animation:lgMark 22s ease-in-out infinite alternate;will-change:transform}
+html[data-theme="dark"] .lg-mark{mix-blend-mode:screen;opacity:.05;filter:invert(1) saturate(.4)}
+@keyframes lgMark{from{transform:translate3d(0,0,0) rotate(-4deg) scale(1)}to{transform:translate3d(-3vmax,-2.5vmax,0) rotate(5deg) scale(1.06)}}
+html[data-theme] .login-stack{position:relative;z-index:1}
+html[data-theme] .login-stack .login-card{overflow:hidden;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 4px rgba(91,62,34,.06),0 22px 34px -16px rgba(91,62,34,.30),0 54px 80px -44px rgba(91,62,34,.42)!important}
+html[data-theme] .login-stack .login-card::after{content:"";position:absolute;top:-20%;bottom:-20%;width:45%;inset-inline-start:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-16deg);animation:lgCardSheen 9s ease-in-out infinite;pointer-events:none;z-index:0}
+html[data-theme="dark"] .login-stack .login-card::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.06),transparent)}
+html[data-theme] .login-stack .login-card>*{position:relative;z-index:1}
+@keyframes lgCardSheen{0%,55%{inset-inline-start:-70%}100%{inset-inline-start:140%}}
+html[data-theme] .login-card .btn.primary,html[data-theme] .login-card button[type="submit"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 18px -10px rgba(122,92,62,.7)!important}
+/* smoother everywhere: softer corners and gentle transitions */
+html[data-theme]{--r-lg:14px;--r-md:10px;--r-sm:8px;scroll-behavior:smooth}
+html[data-theme] .btn,html[data-theme] .nav button,html[data-theme] input,html[data-theme] select,html[data-theme] .badge,html[data-theme] .td-item{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){.lg-mark,html[data-theme] .login-stack .login-card::after{animation:none}html[data-theme]{scroll-behavior:auto}}
 </style>
 
 </head>
@@ -2596,6 +2611,7 @@ html[data-theme="light"] .bar-col.today .bar-fill{background:linear-gradient(180
 </div></div>
 
 <div id="loginScreen" class="login-screen" hidden>
+  <img class="lg-mark" src="assets/logo-512.jpg" alt="" aria-hidden="true">
   <div class="login-stack">
   <aside class="login-hero">
     <span class="lh-grain" aria-hidden="true"></span><span class="lh-sheen" aria-hidden="true"></span>
