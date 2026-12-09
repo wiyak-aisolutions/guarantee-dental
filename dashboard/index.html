@@ -26,7 +26,7 @@ if(window.top!==window.self){ document.documentElement.style.display='none'; try
 <meta name="apple-mobile-web-app-title" content="مكتب المركز">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/logo-192.jpg">
-<title>مكتب المركز — Guarantee Dental Center</title>
+<title>مكتب المركز | Guarantee Dental Center</title>
 <link rel="icon" type="image/jpeg" href="assets/logo-192.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2240,8 +2240,24 @@ html[data-theme] input,html[data-theme] select,html[data-theme] textarea{transit
 html[data-theme="dark"]{color-scheme:dark}
 html[data-theme="light"]{color-scheme:light}
 html[data-theme] .p-ph{background:var(--hero)!important;color:#FFFFFF!important;box-shadow:none!important;border:0!important}
-/* motion: none on page change (an ERP screen answers at once) */
+/* motion: off by default; a page change gets one short fade, cards and rows follow in order */
 html[data-theme] .section *,html[data-theme] .section{animation:none!important}
+html[data-theme] .section.section-enter{animation:secIn .2s var(--ease) both!important}
+html[data-theme] .section.section-enter .kpi,html[data-theme] .section.section-enter .card{animation:mdIn .26s var(--ease) both!important}
+html[data-theme] .section.section-enter .kpis .kpi:nth-child(2){animation-delay:.04s!important}
+html[data-theme] .section.section-enter .kpis .kpi:nth-child(3){animation-delay:.08s!important}
+html[data-theme] .section.section-enter .kpis .kpi:nth-child(4){animation-delay:.12s!important}
+html[data-theme] .section.section-enter .kpis .kpi:nth-child(5){animation-delay:.16s!important}
+html[data-theme] .section.section-enter .grid .card{animation-delay:.1s!important}
+html[data-theme] .section.section-enter tbody tr{animation:rowIn .2s ease both!important}
+@keyframes mdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html[data-theme] .modal.open{animation:mdScrim .16s ease both}
+html[data-theme] .modal.open .modal-box{animation:mdSheet .22s var(--ease) both!important}
+@keyframes mdScrim{from{opacity:0}to{opacity:1}}
+@keyframes mdSheet{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+html[data-theme] .btn:active{transform:scale(.98)!important}
+html[data-theme] tr.clickable{transition:background-color .12s ease}
+@media (prefers-reduced-motion:reduce){html[data-theme] .section.section-enter,html[data-theme] .section.section-enter *,html[data-theme] .modal.open,html[data-theme] .modal.open .modal-box{animation:none!important}}
 html[data-theme] .section .spin,html[data-theme] .section .spinner,html[data-theme] .section .skeleton{animation:revert!important}
 html[data-theme] .gl-glide{display:none!important}
 html[data-theme] .nav button,html[data-theme] .m-bottomnav button{transition:none!important}
@@ -2250,124 +2266,73 @@ html.gl-pill[dir="ltr"] .nav button.active{box-shadow:inset 3px 0 0 var(--blue)!
 html.gl-pill .m-bottomnav button.active{background:var(--sel)!important}
 </style>
 <style id="login-motion">
-/* Login screen only: calm moving background + living logo. Colours follow the ERP blue. No motion if the device asks for less. */
-html[data-theme] .login-screen{background:
-  radial-gradient(circle at 1px 1px,rgba(15,108,189,.10) 1px,transparent 1.5px) 0 0/22px 22px,
-  linear-gradient(165deg,#F7FAFD 0%,#EAF2FA 55%,#DCEAF7 100%)!important;overflow-x:hidden;overflow-y:auto!important}
-html[data-theme="dark"] .login-screen{background:
-  radial-gradient(circle at 1px 1px,rgba(120,180,240,.09) 1px,transparent 1.5px) 0 0/22px 22px,
-  linear-gradient(165deg,#0E1722 0%,#101D2C 55%,#0B2440 100%)!important}
-html[data-theme] .login-screen::before,html[data-theme] .login-screen::after{display:block!important;content:"";position:fixed;border-radius:50%;filter:blur(64px);pointer-events:none;z-index:0;will-change:transform}
-html[data-theme] .login-screen::before{width:540px;height:540px;inset-block-start:-180px;inset-inline-end:-140px;background:radial-gradient(circle,rgba(15,108,189,.34),rgba(15,108,189,0) 70%);animation:lgDriftA 22s ease-in-out infinite alternate}
-html[data-theme] .login-screen::after{width:600px;height:600px;inset-block-end:-220px;inset-inline-start:-180px;background:radial-gradient(circle,rgba(56,168,214,.30),rgba(56,168,214,0) 70%);animation:lgDriftB 28s ease-in-out infinite alternate}
-html[data-theme="dark"] .login-screen::before{background:radial-gradient(circle,rgba(15,108,189,.50),rgba(15,108,189,0) 70%)}
-html[data-theme="dark"] .login-screen::after{background:radial-gradient(circle,rgba(56,168,214,.28),rgba(56,168,214,0) 70%)}
-@keyframes lgDriftA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-90px,110px,0) scale(1.18)}}
-@keyframes lgDriftB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(110px,-90px,0) scale(1.12)}}
-html[data-theme] .login-stack .login-card{box-shadow:0 1px 2px rgba(16,42,67,.06),0 18px 44px rgba(15,74,130,.14)!important;animation:lgRise .55s cubic-bezier(.2,.7,.2,1) both!important}
-html[data-theme="dark"] .login-stack .login-card{box-shadow:0 18px 44px rgba(0,0,0,.5)!important}
-html[data-theme] .login-lang,html[data-theme] .login-links{animation:lgRise .55s cubic-bezier(.2,.7,.2,1) .12s both}
-@keyframes lgRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-html[data-theme] .login-logo{position:relative;animation:lgFloat 5.5s ease-in-out infinite}
-html[data-theme] .login-logo::before,html[data-theme] .login-logo::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid rgba(15,108,189,.45);opacity:0;pointer-events:none;animation:lgRing 3.6s ease-out infinite}
-html[data-theme] .login-logo::after{animation-delay:1.8s}
-@keyframes lgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes lgRing{0%{opacity:.55;transform:scale(.98)}70%,100%{opacity:0;transform:scale(1.16)}}
-/* --- Card shape and strong, readable text --- */
-html[data-theme] .login-stack{width:min(432px,100%)!important;gap:16px}
-html[data-theme] .login-stack .login-card{position:relative;overflow:hidden;border-radius:18px!important;border:1px solid #D5DFEA!important;background:#FFFFFF!important;padding:36px 30px 24px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-theme="dark"] .login-stack .login-card{background:#152232!important;border-color:#27394D!important}
-html[data-theme] .login-stack .login-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#0F6CBD,#38A8D6,#0F6CBD);background-size:200% 100%;animation:lgBar 6s linear infinite}
-@keyframes lgBar{to{background-position:-200% 0}}
-html[data-theme] .login-logo{width:104px!important;height:104px!important;border-radius:24px!important;margin-bottom:18px!important;box-shadow:0 6px 18px rgba(15,74,130,.16)!important}
-html[data-theme] .login-logo img{border-radius:20px!important}
-html[data-theme] .login-title{font-size:23px!important;font-weight:700!important;color:#0B1F33!important;letter-spacing:0}
-html[data-theme] .login-sub{font-size:14.5px!important;font-weight:500!important;color:#33475B!important;margin:6px 0 24px!important}
-html[data-theme="dark"] .login-title{color:#F2F6FA!important}
-html[data-theme="dark"] .login-sub{color:#C3D0DD!important}
-html[data-theme] .login-stack .auth-tabs{border-radius:12px!important;padding:4px!important;background:#EEF3F8!important;border:1px solid #D5DFEA!important;margin-bottom:22px}
-html[data-theme] .login-stack .auth-tab{border-radius:9px!important;font-size:14.5px!important;font-weight:600!important;color:#1E3550!important;padding:12px!important;transition:background .22s var(--ease),color .22s var(--ease)!important}
-html[data-theme] .login-stack .auth-tab.active{color:#FFFFFF!important;box-shadow:0 4px 10px rgba(15,108,189,.28)!important}
-html[data-theme="dark"] .login-stack .auth-tabs{background:#0F1A27!important;border-color:#27394D!important}
-html[data-theme="dark"] .login-stack .auth-tab{color:#C3D0DD!important}
-html[data-theme] .login-stack .auth-form{gap:16px}
-html[data-theme] .login-stack .auth-field label{font-size:13.5px!important;font-weight:600!important;color:#0B1F33!important;margin-bottom:7px}
-html[data-theme="dark"] .login-stack .auth-field label{color:#E6EDF4!important}
-html[data-theme] .login-stack .auth-field input{min-height:50px;border-radius:11px!important;border:1.5px solid #B7C4D2!important;background:#FFFFFF!important;color:#0B1F33!important;font-size:16px!important;font-weight:500;padding:12px 14px!important;box-shadow:none!important;transition:border-color .18s var(--ease),box-shadow .18s var(--ease),transform .18s var(--ease)!important}
-html[data-theme] .login-stack .auth-field input:hover{border-color:#7FA6CC!important}
-html[data-theme] .login-stack .auth-field input:focus{border-color:#0F6CBD!important;box-shadow:0 0 0 4px rgba(15,108,189,.18)!important;transform:translateY(-1px)}
-html[data-theme="dark"] .login-stack .auth-field input{background:#0F1A27!important;border-color:#3A4F66!important;color:#F2F6FA!important}
-html[data-theme] .login-stack .remember-row{font-size:14px;font-weight:500;color:#1E3550!important}
-html[data-theme="dark"] .login-stack .remember-row{color:#C3D0DD!important}
-html[data-theme] .login-stack .auth-submit{position:relative;overflow:hidden;min-height:52px;border-radius:11px!important;font-size:15.5px!important;font-weight:700!important;box-shadow:0 8px 20px rgba(15,108,189,.30)!important;transition:transform .16s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)!important}
-html[data-theme] .login-stack .auth-submit:hover{transform:translateY(-1px)!important;box-shadow:0 12px 26px rgba(15,108,189,.36)!important}
-html[data-theme] .login-stack .auth-submit:active{transform:scale(.985)!important}
-html[data-theme] .login-stack .auth-submit::after{display:block!important;content:"";position:absolute;inset-block:0;inset-inline-start:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:skewX(-18deg);animation:lgSheen 4.5s ease-in-out infinite;pointer-events:none}
-@keyframes lgSheen{0%,62%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
-html[data-theme] .login-stack .login-error{font-size:13.5px;font-weight:600;border-radius:10px;animation:lgShake .38s ease both}
-html[data-theme] .login-stack .login-error.login-ok{animation:lgRise .3s ease both}
-@keyframes lgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-html[data-theme] .login-stack .auth-form:not([hidden]){animation:lgForm .32s var(--ease) both}
-@keyframes lgForm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-html[data-theme] .login-stack .login-lang{border-radius:11px!important;background:#FFFFFF!important;border:1px solid #D5DFEA!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-theme] .login-stack .login-lang .lang-btn{font-weight:600;color:#1E3550}
-html[data-theme] .login-links a{background:#FFFFFF!important;border:1px solid #D5DFEA!important;border-radius:12px!important;color:#0B1F33!important;font-weight:600!important;font-size:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)!important}
-html[data-theme] .login-links a:hover{transform:translateY(-2px)!important;border-color:#0F6CBD!important;box-shadow:0 8px 18px rgba(15,74,130,.14)!important}
-html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .login-lang{background:#152232!important;border-color:#27394D!important;color:#E6EDF4!important}
-/* --- Staggered entrance: each part of the card arrives in turn --- */
-html[data-theme] .login-card>.login-logo,html[data-theme] .login-card>.login-title,html[data-theme] .login-card>.login-sub,html[data-theme] .login-card>.auth-tabs,html[data-theme] .login-card>.wy-login{opacity:0;animation:lgIn .5s cubic-bezier(.2,.7,.2,1) forwards}
-html[data-theme] .login-card>.login-logo{animation:lgLogoIn .7s cubic-bezier(.2,.9,.3,1.2) .1s forwards,lgFloat 5.5s ease-in-out .9s infinite}
-html[data-theme] .login-card>.login-title{animation-delay:.22s}
-html[data-theme] .login-card>.login-sub{animation-delay:.3s}
-html[data-theme] .login-card>.auth-tabs{animation-delay:.38s}
-html[data-theme] .login-card>.wy-login{animation-delay:.62s}
-@keyframes lgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes lgLogoIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-/* --- Background: slow moving dot field --- */
-html[data-theme] .login-screen{animation:lgDots 40s linear infinite}
-@keyframes lgDots{to{background-position:220px 220px,0 0}}
-@media (max-width:600px){html[data-theme] .login-stack .login-card{padding:30px 20px 20px!important}html[data-theme] .login-screen::before{width:360px;height:360px}html[data-theme] .login-screen::after{width:400px;height:400px}}
-@media (prefers-reduced-motion:reduce){
-  html[data-theme] .login-screen::before,html[data-theme] .login-screen::after,html[data-theme] .login-logo,html[data-theme] .login-logo::before,html[data-theme] .login-logo::after,html[data-theme] .login-stack .login-card,html[data-theme] .login-lang,html[data-theme] .login-links,html[data-theme] .login-screen,html[data-theme] .login-card::before,html[data-theme] .login-card>*,html[data-theme] .login-stack .auth-submit::after,html[data-theme] .login-stack .login-error{animation:none!important;opacity:1!important}
+/* Login screen. Flat colours, plain type, short one-time motion. Nothing loops, nothing glows. */
+html[data-theme] .login-screen{background:#F3F5F8!important;overflow-x:hidden;overflow-y:auto!important}
+html[data-theme="dark"] .login-screen{background:#0E151D!important}
+html[data-theme] .login-screen::before,html[data-theme] .login-screen::after{display:none!important}
+html[data-theme] .login-stack{width:min(420px,100%)!important;gap:14px;animation:lgRise .32s cubic-bezier(.3,0,.1,1) both}
+@keyframes lgRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html[data-theme] .login-stack .login-card{border-radius:14px!important;border:1px solid #D9E0E7!important;background:#FFFFFF!important;padding:34px 30px 22px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+html[data-theme="dark"] .login-stack .login-card{background:#16202B!important;border-color:#2A3847!important;box-shadow:none!important}
+html[data-theme] .login-logo{width:92px!important;height:92px!important;border-radius:20px!important;padding:4px!important;margin-bottom:16px!important;box-shadow:none!important;border:1px solid #E3E8EE;animation:lgLogo .4s cubic-bezier(.3,0,.1,1) .08s both}
+html[data-theme] .login-logo img{border-radius:16px!important}
+@keyframes lgLogo{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+html[data-theme] .login-title{font-size:22px!important;font-weight:700!important;color:#101828!important;letter-spacing:0}
+html[data-theme] .login-sub{font-size:14.5px!important;font-weight:500!important;color:#344054!important;margin:6px 0 24px!important}
+html[data-theme="dark"] .login-title{color:#F2F5F8!important}
+html[data-theme="dark"] .login-sub{color:#C4CEDA!important}
+html[data-theme] .login-stack .auth-tabs{position:relative;border-radius:10px!important;padding:4px!important;background:#EEF1F5!important;border:1px solid #D9E0E7!important;margin-bottom:22px}
+html[data-theme] .login-stack .auth-tab{position:relative;z-index:1;border-radius:7px!important;font-size:14.5px!important;font-weight:600!important;color:#344054!important;padding:11px!important;transition:color .2s ease!important}
+html[data-theme] .login-stack .auth-tab.active{color:#FFFFFF!important;box-shadow:none!important}
+@supports selector(:has(*)){
+  html[data-theme] .login-stack .auth-tabs::before{content:"";position:absolute;inset-block:4px;inset-inline-start:4px;width:calc(50% - 4px);border-radius:7px;background:var(--hero);transition:inset-inline-start .26s cubic-bezier(.3,0,.1,1)}
+  html[data-theme] .login-stack .auth-tabs:has([data-auth-tab="signup"].active)::before{inset-inline-start:50%}
+  html[data-theme] .login-stack .auth-tab.active{background:transparent!important}
 }
-/* --- Brand panel beside the card (wide screens only) --- */
+html[data-theme="dark"] .login-stack .auth-tabs{background:#0E151D!important;border-color:#2A3847!important}
+html[data-theme="dark"] .login-stack .auth-tab{color:#C4CEDA!important}
+html[data-theme] .login-stack .auth-form{gap:16px}
+html[data-theme] .login-stack .auth-form:not([hidden]){animation:lgFade .18s ease both}
+@keyframes lgFade{from{opacity:0}to{opacity:1}}
+html[data-theme] .login-stack .auth-field label{font-size:13.5px!important;font-weight:600!important;color:#101828!important;margin-bottom:7px}
+html[data-theme="dark"] .login-stack .auth-field label{color:#E6EBF1!important}
+html[data-theme] .login-stack .auth-field input{min-height:48px;border-radius:8px!important;border:1.5px solid #AEB9C6!important;background:#FFFFFF!important;color:#101828!important;font-size:16px!important;font-weight:500;padding:11px 14px!important;box-shadow:none!important;transition:border-color .15s ease,box-shadow .15s ease!important}
+html[data-theme] .login-stack .auth-field input:hover{border-color:#7C8B9C!important}
+html[data-theme] .login-stack .auth-field input:focus{border-color:var(--hero)!important;box-shadow:0 0 0 3px rgba(15,108,189,.22)!important}
+html[data-theme="dark"] .login-stack .auth-field input{background:#0E151D!important;border-color:#3B4B5C!important;color:#F2F5F8!important}
+html[data-theme] .login-stack .remember-row{font-size:14px;font-weight:500;color:#344054!important}
+html[data-theme="dark"] .login-stack .remember-row{color:#C4CEDA!important}
+html[data-theme] .login-stack .auth-submit{min-height:50px;border-radius:8px!important;font-size:15.5px!important;font-weight:700!important;box-shadow:none!important;transition:background-color .15s ease,transform .1s ease-out!important}
+html[data-theme] .login-stack .auth-submit:active{transform:scale(.985)!important}
+html[data-theme] .login-stack .login-error{font-size:13.5px;font-weight:600;border-radius:8px;animation:lgShake .36s ease both}
+html[data-theme] .login-stack .login-error.login-ok{animation:lgFade .2s ease both}
+@keyframes lgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+html[data-theme] .login-stack .login-lang{border-radius:9px!important;background:#FFFFFF!important;border:1px solid #D9E0E7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme] .login-stack .login-lang .lang-btn{font-weight:600;color:#344054}
+html[data-theme] .login-links a{background:#FFFFFF!important;border:1px solid #D9E0E7!important;border-radius:9px!important;color:#101828!important;font-weight:600!important;font-size:14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;transition:border-color .15s ease,background-color .15s ease!important}
+html[data-theme] .login-links a:hover{border-color:#7C8B9C!important;background:#F8FAFC!important}
+html[data-theme="dark"] .login-links a,html[data-theme="dark"] .login-stack .login-lang{background:#16202B!important;border-color:#2A3847!important;color:#E6EBF1!important}
+@media (max-width:600px){html[data-theme] .login-stack .login-card{padding:28px 20px 18px!important}}
+/* Side panel on wide screens: greeting, today's date and the time. Plain navy, no effects. */
 .login-hero{display:none}
 @media (min-width:980px){
-  html[data-theme] .login-stack{width:min(1000px,100%)!important;display:grid!important;grid-template-columns:1.05fr 432px;grid-template-areas:"hero lang" "hero card" "hero links";column-gap:28px;row-gap:14px;align-items:start}
+  html[data-theme] .login-stack{width:min(960px,100%)!important;display:grid!important;grid-template-columns:1fr 420px;grid-template-areas:"hero lang" "hero card" "hero links";column-gap:24px;row-gap:14px;align-items:start}
   html[data-theme] .login-stack .login-lang{grid-area:lang;justify-self:end}
   html[data-theme] .login-stack .login-card{grid-area:card}
   html[data-theme] .login-stack .login-links{grid-area:links}
-  .login-hero{grid-area:hero;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;overflow:hidden;border-radius:22px;padding:44px 40px;color:#fff;background:linear-gradient(150deg,#0F6CBD 0%,#0B5699 48%,#083B6C 100%);box-shadow:0 24px 54px rgba(8,59,108,.32);animation:lgRise .6s cubic-bezier(.2,.7,.2,1) both}
-  .lh-orb{position:absolute;border-radius:50%;pointer-events:none}
-  .lh-o1{width:360px;height:360px;inset-block-start:-140px;inset-inline-end:-110px;background:radial-gradient(circle,rgba(120,205,255,.55),rgba(120,205,255,0) 68%);animation:lgDriftA 16s ease-in-out infinite alternate}
-  .lh-o2{width:300px;height:300px;inset-block-end:-120px;inset-inline-start:-90px;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 68%);animation:lgDriftB 20s ease-in-out infinite alternate}
-  .lh-grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/34px 100%;-webkit-mask-image:radial-gradient(circle at 70% 30%,#000,transparent 75%);mask-image:radial-gradient(circle at 70% 30%,#000,transparent 75%);animation:lgGrid 18s linear infinite}
-  @keyframes lgGrid{to{background-position:0 34px,34px 0}}
-  .login-hero>*:not(.lh-orb):not(.lh-grid){position:relative;z-index:1}
-  .lh-live{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:13.5px;font-weight:600}
-  .lh-live i{width:9px;height:9px;border-radius:50%;background:#5BE38A;box-shadow:0 0 0 0 rgba(91,227,138,.7);animation:lgLive 1.8s ease-out infinite}
-  @keyframes lgLive{to{box-shadow:0 0 0 11px rgba(91,227,138,0)}}
-  .lh-title{margin:6px 0 0;font-size:34px;line-height:1.35;font-weight:700;color:#fff;animation:lgIn .6s cubic-bezier(.2,.7,.2,1) .15s both}
-  .lh-sub{margin:0;font-size:16.5px;line-height:1.8;font-weight:500;color:#E4F1FC;animation:lgIn .6s cubic-bezier(.2,.7,.2,1) .25s both}
-  .lh-panel{margin-top:10px;display:grid;gap:10px;padding:16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);animation:lgIn .6s cubic-bezier(.2,.7,.2,1) .35s both}
-  .lh-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;color:#0B1F33;font-size:15px;opacity:0;animation:lgRow .5s cubic-bezier(.2,.7,.2,1) forwards}
-  .lh-row:nth-child(1){animation-delay:.55s}.lh-row:nth-child(2){animation-delay:.7s}.lh-row:nth-child(3){animation-delay:.85s}
-  @keyframes lgRow{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
-  html[dir="ltr"] .lh-row{animation-name:lgRowL}
-  @keyframes lgRowL{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
-  .lh-row b{flex:1;font-weight:600}
-  .lh-ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:#EBF3FC;color:#0F6CBD}
-  .lh-ic svg{width:19px;height:19px}
-  .lh-tick{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:50%;background:#DFF6DD;color:#0E700E;transform:scale(0);animation:lgTick .4s cubic-bezier(.2,.9,.3,1.4) forwards}
-  .lh-row:nth-child(1) .lh-tick{animation-delay:1.1s}.lh-row:nth-child(2) .lh-tick{animation-delay:1.3s}.lh-row:nth-child(3) .lh-tick{animation-delay:1.5s}
-  .lh-tick svg{width:14px;height:14px}
-  @keyframes lgTick{to{transform:scale(1)}}
-  .lh-bars{display:flex;align-items:flex-end;gap:8px;height:74px;padding:12px 6px 2px}
-  .lh-bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.55));transform-origin:bottom;animation:lgBars 3.2s ease-in-out infinite alternate}
-  .lh-bars i:nth-child(1){height:42%}.lh-bars i:nth-child(2){height:66%;animation-delay:.2s}.lh-bars i:nth-child(3){height:50%;animation-delay:.4s}.lh-bars i:nth-child(4){height:84%;animation-delay:.6s}.lh-bars i:nth-child(5){height:60%;animation-delay:.8s}.lh-bars i:nth-child(6){height:92%;animation-delay:1s}.lh-bars i:nth-child(7){height:74%;animation-delay:1.2s}
-  @keyframes lgBars{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+  .login-hero{grid-area:hero;align-self:stretch;display:flex;flex-direction:column;border-radius:14px;padding:40px;color:#FFFFFF;background:#0B3A66}
+  .lh-kicker{font-size:14px;font-weight:600;color:#C9DCEF}
+  .lh-mid{margin-block:auto;padding-block:32px}
+  .lh-title{margin:0;font-size:38px;line-height:1.3;font-weight:700;color:#FFFFFF}
+  .lh-date{margin-top:10px;font-size:18px;font-weight:500;color:#DCE8F4}
+  .lh-time{margin-top:26px;font-size:56px;line-height:1;font-weight:600;color:#FFFFFF;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .lh-foot{display:flex;align-items:center;gap:9px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:500;color:#DCE8F4}
+  .lh-foot svg{width:17px;height:17px;flex:none}
 }
-@media (prefers-reduced-motion:reduce){.login-hero,.login-hero *{animation:none!important;opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] .login-stack,html[data-theme] .login-logo,html[data-theme] .login-stack .auth-form,html[data-theme] .login-stack .login-error{animation:none!important}
+  html[data-theme] .login-stack .auth-tabs::before{transition:none}
+}
 </style>
 
 </head>
@@ -2444,17 +2409,10 @@ html[data-theme] .login-screen{animation:lgDots 40s linear infinite}
 
 <div id="loginScreen" class="login-screen" hidden>
   <div class="login-stack">
-  <aside class="login-hero" aria-hidden="true">
-    <span class="lh-orb lh-o1"></span><span class="lh-orb lh-o2"></span><span class="lh-grid"></span>
-    <div class="lh-top"><span class="lh-live"><i></i><span data-i18n="heroLive">النظام شغال دلوقتي</span></span></div>
-    <h2 class="lh-title" data-i18n="heroTitle">كل شغل المركز في شاشة واحدة</h2>
-    <p class="lh-sub" data-i18n="heroSub">المواعيد والليدز والحسابات لكل الفروع، لحظة بلحظة.</p>
-    <div class="lh-panel">
-      <div class="lh-row"><span class="lh-ic"><svg><use href="#i-calendar"/></svg></span><b data-i18n="heroF1">مواعيد كل الفروع</b><span class="lh-tick"><svg><use href="#i-check"/></svg></span></div>
-      <div class="lh-row"><span class="lh-ic"><svg><use href="#i-funnel"/></svg></span><b data-i18n="heroF2">متابعة الليدز من أول رسالة</b><span class="lh-tick"><svg><use href="#i-check"/></svg></span></div>
-      <div class="lh-row"><span class="lh-ic"><svg><use href="#i-wallet"/></svg></span><b data-i18n="heroF3">حسابات وتقرير يومي</b><span class="lh-tick"><svg><use href="#i-check"/></svg></span></div>
-      <div class="lh-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
+  <aside class="login-hero">
+    <div class="lh-kicker" data-i18n="heroDesk">مكتب المركز</div>
+    <div class="lh-mid"><h2 class="lh-title" id="lhGreet"></h2><div class="lh-date" id="lhDate"></div><div class="lh-time" id="lhTime"></div></div>
+    <div class="lh-foot"><svg><use href="#i-lock"/></svg><span data-i18n="heroStaff">الدخول لموظفي المركز فقط</span></div>
   </aside>
   <div class="login-lang" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="ar">العربية</button><button type="button" class="lang-btn" data-lang="en">English</button></div>
   <div class="login-card">
@@ -2751,7 +2709,7 @@ const I18N = {
   weekBookingsTitle:"الحجوزات خلال الأسبوع", windowTotalLabel:"إجمالي 7 أيام", bookingsUnit:"حجز", todayShort:"اليوم", avgShort:"متوسط يومي",
   opStatusTitle:"حالة التشغيل", connected:"متصل", connecting:"جاري الاتصال", working:"يعمل", offlineShort:"غير متصل", notLinked:"لم يُربط بعد", ready:"جاهز لاستقبال الليدز",
   integWaSub:"بوت الحجز التلقائي", leadFormTitle:"استقبال الليدز", integLeadSub:"فورم الموقع وإعلانات Meta", integN8nSub:"الأتمتة وواجهة الحجز", integGsSub:"الحجوزات والليدز والجداول", lastSyncLabel:"آخر مزامنة",
-  liveConnecting:"جاري الاتصال…", liveOnline:"متصل — بيانات مباشرة", liveOffline:"تعذر الاتصال بالخادم. حاول مرة أخرى بعد لحظات",
+  liveConnecting:"جاري الاتصال…", liveOnline:"متصل، بيانات مباشرة", liveOffline:"تعذر الاتصال بالخادم. حاول مرة أخرى بعد لحظات",
   todayApptsTitle:"مواعيد اليوم", viewAll:"عرض الكل", details:"التفاصيل", noApptsToday:"لا توجد مواعيد اليوم",
   apptsManageTitle:"إدارة المواعيد", leadsManageTitle:"متابعة الليدز", noMatching:"لا توجد نتائج مطابقة",
   colTime:"الموعد", colPatient:"المريض", colService:"الخدمة", colDoctor:"الطبيب", colBranch:"الفرع", colSource:"المصدر", colStatus:"الحالة", colAction:"إجراء",
@@ -2780,7 +2738,7 @@ const I18N = {
   addressLbl:"العنوان", areaLbl:"المنطقة", branchPhone:"تليفون الفرع", visitsWord:"زيارة", noShowWord:"لم يحضر",
   installTitle:"تثبيت تطبيق Guarantee", installSub:"افتح اللوحة مباشرة من الشاشة الرئيسية", installBtn:"تثبيت", iosSheetTitle:"تثبيت التطبيق على آيفون", iosStep1:"اضغط زر المشاركة في شريط Safari", iosStep2:"اختر «إضافة إلى الشاشة الرئيسية»", iosStep3:"اضغط «إضافة» ليظهر التطبيق مع باقي تطبيقاتك", gotIt:"تم",
   themeToDark:"تفعيل الوضع الليلي", themeToLight:"تفعيل الوضع النهاري",
-  heroLive:"النظام شغال دلوقتي", heroTitle:"كل شغل المركز في شاشة واحدة", heroSub:"المواعيد والليدز والحسابات لكل الفروع، لحظة بلحظة.", heroF1:"مواعيد كل الفروع", heroF2:"متابعة الليدز من أول رسالة", heroF3:"حسابات وتقرير يومي",
+  heroDesk:"مكتب المركز", heroStaff:"الدخول لموظفي المركز فقط", heroMorning:"صباح الخير", heroEvening:"مساء الخير",
   loginSub:"سجّل الدخول للمتابعة", tabSignIn:"تسجيل الدخول", tabSignUp:"إنشاء حساب", fieldEmail:"البريد الإلكتروني", fieldPassword:"كلمة المرور", fieldName:"الاسم", fieldConfirmPassword:"تأكيد كلمة المرور",
   rememberMe:"تذكرني على هذا الجهاز", signIn:"تسجيل الدخول", createAccount:"إنشاء الحساب", logout:"تسجيل الخروج",
   loginFailed:"البريد الإلكتروني أو كلمة المرور غير صحيحة", tooMany:"محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة", idleOut:"تم تسجيل خروجك بسبب عدم الاستخدام", loginConnFailed:"تعذر الاتصال بخادم تسجيل الدخول", sessionExpired:"انتهت الجلسة. سجّل الدخول مرة أخرى",
@@ -2792,7 +2750,7 @@ const I18N = {
   finTitle:"ملخص الحسابات", finToday:"اليوم", finWeek:"الأسبوع", finMonth:"الشهر", finAll:"الكل", finBranchTitle:"الدخل والإشغال لكل فرع", revByService:"الدخل حسب الخدمة", revByDoctor:"الدخل حسب الطبيب",
   finCollected:"المحصّل (حضروا)", finExpected:"المتوقع (مؤكد وبانتظار)", finAvg:"متوسط قيمة الزيارة", finOccupancy:"نسبة الإشغال", finOccSub:"ساعات محجوزة من ساعات العمل", finVisits:"زيارة", finRange:"الفترة", finNote:"الأسعار الافتراضية من قائمة الخدمات، والمبلغ الفعلي يُسجَّل عند تأكيد الحضور.", finTotal:"الإجمالي",
   waReminder:"تذكير واتساب", remSent:"تم الإرسال، بانتظار الرد", remConfirmed:"أكّد المريض", remCancelled:"ألغى المريض عبر واتساب", fbLbl:"تقييم المريض", fb3:"ممتاز", fb2:"جيد", fb1:"يحتاج تحسينًا",
-  fuNone:"لا توجد متابعة", fuDays:"بعد {n} أيام", fuWeek:"بعد أسبوع", fuTwoWeeks:"بعد أسبوعين", fuMonth:"بعد شهر", fuPickDate:"تاريخ محدد", fuNeeded:"هل تحتاج متابعة؟", fuDateLbl:"تاريخ المتابعة", fuNoteLbl:"سبب المتابعة", fuNotePh:"مثال: حشو مؤقت، ثم تركيب الحشو النهائي", fuDateMissing:"اختر تاريخ المتابعة", materialsCost:"تكلفة الخامات", netLbl:"الصافي", toastAttendedFu:"تم تأكيد الحضور — المتابعة {d}", followupLbl:"المتابعة", fuPending:"بانتظار", fuDone:"تمت", fuCancelled:"ملغاة", fuBooked:"تم حجزها", fuMarkDone:"تمت المتابعة", fuCancel:"إلغاء المتابعة", qfFollowup:"متابعات مستحقة", invalidFollowup:"تاريخ المتابعة يجب أن يكون بعد اليوم",
+  fuNone:"لا توجد متابعة", fuDays:"بعد {n} أيام", fuWeek:"بعد أسبوع", fuTwoWeeks:"بعد أسبوعين", fuMonth:"بعد شهر", fuPickDate:"تاريخ محدد", fuNeeded:"هل تحتاج متابعة؟", fuDateLbl:"تاريخ المتابعة", fuNoteLbl:"سبب المتابعة", fuNotePh:"مثال: حشو مؤقت، ثم تركيب الحشو النهائي", fuDateMissing:"اختر تاريخ المتابعة", materialsCost:"تكلفة الخامات", netLbl:"الصافي", toastAttendedFu:"تم تأكيد الحضور، المتابعة {d}", followupLbl:"المتابعة", fuPending:"بانتظار", fuDone:"تمت", fuCancelled:"ملغاة", fuBooked:"تم حجزها", fuMarkDone:"تمت المتابعة", fuCancel:"إلغاء المتابعة", qfFollowup:"متابعات مستحقة", invalidFollowup:"تاريخ المتابعة يجب أن يكون بعد اليوم",
   colNet:"الصافي", finMaterials:"خامات", finNet:"الصافي بعد الخامات", finNetSub:"المحصّل ناقص تكلفة الخامات", colCollected:"المحصّل", colExpected:"المتوقع", colOccupancy:"الإشغال", amountLbl:"المبلغ", defaultPrice:"سعر الخدمة الافتراضي", recordedAmount:"مبلغ مسجّل", nextUp:"التالي", noFinData:"لا توجد حجوزات في هذه الفترة",
   btnAddLead:"ليد جديد", newLeadTitle:"ليد جديد", fieldLeadName:"اسم العميل", fieldCampaign:"الحملة (اختياري)", fieldAgent:"الموظف المسؤول (اختياري)", optionalService:"الخدمة المطلوبة (اختياري)", saveLead:"حفظ الليد", toastLeadSaved:"تم إضافة الليد", toastDupLead:"يوجد ليد مفتوح بنفس الرقم",
   rescheduleBtn:"إعادة جدولة", rescheduleTitle:"إعادة جدولة حجز", saveReschedule:"تأكيد الموعد الجديد", toastRescheduled:"تمت إعادة الجدولة",
@@ -2822,7 +2780,7 @@ const I18N = {
   weekBookingsTitle:"Bookings this week", windowTotalLabel:"7-day total", bookingsUnit:"bookings", todayShort:"Today", avgShort:"daily avg",
   opStatusTitle:"Operational status", connected:"Connected", connecting:"Connecting", working:"Working", offlineShort:"Offline", notLinked:"Not linked yet", ready:"Ready to receive leads",
   integWaSub:"Automatic booking bot", leadFormTitle:"Lead intake", integLeadSub:"Website form and Meta ads", integN8nSub:"Automation and booking API", integGsSub:"Bookings, leads and schedules", lastSyncLabel:"Last sync",
-  liveConnecting:"Connecting…", liveOnline:"Connected — live data", liveOffline:"Couldn't reach the server — try again in a moment",
+  liveConnecting:"Connecting…", liveOnline:"Connected, live data", liveOffline:"Couldn't reach the server, try again in a moment",
   todayApptsTitle:"Today's appointments", viewAll:"View all", details:"Details", noApptsToday:"No appointments today",
   apptsManageTitle:"Manage appointments", leadsManageTitle:"Lead follow-up", noMatching:"No matching results",
   colTime:"Time", colPatient:"Patient", colService:"Service", colDoctor:"Doctor", colBranch:"Branch", colSource:"Source", colStatus:"Status", colAction:"Action",
@@ -2842,28 +2800,28 @@ const I18N = {
   confirmChange:"Confirm change", confirmChangeText:"Change {what} status to “{to}”?", lossReason:"Loss reason", chooseReason:"Choose a reason",
   bookingN:"booking", leadN:"lead", patientLbl:"Patient", phoneLbl:"Phone", serviceLbl:"Service", branchLbl:"Branch", doctorLbl:"Doctor", dateLbl:"Date", timeLbl:"Time", sourceLbl:"Source", statusLbl:"Status", createdLbl:"Created", campaignLbl:"Campaign", agentLbl:"Agent", entryLbl:"Entered", updatedLbl:"Last update", lossLbl:"Loss reason", linkedBooking:"Linked booking",
   bookNow:"Book appointment", saveAgent:"Save agent", agentPlaceholder:"Responsible agent", call:"Call", whatsapp:"WhatsApp",
-  newBookingTitle:"New booking", fieldPatient:"Patient name", fieldPhone:"Mobile number", fieldService:"Service", fieldBranch:"Branch", fieldDate:"Date", fieldDoctor:"Doctor", anyDoctor:"Any available doctor", fieldSlot:"Available times", fieldSource:"Booking source", chooseService:"Choose a service", chooseBranch:"Choose a branch", saveBooking:"Confirm booking", pickSlotHint:"Choose a service and branch to see available days and doctors", noSlots:"No slots available that day — try another day", fillAll:"Complete all fields and pick a time",
+  newBookingTitle:"New booking", fieldPatient:"Patient name", fieldPhone:"Mobile number", fieldService:"Service", fieldBranch:"Branch", fieldDate:"Date", fieldDoctor:"Doctor", anyDoctor:"Any available doctor", fieldSlot:"Available times", fieldSource:"Booking source", chooseService:"Choose a service", chooseBranch:"Choose a branch", saveBooking:"Confirm booking", pickSlotHint:"Choose a service and branch to see available days and doctors", noSlots:"No slots available that day, try another day", fillAll:"Complete all fields and pick a time",
   srcCall:"Call center", srcWhats:"WhatsApp", srcAd:"Ad", srcSite:"Website", srcWalk:"Walk-in",
-  toastBookingSaved:"Booking saved", toastUpdated:"Updated", toastDataRefreshed:"Data refreshed", toastCantConnect:"Couldn't reach the server", toastActionFailed:"Couldn't complete the action, please try again", toastSlotTaken:"That slot was just taken — pick another", toastDuplicate:"This patient already has the same service booked that day", toastFiltersCleared:"Filters cleared", newBookingToast:"New booking", newLeadToast:"New lead",
+  toastBookingSaved:"Booking saved", toastUpdated:"Updated", toastDataRefreshed:"Data refreshed", toastCantConnect:"Couldn't reach the server", toastActionFailed:"Couldn't complete the action, please try again", toastSlotTaken:"That slot was just taken, pick another", toastDuplicate:"This patient already has the same service booked that day", toastFiltersCleared:"Filters cleared", newBookingToast:"New booking", newLeadToast:"New lead",
   docSpecialty:"Specialty", docBranches:"Branches", docServices:"Services", docToday:"Bookings today", docNext:"Next appointment", docLoad:"Today's load", docSchedule:"Weekly schedule", docUpcoming:"Upcoming appointments", noUpcoming:"No upcoming appointments", noSchedToday:"Off today", dayOff:"Off",
   days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   daysShort:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   addressLbl:"Address", areaLbl:"Area", branchPhone:"Branch phone", visitsWord:"visits", noShowWord:"no-show",
-  installTitle:"Install the Guarantee app", installSub:"Open the dashboard in one tap from your home screen", installBtn:"Install", iosSheetTitle:"Install on iPhone", iosStep1:"Tap the Share button in Safari's toolbar", iosStep2:"Choose “Add to Home Screen”", iosStep3:"Tap “Add” — the app appears with your other apps", gotIt:"Got it",
+  installTitle:"Install the Guarantee app", installSub:"Open the dashboard in one tap from your home screen", installBtn:"Install", iosSheetTitle:"Install on iPhone", iosStep1:"Tap the Share button in Safari's toolbar", iosStep2:"Choose “Add to Home Screen”", iosStep3:"Tap “Add”, the app appears with your other apps", gotIt:"Got it",
   themeToDark:"Switch to dark mode", themeToLight:"Switch to light mode",
-  heroLive:"System is live", heroTitle:"The whole clinic on one screen", heroSub:"Appointments, leads and accounts for every branch, as they happen.", heroF1:"Appointments for all branches", heroF2:"Lead follow-up from the first message", heroF3:"Accounts and a daily report",
-  loginSub:"Welcome back. Sign in to Guarantee Desk", tabSignIn:"Sign in", tabSignUp:"Create account", fieldEmail:"Email", fieldPassword:"Password", fieldName:"Name", fieldConfirmPassword:"Confirm password",
+  heroDesk:"Clinic office", heroStaff:"Clinic staff only", heroMorning:"Good morning", heroEvening:"Good evening",
+  loginSub:"Sign in to continue", tabSignIn:"Sign in", tabSignUp:"Create account", fieldEmail:"Email", fieldPassword:"Password", fieldName:"Name", fieldConfirmPassword:"Confirm password",
   rememberMe:"Remember me on this device", signIn:"Sign in", createAccount:"Create account", logout:"Log out",
   loginFailed:"Incorrect email or password", tooMany:"Too many attempts. Try again in 15 minutes", idleOut:"You were signed out because the dashboard was left unused", loginConnFailed:"Couldn't reach the login server", sessionExpired:"Your session expired, please sign in again",
-  pwTooShort:"Password must be at least 8 characters", pwMismatch:"Passwords don't match", signupPending:"Account created — waiting for admin approval before you can sign in",
-  accountPending:"Your account is still waiting for admin approval", signupFailed:"Couldn't create the account", accountDisabled:"This account is disabled — contact the admin",
-  emailTaken:"This email is already registered — sign in instead", invalidEmail:"That email address isn't valid", invalidName:"Enter your name (80 characters max)",
-  greetMorning:"Good morning", greetEvening:"Good evening", noNotifs:"No new notifications", markRead:"Mark all as read", currency:"EGP", payCash:"Cash", attendTitle:"Confirm attendance & payment", amountPaid:"Amount paid", paymentMethod:"Payment method", payPickHint:"Choose a payment method", confirmAttend:"Confirm attendance & payment", editAmount:"Edit amount", saveAmount:"Save changes", confirmedByLbl:"Confirmed by", toastAttended:"Attendance and payment confirmed", toastAmountSaved:"Amount updated", needAttendPerm:"Needs the attendance permission", qfBookedPending:"Booked, not attended yet", qfAttended:"Attended", colBooking:"Booking", finByPayment:"Revenue by payment method", noPayment:"Unspecified", defaultAmountNote:"Pre-filled with the default service price — change it if the bill is different (extra service, for example).", qfAll:"All", qfToday:"Today", qfPending:"Awaiting confirmation", qfLate:"Past time — update", qfUpcoming:"Confirmed upcoming", qfNoShow:"No-shows", qfCancelled:"Cancelled", qfNew:"New", qfStale:"Overdue 2h+", qfNoAgent:"No agent", qfFollow:"Needs follow-up (1d+)", qfLost:"Lost", back:"Back", phAppointments:"Search patient, phone or booking ID...", phLeads:"Search customer, phone or campaign...", phDoctors:"Search doctor, specialty or service...", phPatients:"Search patient name or phone...", pickDay:"Pick a day", pickDoctor:"Pick a doctor", tomorrowWord:"Tomorrow", slotsCount:"slots", firstAt:"first at", otherDate:"Other date:", noAvailAny:"No availability in the next 3 weeks for this service and branch — try another branch", pickDoctorHint:"Pick a doctor to see their times", toastForbidden:"You do not have permission for this action", upcomingGroup:"Upcoming", doneGroup:"Finished", lateGroup:"Past time — update status",
+  pwTooShort:"Password must be at least 8 characters", pwMismatch:"Passwords don't match", signupPending:"Account created, waiting for admin approval before you can sign in",
+  accountPending:"Your account is still waiting for admin approval", signupFailed:"Couldn't create the account", accountDisabled:"This account is disabled, contact the admin",
+  emailTaken:"This email is already registered, sign in instead", invalidEmail:"That email address isn't valid", invalidName:"Enter your name (80 characters max)",
+  greetMorning:"Good morning", greetEvening:"Good evening", noNotifs:"No new notifications", markRead:"Mark all as read", currency:"EGP", payCash:"Cash", attendTitle:"Confirm attendance & payment", amountPaid:"Amount paid", paymentMethod:"Payment method", payPickHint:"Choose a payment method", confirmAttend:"Confirm attendance & payment", editAmount:"Edit amount", saveAmount:"Save changes", confirmedByLbl:"Confirmed by", toastAttended:"Attendance and payment confirmed", toastAmountSaved:"Amount updated", needAttendPerm:"Needs the attendance permission", qfBookedPending:"Booked, not attended yet", qfAttended:"Attended", colBooking:"Booking", finByPayment:"Revenue by payment method", noPayment:"Unspecified", defaultAmountNote:"Pre-filled with the default service price, change it if the bill is different (extra service, for example).", qfAll:"All", qfToday:"Today", qfPending:"Awaiting confirmation", qfLate:"Past time, update", qfUpcoming:"Confirmed upcoming", qfNoShow:"No-shows", qfCancelled:"Cancelled", qfNew:"New", qfStale:"Overdue 2h+", qfNoAgent:"No agent", qfFollow:"Needs follow-up (1d+)", qfLost:"Lost", back:"Back", phAppointments:"Search patient, phone or booking ID...", phLeads:"Search customer, phone or campaign...", phDoctors:"Search doctor, specialty or service...", phPatients:"Search patient name or phone...", pickDay:"Pick a day", pickDoctor:"Pick a doctor", tomorrowWord:"Tomorrow", slotsCount:"slots", firstAt:"first at", otherDate:"Other date:", noAvailAny:"No availability in the next 3 weeks for this service and branch, try another branch", pickDoctorHint:"Pick a doctor to see their times", toastForbidden:"You do not have permission for this action", upcomingGroup:"Upcoming", doneGroup:"Finished", lateGroup:"Past time, update status",
   navFinance:"Accounts", titleFinance:"Accounts", subFinance:"Revenue and occupancy per branch",
   finTitle:"Accounts summary", finToday:"Today", finWeek:"Week", finMonth:"Month", finAll:"All", finBranchTitle:"Revenue and occupancy per branch", revByService:"Revenue by service", revByDoctor:"Revenue by doctor",
   finCollected:"Collected (attended)", finExpected:"Expected (confirmed & pending)", finAvg:"Average visit value", finOccupancy:"Occupancy", finOccSub:"booked hours of working hours", finVisits:"visits", finRange:"Period", finNote:"Default prices come from the service list; the actual amount is the one recorded when attendance is confirmed.", finTotal:"Total",
-  waReminder:"WhatsApp reminder", remSent:"Sent — awaiting reply", remConfirmed:"Patient confirmed ✅", remCancelled:"Patient cancelled on WhatsApp", fbLbl:"Patient feedback", fb3:"Excellent", fb2:"Good", fb1:"Needs improvement",
-  fuNone:"No follow-up", fuDays:"In {n} days", fuWeek:"In a week", fuTwoWeeks:"In two weeks", fuMonth:"In a month", fuPickDate:"Pick a date", fuNeeded:"Follow-up needed?", fuDateLbl:"Follow-up date", fuNoteLbl:"Follow-up reason", fuNotePh:"e.g. temporary filling — place the final filling", fuDateMissing:"Pick the follow-up date", materialsCost:"Material cost", netLbl:"Net", toastAttendedFu:"Attendance confirmed — follow-up {d}", followupLbl:"Follow-up", fuPending:"Pending", fuDone:"Done", fuCancelled:"Cancelled", fuBooked:"Booked", fuMarkDone:"Follow-up done", fuCancel:"Cancel follow-up", qfFollowup:"Follow-ups due", invalidFollowup:"The follow-up date must be after today",
+  waReminder:"WhatsApp reminder", remSent:"Sent, awaiting reply", remConfirmed:"Patient confirmed ✅", remCancelled:"Patient cancelled on WhatsApp", fbLbl:"Patient feedback", fb3:"Excellent", fb2:"Good", fb1:"Needs improvement",
+  fuNone:"No follow-up", fuDays:"In {n} days", fuWeek:"In a week", fuTwoWeeks:"In two weeks", fuMonth:"In a month", fuPickDate:"Pick a date", fuNeeded:"Follow-up needed?", fuDateLbl:"Follow-up date", fuNoteLbl:"Follow-up reason", fuNotePh:"e.g. temporary filling, place the final filling", fuDateMissing:"Pick the follow-up date", materialsCost:"Material cost", netLbl:"Net", toastAttendedFu:"Attendance confirmed, follow-up {d}", followupLbl:"Follow-up", fuPending:"Pending", fuDone:"Done", fuCancelled:"Cancelled", fuBooked:"Booked", fuMarkDone:"Follow-up done", fuCancel:"Cancel follow-up", qfFollowup:"Follow-ups due", invalidFollowup:"The follow-up date must be after today",
   colNet:"Net", finMaterials:"materials", finNet:"Net after materials", finNetSub:"Collected minus material costs", colCollected:"Collected", colExpected:"Expected", colOccupancy:"Occupancy", amountLbl:"Amount", defaultPrice:"Default service price", recordedAmount:"Recorded amount", nextUp:"Next", noFinData:"No bookings in this period",
   btnAddLead:"New lead", newLeadTitle:"New lead", fieldLeadName:"Customer name", fieldCampaign:"Campaign (optional)", fieldAgent:"Responsible agent (optional)", optionalService:"Requested service (optional)", saveLead:"Save lead", toastLeadSaved:"Lead added", toastDupLead:"An open lead with this number already exists",
   rescheduleBtn:"Reschedule", rescheduleTitle:"Reschedule booking", saveReschedule:"Confirm new time", toastRescheduled:"Booking rescheduled",
@@ -3027,16 +2985,26 @@ function enifyNode(root){
 }
 let enPending=false;
 new MutationObserver(()=>{ if(LANG!=='en'||enPending) return; enPending=true; setTimeout(()=>{ enPending=false; enifyNode(document.body); },30); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+function loginClock(){
+  const g=$("#lhGreet"); if(!g||$("#loginScreen").hidden) return;
+  const now=new Date(), loc=LANG==='ar'?'ar-EG-u-nu-latn':'en-GB', tz='Africa/Cairo';
+  const h=Number(new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:tz}).format(now));
+  g.textContent=t(h<12?'heroMorning':'heroEvening');
+  $("#lhDate").textContent=new Intl.DateTimeFormat(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(now);
+  $("#lhTime").textContent=new Intl.DateTimeFormat(loc,{hour:'numeric',minute:'2-digit',hour12:true,timeZone:tz}).format(now);
+}
+setInterval(loginClock,10000);
 function applyLanguage(lang){
   LANG=lang; localStorage.setItem('gdc-lang',lang);
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.title=lang==='ar'?'مكتب المركز — Guarantee Dental Center':'Guarantee Desk — Guarantee Dental Center';
+  document.title=lang==='ar'?'مكتب المركز | Guarantee Dental Center':'Guarantee Desk | Guarantee Dental Center';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
   document.querySelectorAll(".lang-btn[data-lang]").forEach(b=>{ b.classList.toggle("active",b.dataset.lang===lang); b.setAttribute("aria-pressed",b.dataset.lang===lang); });
   document.querySelectorAll('.theme-toggle').forEach(b=>b.title=document.documentElement.getAttribute('data-theme')==="dark"?t('themeToLight'):t('themeToDark'));
   const lb=$("#logoutBtn"); if(lb) lb.title=t('logout');
   if(lang==='en') enifyNode(document.body);
+  loginClock();
   fillSelects(); refreshSectionTitle(); setConnection(connState); renderAll();
   requestAnimationFrame(syncBannerHeight);
 }
@@ -3130,8 +3098,8 @@ function normalizeData(d){
 function detectNew(){
   const bIds=new Set(D.bookings.map(b=>String(b.id))), lIds=new Set(D.leads.map(l=>String(l.id)));
   if(seenBookings&&seenLeads){
-    D.bookings.forEach(b=>{ if(!seenBookings.has(String(b.id))) pushNotif({id:'b'+b.id,text:`${t('newBookingToast')}: ${b.patient} — ${fmtDay(b.date)} ${fmtTime(b.time)}`,section:'appointments',view:'b:'+b.id}); });
-    D.leads.forEach(l=>{ if(!seenLeads.has(String(l.id))) pushNotif({id:'l'+l.id,text:`${t('newLeadToast')}: ${l.name} — ${l.service||l.source}`,section:'leads',view:'l:'+l.id}); });
+    D.bookings.forEach(b=>{ if(!seenBookings.has(String(b.id))) pushNotif({id:'b'+b.id,text:`${t('newBookingToast')}: ${b.patient}, ${fmtDay(b.date)} ${fmtTime(b.time)}`,section:'appointments',view:'b:'+b.id}); });
+    D.leads.forEach(l=>{ if(!seenLeads.has(String(l.id))) pushNotif({id:'l'+l.id,text:`${t('newLeadToast')}: ${l.name}, ${l.service||l.source}`,section:'leads',view:'l:'+l.id}); });
   }
   seenBookings=bIds; seenLeads=lIds;
 }
@@ -3532,6 +3500,7 @@ function showSection(id){
   if(!SECTIONS.includes(id)||!can(id)) id='home';
   secSearch[currentSection]=$("#search").value; currentSection=id; $("#search").value=secSearch[id]||''; $("#searchClear").hidden=!$("#search").value; $("#gsearchPop").hidden=true; apptPage=1;
   SECTIONS.forEach(s=>{ const el=$("#"+s); if(el) el.hidden=s!==id; });
+  { const se=$("#"+id); if(se){ se.classList.remove('section-enter'); void se.offsetWidth; se.classList.add('section-enter'); } }
   document.querySelectorAll('#nav button[data-section],#mBottomNav button[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===id));
   const caps=CAPS[id]||{};
   $("#filtersBox").hidden=!Object.keys(caps).length;
@@ -3581,7 +3550,7 @@ function askStatus(kind,id,to){
   closeModal();
   confirmPending={kind,id,to};
   $("#confirmTitle").textContent=t('confirmChange');
-  $("#confirmText").textContent=t('confirmChangeText').replace('{what}',`${isB?t('bookingN'):t('leadN')} #${rec.id} — ${isB?rec.patient:rec.name}`).replace('{to}',isB?bsLabel(to):lsLabel(to));
+  $("#confirmText").textContent=t('confirmChangeText').replace('{what}',`${isB?t('bookingN'):t('leadN')} #${rec.id}, ${isB?rec.patient:rec.name}`).replace('{to}',isB?bsLabel(to):lsLabel(to));
   $("#confirmExtra").innerHTML=(!isB&&to==='ضايع')?`<div class="confirm-extra"><select id="lossSelect"><option value="">${t('chooseReason')}</option>${LOSS_REASONS.map(r=>`<option>${escHtml(r)}</option>`).join('')}</select></div>`:'';
   $("#confirmModal").classList.add('open');
 }
@@ -3603,13 +3572,13 @@ function openBooking(id){
   const b=bookingById(id); if(!b) return; nextRe=()=>openBooking(id);
   const trans=bsTransitions(b); const canResched=(b.status==='بانتظار الرد'||b.status==='مؤكد');
   const btn=(s)=>{ if((s==='حضر'||s==='لم يحضر')&&!P().attendance) return ''; const cls=s==='ملغي'||s==='لم يحضر'?'danger':(s==='حضر'||s==='مؤكد'?'good':''); return s==='حضر'?`<button type="button" class="btn good" data-attend="${escHtml(b.id)}"><svg><use href="#i-check"/></svg>${t('confirmAttend')}</button>`:`<button type="button" class="btn ${cls}" data-ask-status="b:${escHtml(b.id)}:${escHtml(s)}">${escHtml(s==='ملغي'?(LANG==='ar'?'إلغاء الحجز':'Cancel booking'):s==='مؤكد'?(LANG==='ar'?'تأكيد الحجز':'Confirm booking'):bsLabel(s))}</button>`; };
-  openModal(`${t('bookingN')} #${b.id}`,`<div class="kv"><div><small>${t('patientLbl')}</small><button type="button" class="plink" data-patient="${escHtml(b.phone||b.patient)}">${escHtml(b.patient)}</button></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(b.phone)}</b></div><div><small>${t('serviceLbl')}</small><b>${escHtml(b.service)}</b></div><div><small>${t('doctorLbl')}</small><b>${escHtml(b.doctor)}</b></div><div><small>${t('branchLbl')}</small><b>${escHtml(b.branch)}</b></div><div><small>${t('dateLbl')}</small><b>${escHtml(fmtDay(b.date))} · ${fmtTime(b.time)}</b></div><div><small>${t('sourceLbl')}</small><b>${escHtml(b.source)}</b></div>${P().finance?`<div><small>${t('amountLbl')}</small><b>${money(priceOf(b))}</b><small>${Number(String(b.amount||'').replace(/[^0-9.]/g,''))>0?t('recordedAmount'):t('defaultPrice')}</small></div>${b.status==='حضر'?`<div><small>${t('materialsCost')}</small><b>${money(matOf(b))}</b><small>${t('netLbl')}: ${money(priceOf(b)-matOf(b))}</small></div>`:''}`:''}${b.reminder_status?`<div><small>${t('waReminder')}</small><b>${escHtml(t({sent:'remSent',confirmed:'remConfirmed',cancelled:'remCancelled'}[b.reminder_status]||'remSent'))}</b></div>`:''}${b.feedback_rating?`<div class="full"><small>${t('fbLbl')}</small><b>${escHtml(t({'3':'fb3','2':'fb2','1':'fb1'}[String(b.feedback_rating)]||'fb2'))}</b>${b.feedback_text?`<small>«${escHtml(b.feedback_text)}»</small>`:''}</div>`:''}${b.followup_date?`<div class="full"><small>${t('followupLbl')}</small><b>${escHtml(fmtDay(b.followup_date))}${b.followup_note?' — '+escHtml(b.followup_note):''}</b><small>${escHtml(t({pending:'fuPending',done:'fuDone',cancelled:'fuCancelled',booked:'fuBooked'}[b.followup_status]||'fuPending'))}</small>${b.followup_status==='pending'&&(P().appointments||P().attendance)?`<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn good" data-fu-done="${escHtml(b.id)}">${t('fuMarkDone')}</button><button type="button" class="btn" data-book-patient="${escHtml(b.phone||b.patient)}">${t('pNew')}</button><button type="button" class="btn danger" data-fu-cancel="${escHtml(b.id)}">${t('fuCancel')}</button></div>`:''}</div>`:''}<div><small>${t('statusLbl')}</small><span class="badge b-${(BS[b.status]||{c:'blue'}).c}">${escHtml(bsLabel(b.status))}</span></div>${(b.status==='حضر'&&(P().finance||P().attendance)&&(b.payment||b.confirmed_by))?`<div><small>${t('paymentMethod')}</small><b>${escHtml(b.payment||t('noPayment'))}</b></div><div><small>${t('confirmedByLbl')}</small><b>${escHtml(b.confirmed_by||'—')}</b><small>${escHtml(b.confirmed_at||'')}</small></div>`:''}<div class="full"><small>${t('createdLbl')}</small><b>${escHtml(b.created_at?fmtDT(b.created_at):'—')}</b></div></div>${(trans.length||canResched||(b.status==='حضر'&&P().attendance))?`<div class="m-actions">${trans.map(btn).join('')}${canResched?`<button type="button" class="btn" data-reschedule="${escHtml(b.id)}"><svg><use href="#i-calendar"/></svg>${t('rescheduleBtn')}</button>`:''}${(b.status==='حضر'&&P().attendance)?`<button type="button" class="btn" data-attend-edit="${escHtml(b.id)}"><svg><use href="#i-wallet"/></svg>${t('editAmount')}</button>`:''}</div>`:''}${contactLinks(b.phone)}`);
+  openModal(`${t('bookingN')} #${b.id}`,`<div class="kv"><div><small>${t('patientLbl')}</small><button type="button" class="plink" data-patient="${escHtml(b.phone||b.patient)}">${escHtml(b.patient)}</button></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(b.phone)}</b></div><div><small>${t('serviceLbl')}</small><b>${escHtml(b.service)}</b></div><div><small>${t('doctorLbl')}</small><b>${escHtml(b.doctor)}</b></div><div><small>${t('branchLbl')}</small><b>${escHtml(b.branch)}</b></div><div><small>${t('dateLbl')}</small><b>${escHtml(fmtDay(b.date))} · ${fmtTime(b.time)}</b></div><div><small>${t('sourceLbl')}</small><b>${escHtml(b.source)}</b></div>${P().finance?`<div><small>${t('amountLbl')}</small><b>${money(priceOf(b))}</b><small>${Number(String(b.amount||'').replace(/[^0-9.]/g,''))>0?t('recordedAmount'):t('defaultPrice')}</small></div>${b.status==='حضر'?`<div><small>${t('materialsCost')}</small><b>${money(matOf(b))}</b><small>${t('netLbl')}: ${money(priceOf(b)-matOf(b))}</small></div>`:''}`:''}${b.reminder_status?`<div><small>${t('waReminder')}</small><b>${escHtml(t({sent:'remSent',confirmed:'remConfirmed',cancelled:'remCancelled'}[b.reminder_status]||'remSent'))}</b></div>`:''}${b.feedback_rating?`<div class="full"><small>${t('fbLbl')}</small><b>${escHtml(t({'3':'fb3','2':'fb2','1':'fb1'}[String(b.feedback_rating)]||'fb2'))}</b>${b.feedback_text?`<small>«${escHtml(b.feedback_text)}»</small>`:''}</div>`:''}${b.followup_date?`<div class="full"><small>${t('followupLbl')}</small><b>${escHtml(fmtDay(b.followup_date))}${b.followup_note?', '+escHtml(b.followup_note):''}</b><small>${escHtml(t({pending:'fuPending',done:'fuDone',cancelled:'fuCancelled',booked:'fuBooked'}[b.followup_status]||'fuPending'))}</small>${b.followup_status==='pending'&&(P().appointments||P().attendance)?`<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn good" data-fu-done="${escHtml(b.id)}">${t('fuMarkDone')}</button><button type="button" class="btn" data-book-patient="${escHtml(b.phone||b.patient)}">${t('pNew')}</button><button type="button" class="btn danger" data-fu-cancel="${escHtml(b.id)}">${t('fuCancel')}</button></div>`:''}</div>`:''}<div><small>${t('statusLbl')}</small><span class="badge b-${(BS[b.status]||{c:'blue'}).c}">${escHtml(bsLabel(b.status))}</span></div>${(b.status==='حضر'&&(P().finance||P().attendance)&&(b.payment||b.confirmed_by))?`<div><small>${t('paymentMethod')}</small><b>${escHtml(b.payment||t('noPayment'))}</b></div><div><small>${t('confirmedByLbl')}</small><b>${escHtml(b.confirmed_by||'—')}</b><small>${escHtml(b.confirmed_at||'')}</small></div>`:''}<div class="full"><small>${t('createdLbl')}</small><b>${escHtml(b.created_at?fmtDT(b.created_at):'—')}</b></div></div>${(trans.length||canResched||(b.status==='حضر'&&P().attendance))?`<div class="m-actions">${trans.map(btn).join('')}${canResched?`<button type="button" class="btn" data-reschedule="${escHtml(b.id)}"><svg><use href="#i-calendar"/></svg>${t('rescheduleBtn')}</button>`:''}${(b.status==='حضر'&&P().attendance)?`<button type="button" class="btn" data-attend-edit="${escHtml(b.id)}"><svg><use href="#i-wallet"/></svg>${t('editAmount')}</button>`:''}</div>`:''}${contactLinks(b.phone)}`);
 }
 function openLead(id){
   const l=leadById(id); if(!l) return; nextRe=()=>openLead(id);
   const trans=lsTransitions(l); const bk=l.booking_id&&bookingById(l.booking_id);
   const btn=(s)=>`<button type="button" class="btn ${s==='ضايع'?'danger':'good'}" data-ask-status="l:${escHtml(l.id)}:${escHtml(s)}">${escHtml(lsLabel(s))}</button>`;
-  openModal(`${t('leadN')} #${l.id}`,`<div class="kv"><div><small>${t('colLead')}</small><b>${escHtml(l.name)}</b></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(l.phone)}</b></div><div><small>${t('sourceLbl')}</small><b>${escHtml(l.source)}</b></div><div><small>${t('campaignLbl')}</small><b>${escHtml(l.campaign||'—')}</b></div><div><small>${t('serviceLbl')}</small><b>${escHtml(l.service||'—')}</b></div><div><small>${t('statusLbl')}</small><span class="badge b-${(LS[l.status]||{c:'blue'}).c}">${escHtml(lsLabel(l.status))}</span></div><div><small>${t('entryLbl')}</small><b>${escHtml(fmtDT(l.entry))}</b></div><div><small>${t('updatedLbl')}</small><b>${escHtml(fmtDT(l.updated))}</b></div>${l.loss?`<div class="full"><small>${t('lossLbl')}</small><b>${escHtml(l.loss)}</b></div>`:''}${(bk||l.booking_status)?`<div class="full"><small>${t('linkedBooking')}</small><b>#${escHtml(l.booking_id)} — ${escHtml(fmtDay((bk||{date:l.booking_date}).date))} ${fmtTime((bk||{time:l.booking_time}).time)}${bk?' — '+escHtml(bk.service):''}</b> <span class="badge b-${(BS[l.booking_status||(bk&&bk.status)]||{c:'blue'}).c}">${escHtml(bsLabel(l.booking_status||(bk&&bk.status)))}</span></div>`:''}</div>
+  openModal(`${t('leadN')} #${l.id}`,`<div class="kv"><div><small>${t('colLead')}</small><b>${escHtml(l.name)}</b></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(l.phone)}</b></div><div><small>${t('sourceLbl')}</small><b>${escHtml(l.source)}</b></div><div><small>${t('campaignLbl')}</small><b>${escHtml(l.campaign||'—')}</b></div><div><small>${t('serviceLbl')}</small><b>${escHtml(l.service||'—')}</b></div><div><small>${t('statusLbl')}</small><span class="badge b-${(LS[l.status]||{c:'blue'}).c}">${escHtml(lsLabel(l.status))}</span></div><div><small>${t('entryLbl')}</small><b>${escHtml(fmtDT(l.entry))}</b></div><div><small>${t('updatedLbl')}</small><b>${escHtml(fmtDT(l.updated))}</b></div>${l.loss?`<div class="full"><small>${t('lossLbl')}</small><b>${escHtml(l.loss)}</b></div>`:''}${(bk||l.booking_status)?`<div class="full"><small>${t('linkedBooking')}</small><b>#${escHtml(l.booking_id)}, ${escHtml(fmtDay((bk||{date:l.booking_date}).date))} ${fmtTime((bk||{time:l.booking_time}).time)}${bk?', '+escHtml(bk.service):''}</b> <span class="badge b-${(BS[l.booking_status||(bk&&bk.status)]||{c:'blue'}).c}">${escHtml(bsLabel(l.booking_status||(bk&&bk.status)))}</span></div>`:''}</div>
   <div class="fld" style="margin-bottom:12px"><label>${t('agentLbl')}</label><div style="display:flex;gap:8px"><input id="agentInput" value="${escHtml(l.agent||'')}" placeholder="${t('agentPlaceholder')}" maxlength="60"><button type="button" class="btn" data-save-agent="${escHtml(l.id)}">${t('saveAgent')}</button></div></div>
   <div class="m-actions">${l.status!=='تم الحجز'&&l.status!=='ضايع'?`<button type="button" class="btn primary" data-book-lead="${escHtml(l.id)}"><svg><use href="#i-calendar"/></svg>${t('bookNow')}</button>`:''}${trans.map(btn).join('')}</div>${contactLinks(l.phone)}`);
 }
@@ -3789,7 +3758,7 @@ function openPatient(key){ nextRe=()=>openPatient(key);
   const last=visits[0];
   const leads=D.leads.filter(l=>l.phone&&l.phone===phone);
   const cmap={green:'g',yellow:'y',red:'r',blue:'b'};
-  openModal(`${t('patientProfile')} — ${name}`,`<div class="kv"><div><small>${t('patientLbl')}</small><b>${escHtml(name)}</b></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(phone||'—')}</b></div><div><small>${t('pLastVisit')}</small><b>${last?escHtml(fmtDay(last.date))+' · '+escHtml(last.service):t('pNone')}</b></div><div><small>${t('pNext')}</small><b>${next?escHtml(fmtDay(next.date))+' · '+fmtTime(next.time):t('pNone')}</b></div></div>
+  openModal(`${t('patientProfile')}, ${name}`,`<div class="kv"><div><small>${t('patientLbl')}</small><b>${escHtml(name)}</b></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(phone||'—')}</b></div><div><small>${t('pLastVisit')}</small><b>${last?escHtml(fmtDay(last.date))+' · '+escHtml(last.service):t('pNone')}</b></div><div><small>${t('pNext')}</small><b>${next?escHtml(fmtDay(next.date))+' · '+fmtTime(next.time):t('pNone')}</b></div></div>
   <div class="pstats"><div><b>${visits.length}</b><small>${t('pVisits')}</small></div><div><b>${bks.length}</b><small>${t('pBookings')}</small></div><div><b>${noshow.length}</b><small>${t('pNoShows')}</small></div><div><b>${canc.length}</b><small>${t('pCancelled')}</small></div></div>
   <h3 style="margin:6px 0 8px">${t('pHistory')}</h3><div class="tl">${bks.map(b=>{ const m=BS[b.status]||{c:'blue'}; return `<div class="tl-item ${cmap[m.c]||''} clickable" data-view="b:${escHtml(b.id)}"><div><b>${escHtml(b.service)}</b><small>${escHtml(fmtDay(b.date))} · ${fmtTime(b.time)} · ${escHtml(b.doctor)} · ${escHtml(b.branch)}</small></div><span class="badge b-${m.c}">${escHtml(bsLabel(b.status))}</span></div>`; }).join('')}</div>
   ${leads.length?`<h3 style="margin:6px 0 8px">${t('pLeads')}</h3><div class="tl">${leads.map(l=>{ const m=LS[l.status]||{c:'blue'}; return `<div class="tl-item ${cmap[m.c]||''} clickable" data-view="l:${escHtml(l.id)}"><div><b>${escHtml(l.source)}${l.campaign&&l.campaign!=='—'?' · '+escHtml(l.campaign):''}</b><small>${escHtml(fmtDT(l.entry))} · ${escHtml(l.service||'—')}</small></div><span class="badge b-${m.c}">${escHtml(lsLabel(l.status))}</span></div>`; }).join('')}</div>`:''}
@@ -4000,7 +3969,7 @@ function clearToken(){ localStorage.removeItem(AUTH_KEY); sessionStorage.removeI
 function setUser(u,remember){ localStorage.removeItem(USER_KEY); sessionStorage.removeItem(USER_KEY); if(u)(remember?localStorage:sessionStorage).setItem(USER_KEY,JSON.stringify(u)); }
 function getUser(){ try{ return JSON.parse(localStorage.getItem(USER_KEY)||sessionStorage.getItem(USER_KEY)||"null"); }catch{ return null; } }
 function showApp(){ $("#loginScreen").hidden=true; $("#appRoot").hidden=false; window.scrollTo(0,0); renderUserChip(); boot(); }
-function showLogin(msg){ hideSplash(); $("#appRoot").hidden=true; $("#loginScreen").hidden=false; if(msg){ $("#loginError").hidden=false; $("#loginError").textContent=msg; } $("#loginPass").value=""; }
+function showLogin(msg){ hideSplash(); $("#appRoot").hidden=true; $("#loginScreen").hidden=false; loginClock(); if(msg){ $("#loginError").hidden=false; $("#loginError").textContent=msg; } $("#loginPass").value=""; }
 function forceLogout(msg){ clearToken(); setUser(null); booted=false; showLogin(msg); }
 function renderUserChip(){
   const u=getUser(); if(!u||!(u.name||u.email)){ $("#userChip").hidden=true; return; }
