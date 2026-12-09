@@ -2482,6 +2482,16 @@ html[data-theme="dark"] .login-card input::placeholder{color:#8F7C66}
 html[data-theme] .login-card input[dir="ltr"]::placeholder{text-align:left}
 /* names never cut: wrap onto a second line instead of "..." */
 html[data-theme] .td-main b,html[data-theme] .td-main small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
+/* calm text, Boom Meat direction: solid warm ink, softer weights, no shine on words */
+html[data-theme] .title h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;animation:none!important;font-size:23px!important;font-weight:700!important;letter-spacing:0!important}
+.lh-name{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#FFF6EA!important;-webkit-text-fill-color:#FFF6EA!important;animation:none!important}
+html[data-theme] .kpis .kpi .num{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;font-weight:700!important}
+html[data-theme] .kpis .kpi:not(:nth-child(2)) .num{color:var(--ink)!important;font-size:28px!important}
+html[data-theme] .kpis .kpi:nth-child(2) .num{color:#FFFFFF!important;font-size:34px!important}
+html[data-theme="light"]{--ink:#2A1F1B;--muted:#62524A}
+html[data-theme] .kpi-top span:first-child,html[data-theme] .card-head h2{font-weight:600!important}
+html[data-theme] .greet{font-weight:500!important}
+@media (max-width:720px){html[data-theme] .kpis .kpi:not(:nth-child(2)) .num{font-size:22px!important}html[data-theme] .kpis .kpi:nth-child(2) .num{font-size:28px!important}html[data-theme] .title h1{font-size:20px!important}}
 </style>
 
 </head>
