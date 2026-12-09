@@ -2408,6 +2408,48 @@ html[data-theme] .kpi .kpi-ico.green{background:linear-gradient(155deg,#7FB26F 0
 html[data-theme] .kpi .kpi-ico.amber{background:linear-gradient(155deg,#E2B65E 0%,#B5832A 60%,#86601B 100%)!important}
 html[data-theme] .kpi .kpi-ico.red{background:linear-gradient(155deg,#D9836F 0%,#A8473A 60%,#7C3127 100%)!important}
 @media (prefers-reduced-motion:reduce){html[data-theme] .title h1,.lh-name{animation:none}}
+/* ===== Boom Meat look, in clinic brown and gold: liquid glass, light sweep, pointer light, spring motion ===== */
+html[data-theme]{--spring:cubic-bezier(.22,1.2,.36,1);--out:cubic-bezier(.16,1,.3,1)}
+html[data-theme="light"] body{background:radial-gradient(900px 600px at 100% 0%,rgba(214,168,108,.18),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(138,90,43,.10),transparent 60%),#F6F1EA!important;background-attachment:fixed!important}
+html[data-theme="dark"] body{background:radial-gradient(900px 600px at 100% 0%,rgba(214,168,108,.10),transparent 60%),#17110B!important;background-attachment:fixed!important}
+/* glass cards */
+html[data-theme="light"] .card:not(.kpi),html[data-theme="light"] .kpis .kpi:not(:nth-child(2)){background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.58)) padding-box,linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.4) 40%,rgba(154,107,53,.28)) border-box!important;border:1px solid transparent!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -24px rgba(91,62,34,.35)!important}
+html[data-theme="dark"] .card:not(.kpi),html[data-theme="dark"] .kpis .kpi:not(:nth-child(2)){background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)) padding-box,linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 35%,rgba(214,168,108,.3)) border-box!important;border:1px solid transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 50px -26px rgba(0,0,0,.9)!important}
+/* pointer light on glass */
+html[data-theme] .card{position:relative}
+html[data-theme] .card::after{display:block!important;content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;z-index:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,244,226,.55),transparent 45%)}
+html[data-theme="dark"] .card::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(214,168,108,.12),transparent 45%)}
+html[data-theme] .card:hover::after{opacity:1}
+html[data-theme] .card>*{position:relative;z-index:1}
+@media (hover:none){html[data-theme] .card::after{display:none!important}}
+/* headline card: polished bronze liquid glass with a slow light sweep */
+html[data-theme] .kpis .kpi:nth-child(2){overflow:hidden;border:1px solid rgba(255,236,206,.35)!important;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,236,206,.42),transparent 55%),linear-gradient(135deg,#C48A4E 0%,#9A6531 45%,#6B4422 100%)!important;
+  box-shadow:0 24px 50px -22px rgba(138,90,43,.85),inset 0 1px 0 rgba(255,240,215,.6),inset 0 -12px 24px rgba(60,35,12,.25)!important}
+html[data-theme] .kpis .kpi:nth-child(2)::before{content:"";position:absolute;top:-60%;bottom:-60%;width:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.24),transparent);transform:skewX(-18deg);animation:bmSweep 7s ease-in-out infinite;pointer-events:none;z-index:0;display:block!important}
+@keyframes bmSweep{0%,60%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
+html[data-theme] .kpis .kpi:nth-child(2) .num{background:linear-gradient(180deg,#FFFFFF,#FFE7C2)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:44px!important;font-weight:800!important}
+html[data-theme] .kpis .kpi:nth-child(2) .kpi-top span:first-child,html[data-theme] .kpis .kpi:nth-child(2) .trend{color:#FFF3E0!important;opacity:1!important;font-weight:600}
+html[data-theme] .kpis .kpi:nth-child(2) .kpi-ico[class]{background:linear-gradient(155deg,rgba(255,255,255,.42),rgba(255,255,255,.14))!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(40,22,8,.6)!important}
+html[data-theme] .kpis .kpi:nth-child(2) .kpi-ico[class] svg{color:#FFFFFF!important;stroke:#FFFFFF!important}
+/* other numbers: deep ink with a warm fade */
+html[data-theme="light"] .kpis .kpi:not(:nth-child(2)) .num{background:linear-gradient(180deg,#241A10,#7A4F24);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:700!important}
+/* entrance: cards rise and settle with a soft spring, chart bars grow */
+@keyframes bmRise{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}to{opacity:1;transform:none}}
+html[data-theme] .section.section-enter .kpi,html[data-theme] .section.section-enter .card{animation:bmRise .55s var(--out) both!important}
+html[data-theme] .section.section-enter .bar-fill{transform-origin:bottom;animation:bmGrow .7s var(--out) both!important}
+@keyframes bmGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* hover lift on pointer devices */
+@media (hover:hover) and (pointer:fine){html[data-theme] .kpis .kpi{transition:transform .35s var(--out),box-shadow .35s ease!important}html[data-theme] .kpis .kpi:hover{transform:translateY(-3px)}}
+/* press feedback */
+html[data-theme] .icon-btn:active,html[data-theme] .seg button:active,html[data-theme] .lang-btn:active,html[data-theme] .m-bottomnav button:active{transform:scale(.94)!important}
+html[data-theme] .nav button:active{transform:scale(.98)!important}
+/* live pulse on counts, brand focus ring */
+@keyframes bmPing{0%{box-shadow:0 0 0 0 rgba(154,107,53,.55)}80%,100%{box-shadow:0 0 0 8px rgba(154,107,53,0)}}
+html[data-theme] .nav-count,html[data-theme] .notif-dot{animation:bmPing 2.4s ease-out infinite}
+html[data-theme] :focus-visible{outline:2px solid #B07A42!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html[data-theme] .kpis .kpi:nth-child(2)::before,html[data-theme] .nav-count,html[data-theme] .notif-dot,html[data-theme] .section.section-enter *{animation:none!important}html[data-theme] .kpis .kpi:hover{transform:none}}
+@media (prefers-reduced-transparency:reduce){html[data-theme] .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--panel)!important}}
 </style>
 
 </head>
