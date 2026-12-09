@@ -2779,6 +2779,61 @@ html[data-theme] .dmini small{font-size:11.5px;color:var(--muted)}
   html[data-theme] .day-card .td-main{text-align:start!important}
   html[data-theme] .dmini b{font-size:17px}
 }
+/* ===== v58: leads stages as one bar; phone rows for appointments and leads read as one clear line ===== */
+html[data-theme] #pipe{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0!important;margin-bottom:14px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.58));-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px -14px rgba(91,62,34,.22)}
+html[data-theme="dark"] #pipe{background:var(--panel);border-color:var(--line);box-shadow:none}
+html[data-theme] #pipe .pipe-chip{background:transparent!important;border:0!important;border-inline-start:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:14px 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;min-height:0!important;transform:none!important}
+html[data-theme] #pipe .pipe-chip:first-child{border-inline-start:0!important}
+html[data-theme] #pipe .pipe-chip small{font-size:13px!important;font-weight:700!important;color:var(--muted)!important}
+html[data-theme] #pipe .pipe-chip b{font-size:26px!important;line-height:1.25!important;color:var(--ink)!important}
+html[data-theme] #pipe .pipe-chip i{display:none!important}
+html[data-theme] #pipe .pipe-chip:hover{background:rgba(255,255,255,.55)!important}
+html[data-theme] #pipe .pipe-chip.on{background:var(--blue-soft)!important;box-shadow:inset 0 -3px 0 var(--hero)!important}
+html[data-theme] #pipe .pipe-chip.on b{color:var(--hero)!important}
+html[data-theme="dark"] #pipe .pipe-chip:hover{background:var(--hover)!important}
+@media (max-width:860px){
+  html[data-theme] #pipe{grid-auto-flow:row;grid-template-columns:1fr 1fr;border-radius:18px;margin-bottom:12px}
+  html[data-theme] #pipe .pipe-chip{padding:10px 8px!important;border-inline-start:1px solid var(--line)!important}
+  html[data-theme] #pipe .pipe-chip:nth-child(odd){border-inline-start:0!important}
+  html[data-theme] #pipe .pipe-chip:nth-child(n+3){border-top:1px solid var(--line)!important}
+  html[data-theme] #pipe .pipe-chip:last-child:nth-child(odd){grid-column:1/-1}
+  html[data-theme] #pipe .pipe-chip b{font-size:23px!important}
+
+  html[data-theme] #apptTable,html[data-theme] #leadTable{padding:10px!important;gap:8px!important}
+  html[data-theme] #apptTable tr,html[data-theme] #leadTable tr{display:grid!important;gap:1px 12px!important;padding:11px 12px!important;align-items:center;text-align:start!important}
+  html[data-theme] #apptTable td,html[data-theme] #leadTable td{display:block!important;padding:0!important;border:0!important;text-align:start!important;font-size:13px!important;min-width:0;overflow-wrap:anywhere}
+  html[data-theme] #apptTable td::before,html[data-theme] #leadTable td::before{display:none!important}
+  html[data-theme] #apptTable td[colspan],html[data-theme] #leadTable td[colspan]{grid-column:1/-1!important;text-align:center!important}
+  html[data-theme] #apptTable td br,html[data-theme] #leadTable td br{display:none}
+
+  html[data-theme] #apptTable tr{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"time name status" "time svc status" "time doc status"}
+  html[data-theme] #apptTable td:nth-child(1),html[data-theme] #apptTable td:nth-child(6),html[data-theme] #apptTable td:nth-child(7),html[data-theme] #apptTable td:nth-child(9){display:none!important}
+  html[data-theme] #apptTable td:nth-child(2){grid-area:time;align-self:stretch;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center!important;background:var(--panel);border:1px solid var(--line)!important;border-radius:12px;padding:6px 4px!important;font-size:12.5px!important;font-weight:700;white-space:normal!important}
+  html[data-theme] #apptTable td:nth-child(2) small{font-family:var(--head);font-size:14px!important;font-weight:700;color:var(--ink)!important}
+  html[data-theme] #apptTable td:nth-child(3){grid-area:name}
+  html[data-theme] #apptTable td:nth-child(3) .plink{font-size:15px!important;font-weight:700!important;text-align:start;padding:0}
+  html[data-theme] #apptTable td:nth-child(3) small{display:block;font-size:12px!important}
+  html[data-theme] #apptTable td:nth-child(4){grid-area:svc;font-weight:600}
+  html[data-theme] #apptTable td:nth-child(5){grid-area:doc;color:var(--muted)}
+  html[data-theme] #apptTable td:nth-child(8){grid-area:status;display:flex!important;flex-direction:column;align-items:flex-end;gap:3px;text-align:end!important}
+
+  html[data-theme] #leadTable tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name status" "src status" "svc age" "act act"}
+  html[data-theme] #leadTable td:nth-child(1),html[data-theme] #leadTable td:nth-child(6),html[data-theme] #leadTable td:nth-child(7){display:none!important}
+  html[data-theme] #leadTable td:nth-child(2){grid-area:name;font-size:15px!important;font-weight:700}
+  html[data-theme] #leadTable td:nth-child(2) small{display:block;font-size:12px!important;font-weight:400}
+  html[data-theme] #leadTable td:nth-child(3){grid-area:src;font-weight:600}
+  html[data-theme] #leadTable td:nth-child(3) small{margin-inline-start:8px;font-weight:400}
+  html[data-theme] #leadTable td:nth-child(4){grid-area:svc;color:var(--muted)}
+  html[data-theme] #leadTable td:nth-child(5){grid-area:status;justify-self:end}
+  html[data-theme] #leadTable td:nth-child(8){grid-area:age;justify-self:end;font-size:12px!important;color:var(--muted)}
+  html[data-theme] #leadTable td:nth-child(8).age-bad{color:var(--danger-ink,#A8433A);font-weight:700}
+  html[data-theme] #leadTable td:nth-child(9){grid-area:act;margin-top:8px}
+  html[data-theme] #leadTable td:nth-child(9):not(:has(.green)){display:none!important}
+  html[data-theme] #leadTable td:nth-child(9) .mini:not(.green){display:none}
+  html[data-theme] #leadTable td:nth-child(9) .mini.green{width:100%;min-height:40px;font-size:13.5px}
+}
+/* v58: the page refreshes itself every minute, so the manual sync buttons are gone */
+html[data-theme] #refresh,html[data-theme] #mSyncBtn{display:none!important}
 </style>
 
 </head>
