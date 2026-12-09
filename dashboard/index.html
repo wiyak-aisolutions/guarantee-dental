@@ -23,10 +23,10 @@ if(window.top!==window.self){ document.documentElement.style.display='none'; try
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="مكتب المركز">
+<meta name="apple-mobile-web-app-title" content="Guarantee">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/logo-192.jpg">
-<title>مكتب المركز | Guarantee Dental Center</title>
+<title>Guarantee Dental Center</title>
 <link rel="icon" type="image/jpeg" href="assets/logo-192.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2450,6 +2450,38 @@ html[data-theme] .nav-count,html[data-theme] .notif-dot{animation:bmPing 2.4s ea
 html[data-theme] :focus-visible{outline:2px solid #B07A42!important;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html[data-theme] .kpis .kpi:nth-child(2)::before,html[data-theme] .nav-count,html[data-theme] .notif-dot,html[data-theme] .section.section-enter *{animation:none!important}html[data-theme] .kpis .kpi:hover{transform:none}}
 @media (prefers-reduced-transparency:reduce){html[data-theme] .card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--panel)!important}}
+/* greeting rises word by word out of a soft blur, once per change */
+.greet .gw{display:inline-block;animation:gwIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes gwIn{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+/* add-booking: a thin gold light that circles the button slowly */
+@property --qa{syntax:'<angle>';inherits:false;initial-value:0deg}
+html[data-theme] #quick{position:relative;isolation:isolate}
+html[data-theme] #quick::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--qa),transparent 0 68%,rgba(243,217,168,.9) 80%,#FFFFFF 87%,rgba(214,168,108,.9) 93%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:qaSpin 5s linear infinite}
+@keyframes qaSpin{to{--qa:360deg}}
+@media (prefers-reduced-motion:reduce){.greet .gw{animation:none}html[data-theme] #quick::before{animation:none;opacity:.6}}
+/* sign-in: calm liquid glass card over warm, softly lit paper */
+html[data-theme="light"] .login-screen{background:radial-gradient(700px 520px at 85% 12%,rgba(214,168,108,.30),transparent 62%),radial-gradient(640px 520px at 10% 92%,rgba(138,90,43,.16),transparent 62%),linear-gradient(180deg,#F8F1E6,#F1E6D5)!important}
+html[data-theme="dark"] .login-screen{background:radial-gradient(700px 520px at 85% 12%,rgba(214,168,108,.14),transparent 62%),#17110B!important}
+html[data-theme] .login-stack .login-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.52)) padding-box,linear-gradient(170deg,rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,rgba(154,107,53,.30)) border-box!important;
+  border:1px solid transparent!important;border-top:0!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(154,107,53,.08),0 30px 60px -30px rgba(91,62,34,.45)!important}
+html[data-theme="dark"] .login-stack .login-card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)) padding-box,linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 45%,rgba(214,168,108,.30)) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.9)!important}
+html[data-theme="light"] .login-card input{background:rgba(255,255,255,.7)!important}
+html[data-theme="light"] .login-card .auth-tabs{background:rgba(255,255,255,.45)!important}
+@media (prefers-reduced-transparency:reduce){html[data-theme] .login-stack .login-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel)!important}}
+html[data-theme] .login-stack .login-card{-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important}
+@media (prefers-reduced-transparency:reduce){html[data-theme] .login-stack .login-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+html[data-theme] .login-hero .lh-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+html[data-theme] .login-card input::placeholder{color:#9A8670;opacity:1;font-weight:400}
+html[data-theme="dark"] .login-card input::placeholder{color:#8F7C66}
+html[data-theme] .login-card input[dir="ltr"]::placeholder{text-align:left}
+/* names never cut: wrap onto a second line instead of "..." */
+html[data-theme] .td-main b,html[data-theme] .td-main small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.35}
 </style>
 
 </head>
@@ -2529,30 +2561,30 @@ html[data-theme] :focus-visible{outline:2px solid #B07A42!important;outline-offs
   <aside class="login-hero">
     <span class="lh-grain" aria-hidden="true"></span><span class="lh-sheen" aria-hidden="true"></span>
     <img class="lh-logo" src="assets/logo-192.jpg" alt="Guarantee Dental Center">
-    <div class="lh-text"><div class="lh-kicker" data-i18n="heroDesk">مكتب المركز</div><div class="lh-name">Guarantee Dental Center</div><div class="lh-date" id="lhDate"></div></div>
+    <div class="lh-text"><div class="lh-name">Guarantee Dental Center</div><div class="lh-date" id="lhDate"></div></div>
     <div class="lh-clock"><span id="lhGreet"></span><b id="lhTime"></b></div>
   </aside>
   <div class="login-lang" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="ar">العربية</button><button type="button" class="lang-btn" data-lang="en">English</button></div>
   <div class="login-card">
     <div class="login-logo"><img src="assets/logo-192.jpg" alt="Guarantee Dental Center"></div>
     <div class="login-title" data-i18n="brandWord">Guarantee Dental Center</div>
-    <div class="login-sub" data-i18n="loginSub">أهلاً بيك.. ادخل مكتب المركز</div>
+    <div class="login-sub" data-i18n="loginSub">سجّل الدخول للمتابعة</div>
     <div class="auth-tabs" role="tablist">
       <button type="button" class="auth-tab active" data-auth-tab="login" data-i18n="tabSignIn">تسجيل الدخول</button>
       <button type="button" class="auth-tab" data-auth-tab="signup" data-i18n="tabSignUp">إنشاء حساب</button>
     </div>
     <form id="loginForm" class="auth-form" autocomplete="on">
-      <div class="auth-field"><label for="loginEmail" data-i18n="fieldEmail">البريد الإلكتروني</label><input id="loginEmail" name="email" type="email" autocomplete="email" dir="ltr" required></div>
-      <div class="auth-field"><label for="loginPass" data-i18n="fieldPassword">كلمة المرور</label><input id="loginPass" name="password" type="password" autocomplete="current-password" required></div>
+      <div class="auth-field"><label for="loginEmail" data-i18n="fieldEmail">البريد الإلكتروني</label><input id="loginEmail" data-i18n-ph="phEmail" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+      <div class="auth-field"><label for="loginPass" data-i18n="fieldPassword">كلمة المرور</label><input id="loginPass" data-i18n-ph="phPass" name="password" type="password" autocomplete="current-password" required></div>
       <div class="remember-line"><label class="remember-row"><input type="checkbox" id="rememberMe"> <span data-i18n="rememberMe">تذكرني على هذا الجهاز</span></label></div>
       <div id="loginError" class="login-error" hidden></div>
       <button type="submit" class="btn primary auth-submit" id="loginSubmit"><svg><use href="#i-lock"/></svg><span data-i18n="signIn">تسجيل الدخول</span></button>
     </form>
     <form id="signupForm" class="auth-form" autocomplete="on" hidden>
-      <div class="auth-field"><label for="signupName" data-i18n="fieldName">الاسم</label><input id="signupName" name="name" type="text" autocomplete="name" required></div>
-      <div class="auth-field"><label for="signupEmail" data-i18n="fieldEmail">البريد الإلكتروني</label><input id="signupEmail" name="email" type="email" autocomplete="email" dir="ltr" required></div>
-      <div class="auth-field"><label for="signupPass" data-i18n="fieldPassword">كلمة المرور</label><input id="signupPass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
-      <div class="auth-field"><label for="signupPass2" data-i18n="fieldConfirmPassword">تأكيد كلمة المرور</label><input id="signupPass2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="auth-field"><label for="signupName" data-i18n="fieldName">الاسم</label><input id="signupName" data-i18n-ph="phName" name="name" type="text" autocomplete="name" required></div>
+      <div class="auth-field"><label for="signupEmail" data-i18n="fieldEmail">البريد الإلكتروني</label><input id="signupEmail" data-i18n-ph="phEmail" name="email" type="email" autocomplete="email" dir="ltr" required></div>
+      <div class="auth-field"><label for="signupPass" data-i18n="fieldPassword">كلمة المرور</label><input id="signupPass" data-i18n-ph="phNewPass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="auth-field"><label for="signupPass2" data-i18n="fieldConfirmPassword">تأكيد كلمة المرور</label><input id="signupPass2" data-i18n-ph="phPass2" type="password" autocomplete="new-password" minlength="8" required></div>
       <div id="signupMsg" class="login-error" hidden></div>
       <button type="submit" class="btn primary auth-submit" id="signupSubmit"><svg><use href="#i-plus"/></svg><span data-i18n="createAccount">إنشاء الحساب</span></button>
     </form>
@@ -2580,7 +2612,7 @@ html[data-theme] :focus-visible{outline:2px solid #B07A42!important;outline-offs
     <div class="logo-chip"><img src="assets/logo-192.jpg" alt=""></div>
     <div>
       <div class="brand-word" data-i18n="brandWord">Guarantee Dental Center</div>
-      <div class="brand-tag" data-i18n="brandTag">مكتب المركز</div>
+      
     </div>
   </div>
   <nav class="nav" id="nav">
@@ -2807,7 +2839,7 @@ let booted = false;
 let LANG = localStorage.getItem('gdc-lang') || 'ar';
 const I18N = {
  ar:{
-  brandWord:"Guarantee Dental Center", brandTag:"مكتب المركز",
+  brandWord:"Guarantee Dental Center", 
   linksTitle:"روابط المركز", linksHint:"الروابط التي يرسلها البوت للعميل عند السؤال عن صفحات المركز.", linkWeb:"الموقع",
   navUsers:"المستخدمين", titleUsers:"المستخدمين", subUsers:"حسابات الدخول والصلاحيات", usersTitle:"المستخدمين والصلاحيات", usersHint:"كل حساب جديد من شاشة الدخول يظهر هنا بحالة «بانتظار الموافقة». اضغط «تعديل» لتفعيله وتحديد صلاحياته وفرعه.", uPending:"بانتظار الموافقة", uApproved:"مفعّل", uDisabled:"موقوف", uAdmin:"مدير النظام (كل الصلاحيات)", uStaff:"موظف", uAllBranches:"كل الفروع", uEdit:"تعديل", uSave:"حفظ", uSaved:"تم الحفظ", uSelfLock:"لا يمكنك إيقاف حسابك أو إزالة صلاحية مدير النظام عنه", uNoUsers:"لا يوجد مستخدمون", uStatusLbl:"الحالة", uRoleLbl:"النوع", uBranchLbl:"الفرع", uPermsLbl:"الصلاحيات", uNoPerms:"بدون صلاحيات", uLastLogin:"آخر دخول", uNever:"لم يسجّل بعد", uYou:"أنت", uAdminNote:"مدير النظام يرى كل البيانات في كل الفروع ويدير المستخدمين.", uBranchNote:"عند اختيار «كل الفروع» يرى الموظف بيانات كل الفروع.", permAttendance:"تأكيد الحضور والدفع", uSaveErr:"تعذّر الحفظ، حاول مرة أخرى", uResetPw:"إعادة تعيين كلمة المرور", uResetPwNote:"سيتم تسجيل خروج المستخدم من كل الأجهزة. أبلغه بكلمة المرور الجديدة بنفسك.", uResetPwSave:"حفظ كلمة المرور الجديدة", uResetPwDone:"تم تغيير كلمة المرور", uResetPwSelf:"تم تغيير كلمة مرورك. سجّل الدخول بالكلمة الجديدة",
   navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
@@ -2856,8 +2888,8 @@ const I18N = {
   addressLbl:"العنوان", areaLbl:"المنطقة", branchPhone:"تليفون الفرع", visitsWord:"زيارة", noShowWord:"لم يحضر",
   installTitle:"تثبيت تطبيق Guarantee", installSub:"افتح اللوحة مباشرة من الشاشة الرئيسية", installBtn:"تثبيت", iosSheetTitle:"تثبيت التطبيق على آيفون", iosStep1:"اضغط زر المشاركة في شريط Safari", iosStep2:"اختر «إضافة إلى الشاشة الرئيسية»", iosStep3:"اضغط «إضافة» ليظهر التطبيق مع باقي تطبيقاتك", gotIt:"تم",
   themeToDark:"تفعيل الوضع الليلي", themeToLight:"تفعيل الوضع النهاري",
-  heroDesk:"مكتب المركز",  heroMorning:"صباح الخير", heroEvening:"مساء الخير",
-  loginSub:"سجّل الدخول للمتابعة", tabSignIn:"تسجيل الدخول", tabSignUp:"إنشاء حساب", fieldEmail:"البريد الإلكتروني", fieldPassword:"كلمة المرور", fieldName:"الاسم", fieldConfirmPassword:"تأكيد كلمة المرور",
+  heroMorning:"صباح الخير", heroEvening:"مساء الخير",
+  loginSub:"سجّل الدخول للمتابعة", phEmail:"name@example.com", phPass:"اكتب كلمة المرور", phName:"اسمك بالكامل", phNewPass:"8 حروف أو أكتر", phPass2:"اكتب كلمة المرور تاني", tabSignIn:"تسجيل الدخول", tabSignUp:"إنشاء حساب", fieldEmail:"البريد الإلكتروني", fieldPassword:"كلمة المرور", fieldName:"الاسم", fieldConfirmPassword:"تأكيد كلمة المرور",
   rememberMe:"تذكرني على هذا الجهاز", signIn:"تسجيل الدخول", createAccount:"إنشاء الحساب", logout:"تسجيل الخروج",
   loginFailed:"البريد الإلكتروني أو كلمة المرور غير صحيحة", tooMany:"محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة", idleOut:"تم تسجيل خروجك بسبب عدم الاستخدام", loginConnFailed:"تعذر الاتصال بخادم تسجيل الدخول", sessionExpired:"انتهت الجلسة. سجّل الدخول مرة أخرى",
   pwTooShort:"كلمة المرور 8 أحرف على الأقل", pwMismatch:"كلمتا المرور غير متطابقتين", signupPending:"تم إنشاء الحساب. تقدر تدخل بعد موافقة الإدارة",
@@ -2878,7 +2910,7 @@ const I18N = {
   gsPatients:"المرضى", gsLeads:"الليدز", gsBookings:"الحجوزات", gsNone:"لا توجد نتائج"
  },
  en:{
-  brandWord:"Guarantee Dental Center", brandTag:"Guarantee Desk",
+  brandWord:"Guarantee Dental Center", 
   linksTitle:"Clinic links", linksHint:"The same links the bot sends when a patient asks for our pages.", linkWeb:"Website",
   navUsers:"Users", titleUsers:"Users", subUsers:"Who can open the dashboard and what they see", usersTitle:"Users & permissions", usersHint:"Anyone who signs up from the login screen shows up here as “Waiting for approval”. Press “Edit” to activate them and set their permissions and branch.", uPending:"Waiting for approval", uApproved:"Active", uDisabled:"Disabled", uAdmin:"Admin (full access)", uStaff:"Staff", uAllBranches:"All branches", uEdit:"Edit", uSave:"Save", uSaved:"Saved", uSelfLock:"You can't disable your own account or remove your own admin role", uNoUsers:"No users yet", uStatusLbl:"Status", uRoleLbl:"Type", uBranchLbl:"Branch", uPermsLbl:"Permissions", uNoPerms:"No permissions", uLastLogin:"Last login", uNever:"never", uYou:"you", uAdminNote:"Admins see everything in every branch and manage users.", uBranchNote:"Leaving the branch on “All branches” lets this staff member see every branch.", permAttendance:"Attendance & payment", uSaveErr:"Couldn't save, try again", uResetPw:"Reset password", uResetPwNote:"The user will be signed out on every device. Give them the new password yourself.", uResetPwSave:"Save new password", uResetPwDone:"Password changed", uResetPwSelf:"Your password was changed. Sign in with the new one",
   navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
@@ -2927,8 +2959,8 @@ const I18N = {
   addressLbl:"Address", areaLbl:"Area", branchPhone:"Branch phone", visitsWord:"visits", noShowWord:"no-show",
   installTitle:"Install the Guarantee app", installSub:"Open the dashboard in one tap from your home screen", installBtn:"Install", iosSheetTitle:"Install on iPhone", iosStep1:"Tap the Share button in Safari's toolbar", iosStep2:"Choose “Add to Home Screen”", iosStep3:"Tap “Add”, the app appears with your other apps", gotIt:"Got it",
   themeToDark:"Switch to dark mode", themeToLight:"Switch to light mode",
-  heroDesk:"Clinic office",  heroMorning:"Good morning", heroEvening:"Good evening",
-  loginSub:"Sign in to continue", tabSignIn:"Sign in", tabSignUp:"Create account", fieldEmail:"Email", fieldPassword:"Password", fieldName:"Name", fieldConfirmPassword:"Confirm password",
+  heroMorning:"Good morning", heroEvening:"Good evening",
+  loginSub:"Sign in to continue", phEmail:"name@example.com", phPass:"Enter your password", phName:"Your full name", phNewPass:"At least 8 characters", phPass2:"Type the password again", tabSignIn:"Sign in", tabSignUp:"Create account", fieldEmail:"Email", fieldPassword:"Password", fieldName:"Name", fieldConfirmPassword:"Confirm password",
   rememberMe:"Remember me on this device", signIn:"Sign in", createAccount:"Create account", logout:"Log out",
   loginFailed:"Incorrect email or password", tooMany:"Too many attempts. Try again in 15 minutes", idleOut:"You were signed out because the dashboard was left unused", loginConnFailed:"Couldn't reach the login server", sessionExpired:"Your session expired, please sign in again",
   pwTooShort:"Password must be at least 8 characters", pwMismatch:"Passwords don't match", signupPending:"Account created. You can sign in once an admin approves it",
@@ -3115,7 +3147,7 @@ setInterval(loginClock,10000);
 function applyLanguage(lang){
   LANG=lang; localStorage.setItem('gdc-lang',lang);
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.title=lang==='ar'?'مكتب المركز | Guarantee Dental Center':'Guarantee Desk | Guarantee Dental Center';
+  document.title='Guarantee Dental Center';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
   document.querySelectorAll(".lang-btn[data-lang]").forEach(b=>{ b.classList.toggle("active",b.dataset.lang===lang); b.setAttribute("aria-pressed",b.dataset.lang===lang); });
@@ -3612,7 +3644,9 @@ function sectionTitle(id){ const k=id[0].toUpperCase()+id.slice(1); const sub=id
 function refreshSectionTitle(){ $("#search").placeholder=t(PH[currentSection]||'searchPlaceholder'); const s=sectionTitle(currentSection); $("#pageTitle").textContent=s.title; $("#pageSub").textContent=s.sub; renderGreeting(); }
 function renderGreeting(){
   const el=$("#greet"); if(!el) return; const u=getUser(); const h=Number(nowStr().slice(11,13));
-  el.textContent=currentSection==='home'?`${h<12?t('greetMorning'):t('greetEvening')}${u&&u.name?'، '+u.name.split(' ')[0]:''}`:'';
+  const txt=currentSection==='home'?`${h<12?t('greetMorning'):t('greetEvening')}${u&&u.name?'، '+u.name.split(' ')[0]:''}`:'';
+  if(el.dataset.txt===txt) return; el.dataset.txt=txt; el.textContent='';
+  txt.split(' ').forEach((w,i)=>{ const s=document.createElement('span'); s.className='gw'; s.style.animationDelay=(i*90)+'ms'; s.textContent=w; el.append(s,' '); });
 }
 function showSection(id){
   if(!SECTIONS.includes(id)||!can(id)) id='home';
