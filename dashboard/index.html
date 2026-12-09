@@ -30,7 +30,7 @@ if(window.top!==window.self){ document.documentElement.style.display='none'; try
 <link rel="icon" type="image/jpeg" href="assets/logo-192.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#2B1D10; --muted:#8F7C66; --muted-2:#A8977F;
@@ -2707,6 +2707,24 @@ html[data-theme] .m-bottomnav .nav-count{position:absolute;top:4px;inset-inline-
   html[data-theme] .chat-list-card .card-head{flex-direction:row!important;justify-content:center!important}
   html[data-theme] .chat-reply textarea{font-size:16px}
   html[data-theme] .chat-msg{max-width:88%}
+}
+/* ===== v56: the Boom Meat feel: Cairo text, Readex Pro headings, glossy glass cards ===== */
+:root,html[data-theme="light"],html[data-theme="dark"]{--font:"Cairo","Segoe UI",-apple-system,Tahoma,Arial,sans-serif;--head:"Readex Pro","Cairo","Segoe UI",sans-serif}
+html[data-theme] body{font-size:14.5px;line-height:1.6}
+html[data-theme] h1,html[data-theme] h2,html[data-theme] h3,html[data-theme] .m-title,html[data-theme] .kpis .kpi .num,html[data-theme] .fin-kpi b,html[data-theme] .pipe-chip b,html[data-theme] .week-total b,html[data-theme] .chat-who b{font-family:var(--head)!important;letter-spacing:-.01em!important}
+html[data-theme] .kpis .kpi .num,html[data-theme] .fin-kpi b{font-weight:700!important}
+html[data-theme] .card-head h2{font-size:15.5px!important;font-weight:700!important}
+html[data-theme="light"]{--ink:#2A1F1B;--muted:#62524A;--line:rgba(110,80,50,.16);--r-lg:20px;--r-md:14px;--r-sm:10px}
+html[data-theme="light"] body{background-color:#F4EEE6!important;background-image:radial-gradient(1100px 700px at 105% -15%,rgba(201,170,135,.34),transparent 60%),radial-gradient(900px 650px at -15% 110%,rgba(226,196,140,.30),transparent 60%),radial-gradient(800px 600px at 45% 35%,rgba(160,120,85,.10),transparent 70%)!important;background-attachment:fixed!important}
+html[data-theme="light"] .card{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.56))!important;-webkit-backdrop-filter:saturate(160%) blur(18px)!important;backdrop-filter:saturate(160%) blur(18px)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 1px rgba(60,30,15,.04),0 12px 30px -14px rgba(91,62,34,.26)!important}
+html[data-theme="light"] .kpis .kpi:nth-child(2){border-color:rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px -14px rgba(120,85,45,.55)!important}
+html[data-theme="light"] .sidebar{background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.60))!important;-webkit-backdrop-filter:saturate(160%) blur(18px)!important;backdrop-filter:saturate(160%) blur(18px)!important}
+html[data-theme] .btn{border-radius:12px!important}
+html[data-theme="light"] .btn.primary{background:linear-gradient(180deg,#B08C63,#94714B)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(120,85,45,.6)!important;border-color:transparent!important}
+html[data-theme] .table tbody tr{transition:background .2s}
+@media (max-width:860px){
+  html[data-theme] body{font-size:15px}
+  html[data-theme="light"] .table tbody tr{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:16px!important;box-shadow:0 6px 16px -12px rgba(91,62,34,.3)}
 }
 </style>
 
