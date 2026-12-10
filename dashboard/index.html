@@ -3156,6 +3156,15 @@ html[data-theme="dark"] body .login-links a,html[data-theme="dark"] body .login-
 html[data-theme] body .login-links a:active,html[data-theme] body .login-links button:active{transform:scale(.95)!important}
 html[data-theme] body .login-lang .lang-btn{border-radius:11px!important}
 html[data-theme] body .login-lang .lang-btn.active{background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2))!important;color:#fff!important}
+
+/* v64: phone fixes. Number cards all the same height; the top bar stays below the status bar and nothing shows through above it. */
+@media (max-width:860px){
+  html[data-theme] body .bm-kpis .bm-kpi{padding:14px!important}
+  html[data-theme] body .main>.m-topbar{top:calc(env(safe-area-inset-top,0px) + 8px)!important}
+  html[data-theme] body .main::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 8px);z-index:29;pointer-events:none;background:linear-gradient(180deg,#F8F5F0 70%,rgba(248,245,240,0));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  html[data-theme="dark"] body .main::before{background:linear-gradient(180deg,#0E0D10 70%,rgba(14,13,16,0))}
+  html[data-theme] body .m-fab{top:calc(78px + env(safe-area-inset-top,0px))!important}
+}
 </style>
 
 </head>
