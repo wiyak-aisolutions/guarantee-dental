@@ -41,7 +41,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&
 <meta name="apple-mobile-web-app-title" content="Guarantee">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/logo-192.jpg">
-<title>Guarantee Dental Center</title>
+<title>Clinic Management · Guarantee Dental Center</title>
 <link rel="icon" type="image/jpeg" href="assets/logo-192.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2888,6 +2888,255 @@ html[data-theme] .fin-kpis .fin-kpi small{font-weight:700!important;color:var(--
 html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);border-color:var(--success,#3E9B6B)}
 /* v61: touch screens at any width keep field text at 16px so the page never zooms in while typing */
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+
+/* ===== v62: the Boom Meat system, in clinic gold. One layer that sets the shell, glass, type and motion. ===== */
+html[data-theme]{--bm-g1:#EDBD63;--bm-g2:#C58B33;--bm-g3:#986720;--bm-acc:#A9742A;--bm-acc-soft:rgba(182,124,43,.13);--bm-navy:linear-gradient(180deg,rgba(46,34,24,.97),rgba(26,19,13,.98));--bm-ink:#2A1F1B;--bm-muted:#62524A;--bm-line:rgba(90,60,40,.14);
+  --bm-glass:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.52)) padding-box,linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.38) 40%,rgba(182,124,43,.30)) border-box;
+  --bm-glass-strong:linear-gradient(rgba(255,255,255,.86),rgba(255,255,255,.86)) padding-box,linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.4) 40%,rgba(182,124,43,.26)) border-box;
+  --bm-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -24px rgba(60,45,20,.38);--bm-page:radial-gradient(620px 420px at 88% 6%,rgba(214,150,58,.24),transparent 70%),radial-gradient(520px 380px at 8% 62%,rgba(214,150,58,.13),transparent 70%),radial-gradient(700px 420px at 60% 112%,rgba(150,95,60,.12),transparent 70%),linear-gradient(180deg,#F8F5F0,#F0ECE6);
+  --spring:cubic-bezier(.22,1.2,.36,1);--out:cubic-bezier(.16,1,.3,1);--font:"Cairo","Segoe UI",Tahoma,sans-serif;--head:"Readex Pro","Cairo",system-ui,sans-serif}
+html[data-theme="dark"]{--bm-ink:#EEF0F7;--bm-muted:#A5A9BD;--bm-line:rgba(255,255,255,.10);--bm-acc:#E2B15C;--bm-acc-soft:rgba(226,177,92,.15);
+  --bm-glass:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025)) padding-box,linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 35%,rgba(226,177,92,.30)) border-box;
+  --bm-glass-strong:linear-gradient(rgba(18,18,24,.80),rgba(18,18,24,.80)) padding-box,linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 35%,rgba(226,177,92,.28)) border-box;
+  --bm-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 22px 50px -26px rgba(0,0,0,.9);--bm-page:radial-gradient(640px 440px at 88% 4%,rgba(226,160,60,.20),transparent 70%),radial-gradient(560px 400px at 6% 64%,rgba(226,160,60,.09),transparent 70%),linear-gradient(180deg,#0E0D10,#0A0A0C)}
+html[data-theme],html[data-theme] body,html[data-theme] button,html[data-theme] input,html[data-theme] select,html[data-theme] textarea{font-size-adjust:none!important}
+html[data-theme] body{font-family:var(--font)!important;font-size:14.5px!important;line-height:1.6!important;color:var(--bm-ink)!important;background:var(--bm-page) fixed!important;background-color:#F4F0EA!important}
+html[data-theme="dark"] body{background-color:#0C0C0F!important}
+html[data-theme] body h1,html[data-theme] body h2,html[data-theme] body h3,html[data-theme] body .dnum,html[data-theme] body .num,html[data-theme] body .money,html[data-theme] body .week-total b{font-family:var(--head)!important;letter-spacing:-.01em!important}
+html[data-theme] body .app{background:none!important}
+html[data-theme] body .main{background:none!important}
+
+/* --- cards: frosted glass with a lit edge --- */
+html[data-theme] body .card,html[data-theme] body .bm-hero,html[data-theme] body .bm-qa,html[data-theme] body .bm-kpi:not(.main){position:relative;isolation:isolate;border:1px solid transparent!important;background:var(--bm-glass)!important;-webkit-backdrop-filter:blur(26px) saturate(185%)!important;backdrop-filter:blur(26px) saturate(185%)!important;box-shadow:var(--bm-shadow)!important;border-radius:24px!important}
+html[data-theme] body .card .card{border-radius:16px!important;box-shadow:none!important}
+html[data-theme] body .card-head h2{font-size:16px!important;font-weight:700!important;color:var(--bm-ink)!important}
+
+/* --- buttons --- */
+html[data-theme] body .btn{border-radius:14px!important;font-family:var(--font)!important;font-weight:700!important;transition:transform .14s var(--out),box-shadow .18s,filter .18s,border-color .18s!important;-webkit-tap-highlight-color:transparent}
+html[data-theme] body .btn:active,html[data-theme] body .m-icon-btn:active,html[data-theme] body .bm-qa:active,html[data-theme] body .bm-kpi:active{transform:scale(.96)!important}
+html[data-theme] body .btn.primary,html[data-theme] body .m-icon-btn.bm-plus{position:relative;overflow:hidden;border:0!important;color:#fff!important;background:linear-gradient(180deg,var(--bm-g1) 0%,var(--bm-g2) 55%,var(--bm-g3) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.12),0 12px 24px -12px rgba(150,100,30,.85)!important}
+html[data-theme] body .btn.primary::after,html[data-theme] body .m-icon-btn.bm-plus::after{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0));pointer-events:none}
+html[data-theme] body .btn.primary svg,html[data-theme] body .m-icon-btn.bm-plus svg{color:#fff!important;stroke:#fff!important}
+
+/* --- sidebar: dark, logo on a white tile, lit active item --- */
+html[data-theme] body .sidebar{background:radial-gradient(140% 50% at 50% -10%,rgba(255,255,255,.10),transparent 60%),var(--bm-navy)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -24px rgba(20,22,40,.6)!important;color:#EADCCB!important}
+html[data-theme] body .sidebar .brand{background:#fff!important;border-radius:20px!important;padding:12px!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)!important;display:flex!important;align-items:center!important;gap:10px!important;border:0!important;margin-bottom:10px!important;transition:transform .5s var(--out)}
+html[data-theme] body .sidebar .brand .logo-chip{background:none!important;box-shadow:none!important;border:0!important;width:52px!important;height:52px!important;flex:none}
+html[data-theme] body .sidebar .brand .logo-chip img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:12px!important}
+html[data-theme] body .sidebar .brand .brand-word{color:#2A1F1B!important;font-family:var(--head)!important;font-weight:700!important;font-size:14.5px!important;line-height:1.35!important;-webkit-text-fill-color:#2A1F1B!important;background:none!important}
+html[data-theme] body .sidebar .nav-group-label{color:#A8998A!important;font-size:12px!important;font-weight:800!important;letter-spacing:.03em!important;padding:12px 12px 4px!important}
+html[data-theme] body .sidebar #nav button{color:#EADCCB!important;background:none!important;border:0!important;border-radius:12px!important;font-weight:600!important;font-size:14px!important;min-height:42px!important;box-shadow:none!important;transition:transform .14s var(--out),background .18s,color .18s!important;position:relative;overflow:hidden}
+html[data-theme] body .sidebar #nav button svg{color:currentColor!important;stroke:currentColor!important;opacity:.9}
+html[data-theme] body .sidebar #nav button span{color:inherit!important}
+html[data-theme] body .sidebar #nav button:hover{background:rgba(255,255,255,.06)!important}
+html[data-theme] body .sidebar #nav button:active{transform:scale(.98)}
+html[data-theme] body .sidebar #nav button.active{color:#fff!important;background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2) 60%,var(--bm-g3))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 10px 22px -10px rgba(182,124,43,.85)!important}
+html[data-theme] body .sidebar #nav button.active::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);pointer-events:none}
+html[data-theme] body .sidebar #nav button.active::before{display:none!important}
+html[data-theme] body .sidebar .nav-count{background:#F5C451!important;color:#17110F!important;font-weight:800!important;animation:none!important;box-shadow:none!important}
+html[data-theme] body .sidebar .side-theme{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important;color:#EADCCB!important;border-radius:12px!important;box-shadow:none!important}
+html[data-theme] body .sidebar .side-theme svg,html[data-theme] body .sidebar .side-theme span{color:#EADCCB!important;stroke:currentColor}
+html[data-theme] body .sidebar #pushBtn[data-state="on"]{color:#8FE3B0!important;border-color:rgba(143,227,176,.35)!important}
+html[data-theme] body .sidebar #pushBtn[data-state="on"] svg,html[data-theme] body .sidebar #pushBtn[data-state="on"] span{color:#8FE3B0!important}
+html[data-theme] body .sidebar .side-lang{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.08)!important}
+html[data-theme] body .sidebar .side-lang .lang-btn{color:#C9B9A6!important}
+html[data-theme] body .sidebar .side-lang .lang-btn.active{background:rgba(255,255,255,.14)!important;color:#fff!important}
+html[data-theme] body .sidebar .user-chip{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;box-shadow:none!important;padding:12px 4px 2px!important}
+html[data-theme] body .sidebar .user-chip b{color:#fff!important}
+html[data-theme] body .sidebar .user-chip small{color:#A8998A!important}
+html[data-theme] body .sidebar .user-avatar{background:linear-gradient(180deg,#F5C451,#E0A94E)!important;color:#17110F!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)!important}
+html[data-theme] body .sidebar .user-logout{background:rgba(255,255,255,.07)!important;color:#EADCCB!important;border:0!important;border-radius:12px!important;width:38px!important;height:38px!important}
+html[data-theme] body .sidebar .user-logout svg{color:#EADCCB!important;stroke:currentColor!important}
+html[data-theme] body .sidebar .wy-side{background:none!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:10px 0 12px!important;opacity:.92}
+html[data-theme] body .sidebar .wy-side .wy-by{color:#A8998A!important;font-size:11.5px!important;font-weight:600;letter-spacing:.04em;font-family:"Readex Pro",sans-serif}
+html[data-theme] body .sidebar .wy-side .wy-light{display:none!important}
+html[data-theme] body .sidebar .wy-side .wy-dark{display:block!important;height:22px!important;width:auto!important}
+
+/* --- top bar: one frosted bar --- */
+html[data-theme] body header.top{position:sticky!important;top:12px!important;z-index:20!important;margin:12px 0 14px!important;padding:12px 18px!important;border-radius:22px!important;border:1px solid transparent!important;background:var(--bm-glass-strong)!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important;box-shadow:var(--bm-shadow)!important;display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important}
+html[data-theme] body header.top .title h1{font-size:22px!important;font-weight:700!important;line-height:1.3!important;margin:0!important;color:var(--bm-ink)!important}
+html[data-theme] body header.top .title p,html[data-theme] body header.top .greet{display:none!important}
+html[data-theme] body .bm-date{font-size:12.5px;color:var(--bm-muted);font-weight:600;line-height:1.3}
+html[data-theme] body header.top .actions{margin-inline-start:auto!important;display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+html[data-theme] body header.top .enterprise-toolbar{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html[data-theme] body header.top .btn{height:44px!important;min-height:44px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 6px -2px rgba(34,37,58,.12)}
+html[data-theme] body header.top .btn:not(.primary){background:rgba(255,255,255,.82)!important;border:1px solid var(--bm-line)!important;color:var(--bm-ink)!important}
+html[data-theme="dark"] body header.top .btn:not(.primary){background:rgba(255,255,255,.07)!important}
+html[data-theme] body header.top .bm-ic{width:44px!important;padding:0!important;display:grid!important;place-items:center!important}
+html[data-theme] body .bm-toplogo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--bm-line);box-shadow:0 4px 10px -4px rgba(34,37,58,.25);overflow:hidden;flex:none}
+html[data-theme] body .bm-toplogo img{width:34px;height:34px;object-fit:contain}
+html[data-theme] body header.top .lang-switch{background:rgba(255,255,255,.82)!important;border:1px solid var(--bm-line)!important;border-radius:14px!important;height:44px!important;box-shadow:none!important}
+html[data-theme="dark"] body header.top .lang-switch{background:rgba(255,255,255,.07)!important}
+html[data-theme] body header.top .lang-switch .lang-btn.active{background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2))!important;color:#fff!important}
+
+/* --- home: greeting, quick actions, numbers --- */
+html[data-theme] body .bm-hero{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:18px 20px;margin-bottom:14px}
+html[data-theme] body .bm-hero-logo{width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 22px -12px rgba(34,37,58,.4);flex:none;overflow:hidden}
+html[data-theme] body .bm-hero-logo img{width:44px;height:44px;object-fit:contain}
+html[data-theme] body .bm-hero-t{flex:1 1 200px;min-width:0}
+html[data-theme] body .bm-hero-t h2{margin:0;font-size:22px;font-weight:700;line-height:1.35;color:var(--bm-ink)}
+html[data-theme] body .bm-hero-t p{margin:2px 0 0;color:var(--bm-muted);font-size:13.5px}
+html[data-theme] body .bm-pills{display:flex;flex-wrap:wrap;gap:8px}
+html[data-theme] body .bm-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--bm-line);background:rgba(255,255,255,.7);color:var(--bm-ink);font:600 13px var(--font);cursor:pointer;transition:transform .14s var(--out)}
+html[data-theme="dark"] body .bm-pill{background:rgba(255,255,255,.06)}
+html[data-theme] body .bm-pill b{font-family:var(--head);font-weight:700;font-size:14px}
+html[data-theme] body .bm-pill.w{border-color:rgba(182,124,43,.45)}
+html[data-theme] body .bm-pill.w b{color:var(--bm-acc)}
+html[data-theme] body .bm-pill:active{transform:scale(.96)}
+html[data-theme] body .bm-state{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:99px;font-weight:700;font-size:13px}
+html[data-theme] body .bm-state::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+html[data-theme] body .bm-state.on{background:rgba(21,128,61,.12);color:#15803D}
+html[data-theme] body .bm-state.wait{background:rgba(180,83,9,.12);color:#B45309}
+html[data-theme] body .bm-state.off{background:rgba(198,40,40,.11);color:#C62828}
+html[data-theme="dark"] body .bm-state.on{color:#4ADE80}html[data-theme="dark"] body .bm-state.wait{color:#F5B454}html[data-theme="dark"] body .bm-state.off{color:#F87171}
+html[data-theme] body .bm-qas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+html[data-theme] body .bm-qa{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;cursor:pointer;text-align:start;font-family:var(--font);color:var(--bm-ink);border-radius:20px!important;transition:transform .35s var(--out),box-shadow .3s ease}
+html[data-theme] body .bm-qa[hidden]{display:none}
+html[data-theme] body .bm-qa i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,rgba(182,124,43,.20),rgba(182,124,43,.09));color:var(--bm-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-theme] body .bm-qa.y i{background:linear-gradient(180deg,rgba(110,70,40,.16),rgba(110,70,40,.07));color:#7A4E2C}
+html[data-theme="dark"] body .bm-qa.y i{color:#E0B892}
+html[data-theme] body .bm-qa i svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+html[data-theme] body .bm-qa b{display:block;font-size:15px;font-weight:700;line-height:1.4}
+html[data-theme] body .bm-qa small{color:var(--bm-muted);font-size:12.5px;line-height:1.5}
+html[data-theme] body .bm-sec{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+html[data-theme] body .bm-sec h2{margin:0;font-size:13.5px;font-weight:800;color:var(--bm-muted);letter-spacing:.02em;font-family:var(--font)!important}
+html[data-theme] body .bm-sec::after{content:"";flex:1;height:1px;background:var(--bm-line)}
+html[data-theme] body .bm-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+html[data-theme] body .bm-kpi{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;padding:16px 18px!important;text-align:start!important;cursor:pointer;font-family:var(--font);color:var(--bm-ink);min-height:0!important;height:auto!important;aspect-ratio:auto!important;grid-area:auto!important;justify-content:flex-start!important;transition:transform .35s var(--out),box-shadow .3s ease}
+html[data-theme] body .bm-kpi .dlabel{font-size:12.5px!important;font-weight:700!important;color:var(--bm-muted)!important}
+html[data-theme] body .bm-kpi .dnum{font-size:28px!important;font-weight:700!important;line-height:1.3!important;color:var(--bm-ink)!important;font-variant-numeric:tabular-nums}
+html[data-theme] body .bm-kpi .dnote,html[data-theme] body .bm-kpi .trend{font-size:12.5px!important;font-weight:600!important;color:var(--bm-muted)!important;background:none!important;padding:0!important}
+html[data-theme] body .bm-kpi.main{border:1px solid rgba(255,255,255,.18)!important;border-radius:24px!important;overflow:hidden;position:relative;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.28),transparent 55%),linear-gradient(135deg,#F2C46E 0%,#CC9238 48%,#9C6B22 100%)!important;box-shadow:0 24px 50px -22px rgba(150,100,30,.8),inset 0 1px 0 rgba(255,255,255,.38)!important}
+html[data-theme] body .bm-kpi.main .dlabel,html[data-theme] body .bm-kpi.main .dnum,html[data-theme] body .bm-kpi.main .dnote{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-theme] body .bm-kpi.main::before{content:"";position:absolute;top:-60%;bottom:-60%;width:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-18deg);animation:bmSweep62 7s ease-in-out infinite;pointer-events:none}
+@keyframes bmSweep62{0%,60%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
+@media (hover:hover) and (pointer:fine){html[data-theme] body .bm-qa:hover,html[data-theme] body .bm-kpi:hover{transform:translateY(-3px)}html[data-theme] body .bm-qa:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 22px 40px -22px rgba(150,100,30,.6)!important}}
+
+/* --- motion: sections rise in one after another, bars grow --- */
+@keyframes bmRise{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+@keyframes bmGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+html[data-theme] body .section.section-enter{animation:none!important}
+html[data-theme] body .section.section-enter>*{animation:bmRise .55s var(--out) both!important}
+html[data-theme] body .section.section-enter>*:nth-child(2){animation-delay:.05s!important}
+html[data-theme] body .section.section-enter>*:nth-child(3){animation-delay:.10s!important}
+html[data-theme] body .section.section-enter>*:nth-child(4){animation-delay:.15s!important}
+html[data-theme] body .section.section-enter>*:nth-child(5){animation-delay:.20s!important}
+html[data-theme] body .section.section-enter>*:nth-child(n+6){animation-delay:.25s!important}
+html[data-theme] body .section.section-enter .card,html[data-theme] body .section.section-enter .kpi{animation:none!important}
+html[data-theme] body .section.section-enter .bm-qas>*,html[data-theme] body .section.section-enter .bm-kpis>*{animation:bmRise .5s var(--out) both}
+html[data-theme] body .section.section-enter .bm-qas>*:nth-child(2),html[data-theme] body .section.section-enter .bm-kpis>*:nth-child(2){animation-delay:.05s}
+html[data-theme] body .section.section-enter .bm-qas>*:nth-child(3),html[data-theme] body .section.section-enter .bm-kpis>*:nth-child(3){animation-delay:.10s}
+html[data-theme] body .section.section-enter .bm-qas>*:nth-child(4),html[data-theme] body .section.section-enter .bm-kpis>*:nth-child(4){animation-delay:.15s}
+html[data-theme] body .section.section-enter .bm-qas>*:nth-child(5){animation-delay:.20s}
+html[data-theme] body .section.section-enter .bm-qas>*:nth-child(6){animation-delay:.25s}
+html[data-theme] body .section.section-enter .bar-fill{transform-origin:bottom;animation:bmGrow .7s var(--out) both;animation-delay:.3s}
+html[data-theme] body .bar-col.today .bar-fill{background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2))!important}
+
+/* --- phone --- */
+@media (max-width:860px){
+  html[data-theme] body .m-topbar{position:sticky!important;top:8px!important;z-index:30!important;margin:8px 8px 10px!important;padding:8px 10px!important;min-height:0!important;height:auto!important;border-radius:20px!important;border:1px solid transparent!important;background:var(--bm-glass-strong)!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important;box-shadow:var(--bm-shadow)!important;display:flex!important;align-items:center!important;gap:8px!important}
+  html[data-theme] body .m-topbar .m-brand{order:9;margin:0!important;flex:none!important}
+  html[data-theme] body .m-topbar .m-brand b{display:none!important}
+  html[data-theme] body .m-topbar .m-brand img{width:42px!important;height:42px!important;border-radius:50%!important;background:#fff;object-fit:contain;padding:5px;border:1px solid var(--bm-line);box-shadow:0 4px 10px -4px rgba(34,37,58,.25)}
+  html[data-theme] body .m-topbar .m-title{order:1;flex:1 1 auto!important;min-width:0;margin:0!important;text-align:start!important;font:700 20px/1.3 var(--head)!important;color:var(--bm-ink)!important;position:static!important;transform:none!important;padding-inline-start:6px}
+  html[data-theme] body .m-topbar #mMenuBtn,html[data-theme] body .m-topbar #mSyncBtn{display:none!important}
+  html[data-theme] body header.top{display:none!important}
+  html[data-theme] body .main{padding-top:0!important}
+  html[data-theme] body .m-topbar .m-icon-btn{order:5;width:44px!important;height:44px!important;border-radius:14px!important;display:grid!important;place-items:center!important;flex:none;transition:transform .14s var(--out)}
+  html[data-theme] body .m-topbar .m-icon-btn:not(.bm-plus){border:1px solid var(--bm-line)!important;background:rgba(255,255,255,.82)!important;color:var(--bm-ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important}
+  html[data-theme="dark"] body .m-topbar .m-icon-btn:not(.bm-plus){background:rgba(255,255,255,.07)!important}
+  html[data-theme] body .m-topbar .m-icon-btn svg{width:20px;height:20px}
+  html[data-theme] body .m-fab .m-fab-btn{display:none!important}
+  html[data-theme] body .m-fab{position:fixed!important;top:calc(70px + env(safe-area-inset-top,0px))!important;bottom:auto!important;inset-inline:12px!important;width:auto!important;z-index:40!important;pointer-events:none}
+  html[data-theme] body .m-fab .m-fab-menu{position:static!important;pointer-events:auto;display:grid;gap:8px;padding:10px;border-radius:20px;border:1px solid transparent;background:var(--bm-glass-strong);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:0 24px 50px -20px rgba(34,37,58,.5);animation:bmRise .3s var(--out) both}
+  html[data-theme] body .m-fab .m-fab-menu[hidden]{display:none!important}
+  html[data-theme] body .m-fab .m-fab-item{width:100%!important;min-height:50px;justify-content:flex-start!important;border-radius:14px!important}
+  html[data-theme] body[data-sec="home"]:not(.m-search) #filtersBox{display:none!important}
+  html[data-theme] body #filtersBox{border-radius:20px!important;border:1px solid transparent!important;background:var(--bm-glass)!important;box-shadow:var(--bm-shadow)!important;margin:0 0 12px!important}
+  html[data-theme] body .bm-hero{padding:16px;gap:10px 12px;margin-bottom:12px}
+  html[data-theme] body .bm-hero-logo{width:52px;height:52px;border-radius:16px}
+  html[data-theme] body .bm-hero-t{flex:1 1 0}
+  html[data-theme] body .bm-hero-t h2{font-size:20px}
+  html[data-theme] body .bm-pills,html[data-theme] body .bm-state{flex:1 1 100%}
+  html[data-theme] body .bm-state{flex:0 1 auto;align-self:flex-start}
+  html[data-theme] body .bm-qas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  html[data-theme] body .bm-qa{padding:14px}
+  html[data-theme] body .bm-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  html[data-theme] body .bm-kpi{padding:14px!important}
+  html[data-theme] body .bm-kpi .dnum{font-size:25px!important}
+  html[data-theme] body .m-bottomnav{position:fixed!important;inset-inline:10px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;width:auto!important;height:auto!important;margin:0!important;padding:6px!important;border-radius:24px!important;border:1px solid transparent!important;background:linear-gradient(rgba(255,255,255,.66),rgba(255,255,255,.46)) padding-box,linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 45%,rgba(182,124,43,.34)) border-box!important;-webkit-backdrop-filter:blur(28px) saturate(190%)!important;backdrop-filter:blur(28px) saturate(190%)!important;box-shadow:0 18px 40px -16px rgba(40,28,12,.45),inset 0 1px 0 rgba(255,255,255,.7)!important;display:flex!important;gap:4px!important;justify-content:space-around!important}
+  html[data-theme="dark"] body .m-bottomnav{background:linear-gradient(rgba(30,30,36,.74),rgba(18,18,22,.64)) padding-box,linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 45%,rgba(226,177,92,.36)) border-box!important}
+  html[data-theme] body .m-bottomnav button{flex:1!important;min-height:52px!important;border-radius:18px!important;border:0!important;background:none!important;color:var(--bm-muted)!important;font:700 12px var(--font)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;box-shadow:none!important;transition:transform .14s var(--out),background .18s,color .18s!important;-webkit-tap-highlight-color:transparent}
+  html[data-theme] body .m-bottomnav button span{color:inherit!important}
+  html[data-theme] body .m-bottomnav button svg{color:currentColor!important;stroke:currentColor!important;transition:transform .35s var(--spring)}
+  html[data-theme] body .m-bottomnav button.active{color:#fff!important;background:linear-gradient(135deg,var(--bm-g1),var(--bm-g2) 55%,var(--bm-g3))!important;box-shadow:0 10px 22px -10px rgba(150,100,30,.9),inset 0 1px 0 rgba(255,255,255,.35)!important}
+  html[data-theme] body .m-bottomnav button.active svg{transform:translateY(-1px) scale(1.12)}
+  html[data-theme] body .m-bottomnav button:active{transform:scale(.92)}
+  html[data-theme] body .m-bottomnav button::before,html[data-theme] body .m-bottomnav button::after{display:none!important}
+  html[data-theme] body .main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+  html[data-theme] body .card{border-radius:22px!important}
+}
+@media (min-width:861px) and (max-width:1250px){html[data-theme] body .bm-qas{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-theme] body .bm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html[data-theme] body .section.section-enter>*,html[data-theme] body .section.section-enter .bm-qas>*,html[data-theme] body .section.section-enter .bm-kpis>*,html[data-theme] body .section.section-enter .bar-fill,html[data-theme] body .bm-kpi.main::before{animation:none!important}}
+
+/* v62: sidebar layout, settings page, product name */
+html[data-theme] body .sidebar{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html[data-theme] body .sidebar>*{flex-shrink:0}
+html[data-theme] body .sidebar #nav{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;padding-bottom:8px!important}
+html[data-theme] body .sidebar .side-spacer{display:none!important}
+html[data-theme] body .sidebar .wy-side{order:20}
+html[data-theme] body .sidebar .brand-sub{display:block;color:#8A7A6C;font:600 11.5px "Readex Pro",sans-serif;letter-spacing:.04em;margin-top:2px}
+@media (min-width:861px){html[data-theme] body .sidebar .theme-toggle,html[data-theme] body .sidebar .side-lang{display:none!important}}
+html[data-theme] body .login-kicker{font:600 12.5px "Readex Pro",sans-serif;letter-spacing:.08em;color:var(--bm-acc);text-align:center;margin-top:2px}
+html[data-theme] body .set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html[data-theme] body .set-card{display:flex;align-items:center;gap:14px;padding:18px 20px;flex-wrap:wrap}
+html[data-theme] body .set-card[hidden]{display:none!important}
+html[data-theme] body .set-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(180deg,rgba(182,124,43,.20),rgba(182,124,43,.09));color:var(--bm-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+html[data-theme] body .set-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+html[data-theme] body .set-t{flex:1 1 220px;min-width:0}
+html[data-theme] body .set-t h2{margin:0;font-size:16px;font-weight:700;color:var(--bm-ink)}
+html[data-theme] body .set-t p{margin:2px 0 0;color:var(--bm-muted);font-size:13.5px;line-height:1.6}
+html[data-theme] body .set-card .btn{min-height:44px}
+html[data-theme] body .set-card .btn.is-on{color:#15803D!important;border-color:rgba(21,128,61,.4)!important}
+html[data-theme] body .set-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+html[data-theme] body .set-lang{display:inline-flex;border:1px solid var(--bm-line);border-radius:14px;padding:3px;background:rgba(255,255,255,.7)}
+html[data-theme="dark"] body .set-lang{background:rgba(255,255,255,.06)}
+html[data-theme] body .set-lang .lang-btn{min-height:38px;padding:0 14px;border-radius:11px;font-weight:700}
+html[data-theme] body .set-lang .lang-btn.active{background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2));color:#fff}
+html[data-theme] body .set-wy{display:flex;align-items:center;gap:8px}
+html[data-theme] body .set-wy .wy-by{color:var(--bm-muted);font:600 11.5px "Readex Pro",sans-serif;letter-spacing:.04em}
+html[data-theme] body .set-wy img{height:24px;width:auto}
+html[data-theme="light"] body .set-wy .wy-dark,html[data-theme="dark"] body .set-wy .wy-light{display:none}
+@media (max-width:860px){html[data-theme] body .set-grid{grid-template-columns:1fr;gap:10px}html[data-theme] body .set-card{padding:16px}html[data-theme] body .set-card>.btn{flex:1 1 100%}}
+
+/* v62: the credit always reads left to right (Powered by, then the logo); account controls live in Settings and the top bar */
+html[data-theme] body .wy-credit{direction:ltr!important}
+html[data-theme] body .sidebar .side-theme,html[data-theme] body .sidebar .side-lang{display:none!important}
+html[data-theme] body .m-topbar .m-icon-btn[hidden]{display:none!important}
+
+/* v62: depth and motion details. Only transform and opacity move; all off under reduced motion. */
+html[data-theme] body .bm-qas,html[data-theme] body .bm-kpis,html[data-theme] body .set-grid{perspective:1100px}
+html[data-theme] body .bm-qa i,html[data-theme] body .bm-qa b,html[data-theme] body .bm-kpi .dnum,html[data-theme] body .set-ic{transition:transform .45s var(--out)}
+html[data-theme] body .bm-qa::after,html[data-theme] body .bm-kpi:not(.main)::after,html[data-theme] body .set-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 46%);z-index:0}
+html[data-theme="dark"] body .bm-qa::after,html[data-theme="dark"] body .bm-kpi:not(.main)::after,html[data-theme="dark"] body .set-card::after{background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.10),transparent 46%)}
+html[data-theme] body .bm-qa>*,html[data-theme] body .bm-kpi>*,html[data-theme] body .set-card>*{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){
+  html[data-theme] body .bm-qa:hover,html[data-theme] body .bm-kpi:hover{transform:translateY(-4px) rotateX(var(--rx,3deg)) rotateY(var(--ry,0deg))!important}
+  html[data-theme] body .bm-qa:hover::after,html[data-theme] body .bm-kpi:hover::after,html[data-theme] body .set-card:hover::after{opacity:1}
+  html[data-theme] body .bm-qa:hover i{transform:translateY(-2px) scale(1.08)}
+  html[data-theme] body .set-card{transition:transform .35s var(--out),box-shadow .35s ease}
+  html[data-theme] body .set-card:hover{transform:translateY(-2px)}
+  html[data-theme] body .set-card:hover .set-ic{transform:scale(1.08) rotate(-4deg)}
+  html[data-theme] body .sidebar .brand:hover{transform:perspective(600px) rotateX(6deg) rotateY(-8deg) scale(1.02)}
+}
+@keyframes bmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+html[data-theme] body .bm-hero-logo{animation:bmFloat 5s ease-in-out infinite}
+html[data-theme] body .bm-qa:active i{transform:scale(.9)}
+html[data-theme] body .bm-pill b{display:inline-block;animation:bmRise .6s var(--spring) both;animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){html[data-theme] body .bm-hero-logo,html[data-theme] body .bm-pill b{animation:none!important}html[data-theme] body .bm-qa:hover,html[data-theme] body .bm-kpi:hover{transform:none!important}}
+
+/* v62: export lives in Settings only */
+html[data-theme] body header.top #exportBtn{display:none!important}
 </style>
 
 </head>
@@ -2978,6 +3227,7 @@ html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);bord
   <div class="login-card">
     <div class="login-logo"><img src="assets/logo-192.jpg" alt="Guarantee Dental Center"></div>
     <div class="login-title" data-i18n="brandWord">Guarantee Dental Center</div>
+    <div class="login-kicker">Clinic Management</div>
     <div class="login-sub" data-i18n="loginSub">سجّل الدخول للمتابعة</div>
     <div class="auth-tabs" role="tablist">
       <button type="button" class="auth-tab active" data-auth-tab="login" data-i18n="tabSignIn">تسجيل الدخول</button>
@@ -3022,7 +3272,7 @@ html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);bord
     <div class="logo-chip"><img src="assets/logo-192.jpg" alt=""></div>
     <div>
       <div class="brand-word" data-i18n="brandWord">Guarantee Dental Center</div>
-      
+      <small class="brand-sub">Clinic Management</small>
     </div>
   </div>
   <nav class="nav" id="nav">
@@ -3040,10 +3290,11 @@ html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);bord
     <button data-section="activity"><svg><use href="#i-history"/></svg><span data-i18n="navActivity">سجل النشاط</span></button>
     <button data-section="opstatus"><svg><use href="#i-check"/></svg><span data-i18n="navStatus">حالة التشغيل</span><span class="nav-dot warn" id="navStatusDot"></span></button>
     <button data-section="users"><svg><use href="#i-users"/></svg><span data-i18n="navUsers">المستخدمين</span><b class="nav-count" id="navUserCount" hidden></b></button>
+    <button data-section="settings"><svg><use href="#i-sliders"/></svg><span data-i18n="navSettings">الإعدادات</span></button>
   </nav>
   <div class="side-spacer"></div>
-  <a class="wy-credit wy-side" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><img class="wy-light" src="assets/wy-horizontal.png" alt="ويّاك WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="ويّاك WIYAK"></a>
-  <button class="side-theme" id="pushBtn" type="button" data-state="off"><svg><use href="#i-bell"/></svg><span data-i18n="pushLabel">تفعيل إشعارات الموبايل</span></button>
+  <a class="wy-credit wy-side" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><span class="wy-by">Powered by</span><img class="wy-light" src="assets/wy-horizontal.png" alt="ويّاك WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="ويّاك WIYAK"></a>
+  <button class="side-theme" id="pushBtn" type="button" data-state="off"><svg><use href="#i-bell"/></svg><span data-i18n="pushLabel">تفعيل الإشعارات</span></button>
   <button class="side-theme theme-toggle" type="button"><svg><use class="theme-use" href="#i-moon"/></svg><span data-i18n="themeLabel">الوضع الليلي</span></button>
   <div class="side-lang lang-switch"><button class="lang-btn" data-lang="ar">AR</button><button class="lang-btn" data-lang="en">EN</button></div>
   <div class="user-chip" id="userChip" hidden><span class="user-avatar" id="userAvatar"></span><div class="user-meta"><b id="userName"></b><small id="userEmail"></small></div><button class="user-logout" id="logoutBtn"><svg><use href="#i-logout"/></svg></button></div>
@@ -3054,11 +3305,13 @@ html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);bord
   <button class="m-icon-btn" id="mMenuBtn" aria-label="menu"><svg><use href="#i-menu"/></svg></button>
   <div class="m-brand"><img src="assets/logo-192.jpg" alt=""><b data-i18n="brandWord">Guarantee Dental Center</b></div>
   <h2 class="m-title" id="mTitle"></h2>
+  <button class="m-icon-btn" id="mSearchBtn" type="button" aria-label="search"><svg><use href="#i-search"/></svg></button>
+  <button class="m-icon-btn bm-plus" id="mAddBtn" type="button" aria-label="add"><svg><use href="#i-plus"/></svg></button>
   <button class="m-icon-btn" id="mSyncBtn" aria-label="sync"><svg id="mSyncIco"><use href="#i-refresh"/></svg></button>
 </div>
 
 <header class="top">
-  <div class="title"><div class="greet" id="greet"></div><h1 id="pageTitle" data-i18n="titleHome">النهارده في المركز</h1><p id="pageSub"></p></div>
+  <div class="title"><div class="bm-date" id="bmDate"></div><div class="greet" id="greet"></div><h1 id="pageTitle" data-i18n="titleHome">النهارده في المركز</h1><p id="pageSub"></p></div>
   <div class="actions">
     <div class="lang-switch" role="group" aria-label="Language">
       <button class="lang-btn" data-lang="ar" id="langAr">AR</button>
@@ -3073,6 +3326,8 @@ html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);bord
       <button class="btn sync-btn" id="refresh"><span class="conn-dot warn"></span><svg id="refreshIco"><use href="#i-refresh"/></svg><span data-i18n="btnSync">مزامنة الآن</span></button>
       <button class="btn primary" id="quick"><svg><use href="#i-plus"/></svg><span data-i18n="btnAddBooking">إضافة حجز</span></button>
       <button class="btn" id="quickLead" type="button"><svg><use href="#i-funnel"/></svg><span data-i18n="btnAddLead">ليد جديد</span></button>
+      <button class="btn ghost bm-ic theme-toggle" type="button" aria-label="theme"><svg><use class="theme-use" href="#i-moon"/></svg></button>
+      <span class="bm-toplogo"><img src="assets/logo-192.jpg" alt=""></span>
     </div>
   </div>
 </header>
@@ -3092,17 +3347,44 @@ html[data-theme] #pushBtn[data-state="on"]{color:var(--success-ink,#2F7A4F);bord
 </div>
 
 <section id="home" class="section">
-<div class="daybar">
-  <button type="button" class="dcell" data-go="appointments"><span class="dlabel" data-i18n="kpiToday">حجوزات اليوم</span><b class="dnum" id="kToday" data-val="0">—</b><small class="dnote" id="kTodayTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
-  <button type="button" class="dcell" data-go="appointments"><span class="dlabel" data-i18n="kpiPending">بانتظار التأكيد</span><b class="dnum" id="kPending" data-val="0">—</b><small class="dnote" id="kPendingTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
-  <button type="button" class="dcell" data-go="appointments"><span class="dlabel" data-i18n="kpiArrived">حضروا اليوم</span><b class="dnum" id="kArrived" data-val="0">—</b><small class="dnote" id="kArrivedTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
-  <button type="button" class="dcell" data-go="leads"><span class="dlabel" data-i18n="kpiNewLeads">ليدز جديدة</span><b class="dnum" id="kNewLeads" data-val="0">—</b><small class="trend" id="kNewLeadsTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+<div class="bm-hero">
+  <span class="bm-hero-logo"><img src="assets/logo-192.jpg" alt=""></span>
+  <div class="bm-hero-t"><h2 id="heroGreet"></h2><p id="heroRole"></p></div>
+  <div class="bm-pills" id="heroPills"></div>
+  <span class="bm-state" id="heroState"></span>
+</div>
+<div class="bm-qas" id="heroQas">
+  <button type="button" class="bm-qa" data-qa="book"><i><svg><use href="#i-calendar"/></svg></i><b data-i18n="qaBook"></b><small data-i18n="qaBookSub"></small></button>
+  <button type="button" class="bm-qa y" data-qa="lead"><i><svg><use href="#i-funnel"/></svg></i><b data-i18n="qaLead"></b><small data-i18n="qaLeadSub"></small></button>
+  <button type="button" class="bm-qa" data-go="appointments"><i><svg><use href="#i-check"/></svg></i><b data-i18n="qaToday"></b><small data-i18n="qaTodaySub"></small></button>
+  <button type="button" class="bm-qa y" data-go="chats"><i><svg><use href="#i-chat"/></svg></i><b data-i18n="qaChats"></b><small data-i18n="qaChatsSub"></small></button>
+  <button type="button" class="bm-qa" data-go="patients"><i><svg><use href="#i-users"/></svg></i><b data-i18n="qaPatients"></b><small data-i18n="qaPatientsSub"></small></button>
+  <button type="button" class="bm-qa y" data-go="finance"><i><svg><use href="#i-wallet"/></svg></i><b data-i18n="qaFinance"></b><small data-i18n="qaFinanceSub"></small></button>
+</div>
+<div class="bm-sec"><h2 data-i18n="secNumbers">الأرقام</h2></div>
+<div class="bm-kpis">
+  <button type="button" class="dcell bm-kpi main" data-go="appointments"><span class="dlabel" data-i18n="kpiToday">حجوزات اليوم</span><b class="dnum" id="kToday" data-val="0">—</b><small class="dnote" id="kTodayTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+  <button type="button" class="dcell bm-kpi" data-go="appointments"><span class="dlabel" data-i18n="kpiPending">بانتظار التأكيد</span><b class="dnum" id="kPending" data-val="0">—</b><small class="dnote" id="kPendingTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+  <button type="button" class="dcell bm-kpi" data-go="appointments"><span class="dlabel" data-i18n="kpiArrived">حضروا اليوم</span><b class="dnum" id="kArrived" data-val="0">—</b><small class="dnote" id="kArrivedTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
+  <button type="button" class="dcell bm-kpi" data-go="leads"><span class="dlabel" data-i18n="kpiNewLeads">ليدز جديدة</span><b class="dnum" id="kNewLeads" data-val="0">—</b><small class="trend" id="kNewLeadsTrend" data-i18n="waitingData">بانتظار البيانات</small></button>
 </div>
 <div class="card day-card"><div class="card-head"><h2 data-i18n="todayApptsTitle">مواعيد النهارده</h2><div class="card-head-tools"><span id="todayCount" class="badge b-blue"></span><button class="btn" data-go="appointments"><span data-i18n="viewAll">عرض الكل</span></button></div></div><div class="card-body tday" id="homeAppts"></div></div>
 <div class="grid home-sub">
   <div class="card"><div class="card-head"><h2 data-i18n="weekBookingsTitle">الحجوزات خلال الأسبوع</h2><div class="week-total"><small data-i18n="windowTotalLabel">إجمالي 7 أيام</small><b id="weekTotal">—</b></div></div><div class="card-body"><div class="chart" id="chart"></div>
     <div class="dminis"><div class="dmini"><span data-i18n="kpiMissed">لم يحضروا / ملغي اليوم</span><b id="kMissed" data-val="0">—</b><small id="kMissedTrend"></small></div><div class="dmini"><span data-i18n="kpiConv">معدل تحويل الليدز</span><b id="kConv" data-val="0">—</b><small id="kConvTrend"></small></div><div class="dmini"><span data-i18n="kpiAttend">معدل الحضور</span><b id="kAttend" data-val="0">—</b><small id="kAttendTrend"></small></div></div></div></div>
   <div class="card"><div class="card-head"><h2 data-i18n="navBranches">الفروع</h2><button class="btn" data-go="branches"><span data-i18n="details">التفاصيل</span></button></div><div class="card-body" id="branchSummary"></div></div>
+</div>
+</section>
+
+<section id="settings" class="section" hidden>
+<div class="set-grid">
+  <div class="card set-card"><i class="set-ic"><svg><use href="#i-users"/></svg></i><div class="set-t"><h2 data-i18n="setMe"></h2><p data-i18n="setMeSub"></p></div><button type="button" class="btn primary" id="setProfile"><span data-i18n="setMeBtn"></span></button></div>
+  <div class="card set-card"><i class="set-ic"><svg><use href="#i-bell"/></svg></i><div class="set-t"><h2 data-i18n="setPush"></h2><p data-i18n="setPushSub"></p></div><button type="button" class="btn" id="setPushBtn"><span data-i18n="pushLabel"></span></button></div>
+  <div class="card set-card"><i class="set-ic"><svg><use href="#i-moon"/></svg></i><div class="set-t"><h2 data-i18n="setLook"></h2><p data-i18n="setLookSub"></p></div><div class="set-row"><button class="btn theme-toggle" type="button"><svg><use class="theme-use" href="#i-moon"/></svg><span data-i18n="themeLabel"></span></button><div class="lang-switch set-lang"><button class="lang-btn" data-lang="ar">العربية</button><button class="lang-btn" data-lang="en">English</button></div></div></div>
+  <div class="card set-card" id="setUsersCard"><i class="set-ic"><svg><use href="#i-lock"/></svg></i><div class="set-t"><h2 data-i18n="setUsers"></h2><p data-i18n="setUsersSub"></p></div><button type="button" class="btn" data-go="users"><span data-i18n="setOpen"></span></button></div>
+  <div class="card set-card"><i class="set-ic"><svg><use href="#i-check"/></svg></i><div class="set-t"><h2 data-i18n="navStatus"></h2><p data-i18n="setStatusSub"></p></div><button type="button" class="btn" data-go="opstatus"><span data-i18n="setOpen"></span></button></div>
+  <div class="card set-card" id="setExportCard"><i class="set-ic"><svg><use href="#i-download"/></svg></i><div class="set-t"><h2 data-i18n="setExport"></h2><p data-i18n="setExportSub"></p></div><div class="set-row"><button type="button" class="btn" id="setExpBook"><span data-i18n="navAppointments"></span></button><button type="button" class="btn" id="setExpLead"><span data-i18n="navLeads"></span></button></div></div>
+  <div class="card set-card set-about"><div class="set-t"><h2>Clinic Management</h2><p data-i18n="brandWord">Guarantee Dental Center</p></div><a class="wy-credit set-wy" href="https://wiyak.co" target="_blank" rel="noopener" aria-label="WIYAK"><span class="wy-by">Powered by</span><img class="wy-light" src="assets/wy-horizontal.png" alt="WIYAK"><img class="wy-dark" src="assets/wy-horizontal-white.png" alt="WIYAK"></a></div>
 </div>
 </section>
 
@@ -3265,7 +3547,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"روابط المركز", linksHint:"الروابط التي يرسلها البوت للعميل عند السؤال عن صفحات المركز.", linkWeb:"الموقع",
   navUsers:"المستخدمين", titleUsers:"المستخدمين", subUsers:"حسابات الدخول والصلاحيات", usersTitle:"المستخدمين والصلاحيات", usersHint:"كل حساب جديد من شاشة الدخول يظهر هنا بحالة «بانتظار الموافقة». اضغط «تعديل» لتفعيله وتحديد صلاحياته وفرعه.", uPending:"بانتظار الموافقة", uApproved:"مفعّل", uDisabled:"موقوف", uAdmin:"مدير النظام (كل الصلاحيات)", uStaff:"موظف", uAllBranches:"كل الفروع", uEdit:"تعديل", uSave:"حفظ", uSaved:"تم الحفظ", uSelfLock:"لا يمكنك إيقاف حسابك أو إزالة صلاحية مدير النظام عنه", uNoUsers:"لا يوجد مستخدمون", uStatusLbl:"الحالة", uRoleLbl:"النوع", uBranchLbl:"الفرع", uPermsLbl:"الصلاحيات", uNoPerms:"بدون صلاحيات", uLastLogin:"آخر دخول", uNever:"لم يسجّل بعد", uYou:"أنت", uAdminNote:"مدير النظام يرى كل البيانات في كل الفروع ويدير المستخدمين.", uBranchNote:"عند اختيار «كل الفروع» يرى الموظف بيانات كل الفروع.", permAttendance:"تأكيد الحضور والدفع", uSaveErr:"تعذّر الحفظ، حاول مرة أخرى", uResetPw:"إعادة تعيين كلمة المرور", uResetPwNote:"سيتم تسجيل خروج المستخدم من كل الأجهزة. أبلغه بكلمة المرور الجديدة بنفسك.", uResetPwSave:"حفظ كلمة المرور الجديدة", uResetPwDone:"تم تغيير كلمة المرور", uResetPwSelf:"تم تغيير كلمة مرورك. سجّل الدخول بالكلمة الجديدة",
-  chatLoading:"جاري التحميل", pushLabel:"تفعيل إشعارات الموبايل", pushLabelOn:"إشعارات الموبايل شغالة", pushOn:"تمام، الإشعارات هتوصلك حتى واللوحة مقفولة", pushBlocked:"الإشعارات مقفولة من إعدادات المتصفح. افتحها من إعدادات الموقع وجرّب تاني.", pushNone:"على الآيفون: ضيف اللوحة للشاشة الرئيسية من زر المشاركة وافتحها من هناك، وبعدها فعّل الإشعارات.", pushErr:"تعذر تفعيل الإشعارات. جرّب تاني.", navChats:"المحادثات", titleChats:"المحادثات", subChats:"واتساب وإنستجرام وفيسبوك في مكان واحد", chatsInbox:"صندوق المحادثات", chatAll:"الكل", chatWaiting:"مستنية موظف", chatHuman:"مع موظف", chatBot:"مع المساعد الآلي", chatAllInboxes:"كل الأرقام والصفحات", chatTake:"استلم المحادثة", chatRelease:"رجّعها للمساعد الآلي", chatWith:"مع {n}", chatTaken:"المحادثة مع {n}", chatTakeFirst:"استلم المحادثة الأول عشان ترد", chatPh:"اكتب ردك هنا", chatSend:"إرسال", chatEmpty:"لا توجد محادثات بعد", chatNotReady:"المحادثات هتظهر هنا بعد تفعيلها وربط الأرقام والصفحات", chatPick:"اختار محادثة من القائمة", chatUnsent:"لم ترسل للعميل بعد", chatWants:"{n} طالب يكلم موظف", chatModeBot:"المساعد الآلي", chatModeWaiting:"مستني موظف", chatModeHuman:"مع موظف", chatErr:"تعذر التنفيذ. جرّب تاني.", chWhatsapp:"واتساب", chInstagram:"إنستجرام", chFacebook:"فيسبوك", chatBack:"رجوع", whoBot:"المساعد الآلي", themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
+  chatLoading:"جاري التحميل", pushLabel:"تفعيل الإشعارات", pushLabelOn:"الإشعارات شغالة", pushOn:"تمام، الإشعارات هتوصلك حتى واللوحة مقفولة", pushBlocked:"الإشعارات مقفولة من إعدادات المتصفح. افتحها من إعدادات الموقع وجرّب تاني.", pushNone:"على الآيفون: ضيف اللوحة للشاشة الرئيسية من زر المشاركة وافتحها من هناك، وبعدها فعّل الإشعارات.", pushErr:"تعذر تفعيل الإشعارات. جرّب تاني.", qaBook:"حجز جديد", qaBookSub:"احجز لمريض في أي فرع", qaLead:"ليد جديد", qaLeadSub:"سجّل عميل مهتم", qaToday:"مواعيد اليوم", qaTodaySub:"أكّد الحضور وسجّل المدفوع", qaChats:"المحادثات", qaChatsSub:"واتساب وإنستجرام وفيسبوك", qaPatients:"المرضى", qaPatientsSub:"افتح ملف أي مريض", qaFinance:"الحسابات", qaFinanceSub:"إيراد اليوم وقائمة الأسعار", secNumbers:"الأرقام", heroAdmin:"المالك (أدمن)", heroStaff:"موظف", pillToday:"حجز اليوم", pillPending:"بانتظار التأكيد", pillChats:"محادثة مستنية", heroOk:"البيانات محدّثة لحظة بلحظة", heroOff:"مفيش اتصال بالسيرفر", heroWait:"جاري تحديث البيانات", navSettings:"الإعدادات", titleSettings:"الإعدادات", subSettings:"حسابك، الإشعارات، المظهر والصلاحيات", setMe:"حسابي", setMeSub:"اسمك، صورتك، رقمك وبياناتك اللي بتظهر لزمايلك.", setMeBtn:"تعديل بياناتي وصورتي", setPush:"الإشعارات", setPushSub:"يوصلك إشعار على الجهاز ده بأي حجز أو ليد أو محادثة جديدة، حتى واللوحة مقفولة.", setLook:"المظهر واللغة", setLookSub:"الوضع الفاتح أو الليلي، وعربي أو إنجليزي.", setUsers:"المستخدمين والصلاحيات", setUsersSub:"وافق على الحسابات الجديدة، وحدد لكل موظف صلاحياته وفرعه.", setStatusSub:"اتصال السيرفر والبوتات واستقبال الليدز.", setOpen:"فتح", setExport:"تصدير البيانات", setExportSub:"نزّل ملف يفتح على Excel بكل الحجوزات أو كل الليدز.", navChats:"المحادثات", titleChats:"المحادثات", subChats:"واتساب وإنستجرام وفيسبوك في مكان واحد", chatsInbox:"صندوق المحادثات", chatAll:"الكل", chatWaiting:"مستنية موظف", chatHuman:"مع موظف", chatBot:"مع المساعد الآلي", chatAllInboxes:"كل الأرقام والصفحات", chatTake:"استلم المحادثة", chatRelease:"رجّعها للمساعد الآلي", chatWith:"مع {n}", chatTaken:"المحادثة مع {n}", chatTakeFirst:"استلم المحادثة الأول عشان ترد", chatPh:"اكتب ردك هنا", chatSend:"إرسال", chatEmpty:"لا توجد محادثات بعد", chatNotReady:"المحادثات هتظهر هنا بعد تفعيلها وربط الأرقام والصفحات", chatPick:"اختار محادثة من القائمة", chatUnsent:"لم ترسل للعميل بعد", chatWants:"{n} طالب يكلم موظف", chatModeBot:"المساعد الآلي", chatModeWaiting:"مستني موظف", chatModeHuman:"مع موظف", chatErr:"تعذر التنفيذ. جرّب تاني.", chWhatsapp:"واتساب", chInstagram:"إنستجرام", chFacebook:"فيسبوك", chatBack:"رجوع", whoBot:"المساعد الآلي", themeLabel:"الوضع الليلي", navHome:"الرئيسية", navAppointments:"المواعيد", navLeads:"الليدز", navDoctors:"الأطباء", navBranches:"الفروع", navPatients:"المرضى", navReports:"التقارير", navActivity:"سجل النشاط", navStatus:"حالة التشغيل", integAiTitle:"المساعد الذكي", integAiSub:"فهم رسائل واتساب بالذكاء الاصطناعي", titleOpstatus:"حالة التشغيل", subOpstatus:"اتصال الأنظمة المشغّلة للمركز", navMore:"المزيد",
   kickerOperations:"العمليات", kickerInsights:"التحليلات", notifications:"التنبيهات", export:"تصدير",
   btnSync:"مزامنة الآن", btnAddBooking:"إضافة حجز", searchPlaceholder:"ابحث باسم المريض، الهاتف، رقم الحجز...",
   allBranches:"كل الفروع", allStatuses:"كل الحالات", allDoctors:"كل الأطباء", allSources:"كل المصادر", btnClearFilters:"مسح الفلاتر", advancedFilters:"فلاتر متقدمة", fromDate:"من تاريخ", toDate:"إلى تاريخ",
@@ -3336,7 +3618,7 @@ const I18N = {
   brandWord:"Guarantee Dental Center", 
   linksTitle:"Clinic links", linksHint:"The same links the bot sends when a patient asks for our pages.", linkWeb:"Website",
   navUsers:"Users", titleUsers:"Users", subUsers:"Who can open the dashboard and what they see", usersTitle:"Users & permissions", usersHint:"Anyone who signs up from the login screen shows up here as “Waiting for approval”. Press “Edit” to activate them and set their permissions and branch.", uPending:"Waiting for approval", uApproved:"Active", uDisabled:"Disabled", uAdmin:"Admin (full access)", uStaff:"Staff", uAllBranches:"All branches", uEdit:"Edit", uSave:"Save", uSaved:"Saved", uSelfLock:"You can't disable your own account or remove your own admin role", uNoUsers:"No users yet", uStatusLbl:"Status", uRoleLbl:"Type", uBranchLbl:"Branch", uPermsLbl:"Permissions", uNoPerms:"No permissions", uLastLogin:"Last login", uNever:"never", uYou:"you", uAdminNote:"Admins see everything in every branch and manage users.", uBranchNote:"Leaving the branch on “All branches” lets this staff member see every branch.", permAttendance:"Attendance & payment", uSaveErr:"Couldn't save, try again", uResetPw:"Reset password", uResetPwNote:"The user will be signed out on every device. Give them the new password yourself.", uResetPwSave:"Save new password", uResetPwDone:"Password changed", uResetPwSelf:"Your password was changed. Sign in with the new one",
-  chatLoading:"Loading", pushLabel:"Turn on phone notifications", pushLabelOn:"Phone notifications are on", pushOn:"Done. Notifications will reach you even when the dashboard is closed", pushBlocked:"Notifications are blocked in the browser settings. Allow them in the site settings and try again.", pushNone:"On iPhone: add the dashboard to the Home Screen from the Share button, open it from there, then turn on notifications.", pushErr:"Could not turn on notifications. Try again.", navChats:"Chats", titleChats:"Chats", subChats:"WhatsApp, Instagram and Facebook in one place", chatsInbox:"Chats inbox", chatAll:"All", chatWaiting:"Waiting for staff", chatHuman:"With staff", chatBot:"With the assistant", chatAllInboxes:"All numbers and pages", chatTake:"Take this chat", chatRelease:"Hand back to the assistant", chatWith:"With {n}", chatTaken:"This chat is with {n}", chatTakeFirst:"Take the chat first to reply", chatPh:"Write your reply here", chatSend:"Send", chatEmpty:"No chats yet", chatNotReady:"Chats will show here once they are switched on and the numbers and pages are connected", chatPick:"Pick a chat from the list", chatUnsent:"not sent to the client yet", chatWants:"{n} asked for a staff member", chatModeBot:"Assistant", chatModeWaiting:"Waiting for staff", chatModeHuman:"With staff", chatErr:"Could not do that. Try again.", chWhatsapp:"WhatsApp", chInstagram:"Instagram", chFacebook:"Facebook", chatBack:"Back", whoBot:"Assistant", themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
+  chatLoading:"Loading", pushLabel:"Turn on notifications", pushLabelOn:"Notifications are on", pushOn:"Done. Notifications will reach you even when the dashboard is closed", pushBlocked:"Notifications are blocked in the browser settings. Allow them in the site settings and try again.", pushNone:"On iPhone: add the dashboard to the Home Screen from the Share button, open it from there, then turn on notifications.", pushErr:"Could not turn on notifications. Try again.", qaBook:"New booking", qaBookSub:"Book a patient at any branch", qaLead:"New lead", qaLeadSub:"Save an interested client", qaToday:"Today's appointments", qaTodaySub:"Confirm attendance and payment", qaChats:"Chats", qaChatsSub:"WhatsApp, Instagram and Facebook", qaPatients:"Patients", qaPatientsSub:"Open any patient file", qaFinance:"Finance", qaFinanceSub:"Today's revenue and price list", secNumbers:"Numbers", heroAdmin:"Owner (admin)", heroStaff:"Staff", pillToday:"bookings today", pillPending:"awaiting confirmation", pillChats:"chats waiting", heroOk:"Data is live", heroOff:"No connection to the server", heroWait:"Updating data", navSettings:"Settings", titleSettings:"Settings", subSettings:"Your account, notifications, look and access", setMe:"My account", setMeSub:"Your name, photo, phone and the details your team sees.", setMeBtn:"Edit my details and photo", setPush:"Notifications", setPushSub:"This device gets notified of any new booking, lead or chat, even when the dashboard is closed.", setLook:"Look and language", setLookSub:"Light or night mode, Arabic or English.", setUsers:"Users and access", setUsersSub:"Approve new accounts and set the access and branch of each person.", setStatusSub:"Server, bots and lead intake connection.", setOpen:"Open", setExport:"Export data", setExportSub:"Download a file that opens in Excel with all bookings or all leads.", navChats:"Chats", titleChats:"Chats", subChats:"WhatsApp, Instagram and Facebook in one place", chatsInbox:"Chats inbox", chatAll:"All", chatWaiting:"Waiting for staff", chatHuman:"With staff", chatBot:"With the assistant", chatAllInboxes:"All numbers and pages", chatTake:"Take this chat", chatRelease:"Hand back to the assistant", chatWith:"With {n}", chatTaken:"This chat is with {n}", chatTakeFirst:"Take the chat first to reply", chatPh:"Write your reply here", chatSend:"Send", chatEmpty:"No chats yet", chatNotReady:"Chats will show here once they are switched on and the numbers and pages are connected", chatPick:"Pick a chat from the list", chatUnsent:"not sent to the client yet", chatWants:"{n} asked for a staff member", chatModeBot:"Assistant", chatModeWaiting:"Waiting for staff", chatModeHuman:"With staff", chatErr:"Could not do that. Try again.", chWhatsapp:"WhatsApp", chInstagram:"Instagram", chFacebook:"Facebook", chatBack:"Back", whoBot:"Assistant", themeLabel:"Night mode", navHome:"Home", navAppointments:"Appointments", navLeads:"Leads", navDoctors:"Doctors", navBranches:"Branches", navPatients:"Patients", navReports:"Reports", navActivity:"Activity log", navStatus:"System Status", integAiTitle:"AI assistant", integAiSub:"Understands WhatsApp messages with AI", titleOpstatus:"System status", subOpstatus:"Connection of the systems that run the clinic", navMore:"More",
   kickerOperations:"Operations", kickerInsights:"Insights", notifications:"Notifications", export:"Export",
   btnSync:"Sync now", btnAddBooking:"Add booking", searchPlaceholder:"Search patient, phone, booking ID...",
   allBranches:"All branches", allStatuses:"All statuses", allDoctors:"All doctors", allSources:"All sources", btnClearFilters:"Clear filters", advancedFilters:"Advanced filters", fromDate:"From date", toDate:"To date",
@@ -3443,7 +3725,7 @@ function avatar(name){ return escHtml(String(name||'?').replace(/^د\.?\s*/,'').
 /* ========================= data ========================= */
 let D={now:'',bookings:[],leads:[],branches:[],services:[],doctors:[],schedule:[],activity:[]};
 function P(){ return (D.user&&D.user.perms)||{}; }
-function can(sec){ if(sec==='users') return !!P().admin; if(sec==='chats') return !!(P().admin||P().chats||P().leads); return (sec==='home'||sec==='opstatus') ? true : !!P()[sec]; }
+function can(sec){ if(sec==='users') return !!P().admin; if(sec==='chats') return !!(P().admin||P().chats||P().leads); return (sec==='home'||sec==='opstatus'||sec==='settings') ? true : !!P()[sec]; }
 function applyPerms(){
   const p=P();
   document.querySelectorAll('#nav button[data-section],#mBottomNav button[data-section]').forEach(b=>{ b.hidden=!can(b.dataset.section); });
@@ -3570,7 +3852,7 @@ setInterval(loginClock,10000);
 function applyLanguage(lang){
   LANG=lang; localStorage.setItem('gdc-lang',lang);
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.title='Guarantee Dental Center';
+  document.title='Clinic Management · Guarantee Dental Center';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPh); });
   document.querySelectorAll(".lang-btn[data-lang]").forEach(b=>{ b.classList.toggle("active",b.dataset.lang===lang); b.setAttribute("aria-pressed",b.dataset.lang===lang); });
@@ -4077,7 +4359,7 @@ function renderNotifications(){
 
 /* ========================= section handling ========================= */
 const secSearch={}; const PH={appointments:'phAppointments',leads:'phLeads',doctors:'phDoctors',patients:'phPatients'};
-const SECTIONS=['home','appointments','leads','chats','doctors','branches','patients','finance','reports','activity','opstatus','users'];
+const SECTIONS=['home','appointments','leads','chats','doctors','branches','patients','finance','reports','activity','opstatus','users','settings'];
 const CAPS={ // which filter controls make sense per section
   home:{search:1,branch:1}, appointments:{search:1,branch:1,status:1,adv:1,date:1,doctor:1,source:1}, leads:{search:1,status:1,adv:1,source:1},
   doctors:{search:1,branch:1}, branches:{branch:1}, patients:{search:1,branch:1}, finance:{branch:1}, reports:{branch:1}, activity:{}, opstatus:{}, users:{}
@@ -4092,7 +4374,7 @@ function renderGreeting(){
 }
 function showSection(id){
   if(!SECTIONS.includes(id)||!can(id)) id='home';
-  secSearch[currentSection]=$("#search").value; currentSection=id; $("#search").value=secSearch[id]||''; $("#searchClear").hidden=!$("#search").value; $("#gsearchPop").hidden=true; apptPage=1;
+  secSearch[currentSection]=$("#search").value; currentSection=id; document.body.dataset.sec=id; document.body.classList.remove('m-search'); $("#search").value=secSearch[id]||''; $("#searchClear").hidden=!$("#search").value; $("#gsearchPop").hidden=true; apptPage=1;
   SECTIONS.forEach(s=>{ const el=$("#"+s); if(el) el.hidden=s!==id; });
   { const se=$("#"+id); if(se){ se.classList.remove('section-enter'); void se.offsetWidth; se.classList.add('section-enter'); } }
   document.querySelectorAll('#nav button[data-section],#mBottomNav button[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===id));
@@ -4260,6 +4542,31 @@ async function pushEnable(quiet){
 // On logout this device stops receiving notifications.
 async function pushLeave(tk){ try{ if(!pushSupported()||!tk) return; const r=await navigator.serviceWorker.ready; const sub=await r.pushManager.getSubscription(); if(!sub) return; localStorage.removeItem('gdc-push-sent'); fetch(API.push,{method:'POST',body:new URLSearchParams({token:tk,action:'unsub',endpoint:sub.endpoint}),keepalive:true}).catch(()=>{}); sub.unsubscribe().catch(()=>{}); }catch(e){} }
 $("#pushBtn").addEventListener('click',()=>pushEnable(false));
+
+/* ========================= home hero, quick actions, phone top bar buttons ========================= */
+function renderHero(){
+  const g=$("#heroGreet"); if(!g) return; const u=getUser()||{}; const h=Number(nowStr().slice(11,13));
+  g.textContent=(h<12?t('greetMorning'):t('greetEvening'))+(u.name?(LANG==='ar'?'، ':', ')+u.name.split(' ')[0]:'');
+  $("#heroRole").textContent=t(D.user&&D.user.role==='admin'?'heroAdmin':'heroStaff');
+  const num=id=>{ const e=$("#"+id); const n=e&&!e.hidden?parseInt(e.textContent,10):0; return isNaN(n)?0:n; };
+  const pills=[[num('kToday'),'pillToday','appointments',''],[num('kPending'),'pillPending','appointments','w'],[num('navChatCount'),'pillChats','chats','w']].filter(p=>can(p[2]));
+  $("#heroPills").innerHTML=pills.map(p=>`<button type="button" class="bm-pill${p[0]&&p[3]?' '+p[3]:''}" data-go="${p[2]}"><b>${p[0]}</b>${t(p[1])}</button>`).join('');
+  const st=$("#heroState"); st.className='bm-state '+(connState==='online'?'on':connState==='offline'?'off':'wait'); st.textContent=t(connState==='online'?'heroOk':connState==='offline'?'heroOff':'heroWait');
+  const show={book:!$("#quick").hidden,lead:!$("#quickLead").hidden};
+  document.querySelectorAll('#heroQas .bm-qa').forEach(b=>{ b.hidden=b.dataset.qa?!show[b.dataset.qa]:!can(b.dataset.go); });
+  $("#mAddBtn").hidden=$("#mFab").hidden;
+  const d=$("#bmDate"); if(d) d.textContent=new Date().toLocaleDateString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+{ const _ra=renderAll; renderAll=function(){ _ra.apply(this,arguments); renderHero(); }; const _sc=setConnection; setConnection=function(){ _sc.apply(this,arguments); try{ renderHero(); }catch(e){} }; }
+$("#heroQas").addEventListener('click',e=>{ const b=e.target.closest('[data-qa]'); if(!b) return; (b.dataset.qa==='book'?$("#quick"):$("#quickLead")).click(); });
+$("#setProfile").addEventListener('click',()=>openProfile());
+$("#setPushBtn").addEventListener('click',()=>pushEnable(false));
+{ const _rp=refreshPushBtn; refreshPushBtn=async function(){ await _rp(); const b=$("#setPushBtn"), st=$("#pushBtn").dataset.state; b.querySelector('span').textContent=t(st==='on'?'pushLabelOn':'pushLabel'); b.classList.toggle('is-on',st==='on'); $("#setUsersCard").hidden=!can('users'); const p=P(); $("#setExpBook").hidden=!p.appointments; $("#setExpLead").hidden=!p.leads; $("#setExportCard").hidden=!(p.appointments||p.leads); }; }
+$("#setExpBook").addEventListener('click',()=>exportCsv('appointments')); $("#setExpLead").addEventListener('click',()=>exportCsv('leads'));
+// pointer light and a slight lean toward the cursor on the home tiles (mouse only)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventListener('pointermove',e=>{ const c=e.target.closest&&e.target.closest('.bm-qa,.bm-kpi,.set-card'); if(!c) return; const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; c.style.setProperty('--mx',(x*100).toFixed(1)+'%'); c.style.setProperty('--my',(y*100).toFixed(1)+'%'); c.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg'); c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg'); },{passive:true});
+$("#mAddBtn").addEventListener('click',e=>{ e.stopPropagation(); $("#mFabBtn").click(); });
+$("#mSearchBtn").addEventListener('click',()=>{ const on=document.body.classList.toggle('m-search'); if(on){ $("#filtersBox").hidden=false; $(".search-box").hidden=false; setTimeout(()=>$("#search").focus(),60); } });
 function renderAll(){
   renderKpis(); renderHome(); renderAppointments(); renderLeads(); renderDoctors(); renderBranches(); renderPatients(); renderFinance(); renderPrices(); renderChats(); refreshPushBtn(); renderReports(); renderActivity(); renderUsers(); renderNotifications(); renderAgenda(); renderQf();
   const u=D.user||getUser(); if($("#roleChip")&&u) $("#roleChip").textContent=u.role||'—';
@@ -4611,8 +4918,8 @@ function renderGSearch(){
 
 /* ========================= export ========================= */
 function csvCell(v){ let x=String(v??""); if(/^[=@\t\r]|^[+\-](?!\d)/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; }
-function exportCsv(){
-  const isLead=currentSection==='leads';
+function exportCsv(kind){
+  const isLead=typeof kind==='string'?kind==='leads':currentSection==='leads';
   const rows=isLead?[['ID','Name','Phone','Source','Campaign','Service','Status','Agent','Entered','Loss reason'],...filteredLeads().map(l=>[l.id,l.name,l.phone,l.source,l.campaign,l.service,l.status,l.agent,l.entry,l.loss])]
     :[['ID','Patient','Phone','Service','Branch','Doctor','Date','Time','Source','Status'],...filteredBookings().map(b=>[b.id,b.patient,b.phone,b.service,b.branch,b.doctor,b.date,b.time,b.source,b.status])];
   const blob=new Blob(['﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});
