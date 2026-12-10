@@ -1,4 +1,4 @@
-const CACHE_NAME = "gdc-dashboard-v60";
+const CACHE_NAME = "gdc-dashboard-v61";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,7 @@ const SHELL_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS.map((u) => new Request(u, { cache: "reload" })))).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -34,18 +34,19 @@ self.addEventListener("fetch", (event) => {
   // Only handle same-origin GET requests for the app shell; let everything else pass through normally.
   if (event.request.method !== "GET" || !url.startsWith(self.location.origin)) return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(event.request))
-  );
+  // Open instantly from the saved copy, and refresh that copy in the background for the next open.
+  // A new version still arrives on its own: it installs with a fresh cache and replaces this one.
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const saved = await cache.match(event.request, { ignoreSearch: event.request.mode === "navigate" });
+    const fresh = fetch(event.request)
+      .then((res) => { if (res && res.ok) cache.put(event.request, res.clone()).catch(() => {}); return res; })
+      .catch(() => null);
+    if (saved) { event.waitUntil(fresh); return saved; }
+    return (await fresh) || Response.error();
+  })());
 });
 
-// Tapping a notification opens (or focuses) the dashboard on the right page.
 // A push arrives with no content (nothing private travels through the push service): show a short note.
 self.addEventListener("push", (event) => {
   event.waitUntil(self.registration.showNotification("Guarantee Dental Center", {
