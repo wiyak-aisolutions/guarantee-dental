@@ -3137,6 +3137,25 @@ html[data-theme] body .bm-pill b{display:inline-block;animation:bmRise .6s var(-
 
 /* v62: export lives in Settings only */
 html[data-theme] body header.top #exportBtn{display:none!important}
+
+/* v63: login in the same glass as the dashboard: lit edge, deeper blur, gold header, soft fields */
+html[data-theme] body .login-stack .login-hero{border-radius:26px 26px 0 0!important;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.30),transparent 55%),linear-gradient(135deg,#F2C46E 0%,#CC9238 48%,#9C6B22 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)!important;border:1px solid rgba(255,255,255,.22)!important;border-bottom:0!important}
+html[data-theme] body .login-stack .login-card{border-radius:0 0 26px 26px!important;border:1px solid transparent!important;border-top:0!important;background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.40)) padding-box,linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,rgba(182,124,43,.34)) border-box!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -28px rgba(90,60,20,.5)!important}
+html[data-theme="dark"] body .login-stack .login-card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)) padding-box,linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 35%,rgba(226,177,92,.32)) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 30px 60px -26px rgba(0,0,0,.9)!important}
+html[data-theme] body .login-stack .auth-tabs{border-radius:16px!important;border:1px solid rgba(255,255,255,.7)!important;background:rgba(255,255,255,.38)!important;box-shadow:inset 0 1px 2px rgba(90,60,20,.10)!important;padding:4px!important}
+html[data-theme] body .login-stack .auth-tabs::before{border-radius:12px!important;background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2) 60%,var(--bm-g3))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -8px rgba(150,100,30,.8)!important}
+html[data-theme] body .login-stack .auth-tab{border-radius:12px!important}
+html[data-theme] body .login-stack .auth-field input{border-radius:14px!important;border:1px solid rgba(182,124,43,.28)!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(90,60,20,.04)!important;min-height:50px!important;transition:border-color .18s,box-shadow .18s,background .18s!important}
+html[data-theme] body .login-stack .auth-field input:focus{border-color:var(--bm-g2)!important;background:#fff!important;box-shadow:0 0 0 4px rgba(197,139,51,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;outline:0!important}
+html[data-theme="dark"] body .login-stack .auth-tabs{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.10)!important}
+html[data-theme="dark"] body .login-stack .auth-field input{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.14)!important;color:#F3E9DF!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+html[data-theme="dark"] body .login-stack .auth-field input:focus{background:rgba(255,255,255,.10)!important}
+html[data-theme] body .login-stack .auth-submit{border-radius:14px!important;min-height:52px!important}
+html[data-theme] body .login-links a,html[data-theme] body .login-links button,html[data-theme] body .login-lang{border-radius:14px!important;border:1px solid transparent!important;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.42)) padding-box,linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 45%,rgba(182,124,43,.28)) border-box!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 22px -14px rgba(90,60,20,.4)!important;transition:transform .14s var(--out)!important}
+html[data-theme="dark"] body .login-links a,html[data-theme="dark"] body .login-links button,html[data-theme="dark"] body .login-lang{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.04)) padding-box,linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 45%,rgba(226,177,92,.3)) border-box!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme] body .login-links a:active,html[data-theme] body .login-links button:active{transform:scale(.95)!important}
+html[data-theme] body .login-lang .lang-btn{border-radius:11px!important}
+html[data-theme] body .login-lang .lang-btn.active{background:linear-gradient(180deg,var(--bm-g1),var(--bm-g2))!important;color:#fff!important}
 </style>
 
 </head>
