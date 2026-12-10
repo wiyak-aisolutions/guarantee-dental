@@ -3791,7 +3791,7 @@ const I18N = {
   integWaSub:"بوت الحجز التلقائي", leadFormTitle:"استقبال الليدز", integLeadSub:"فورم الموقع وإعلانات Meta", integN8nSub:"الأتمتة وواجهة الحجز", integGsSub:"الحجوزات والليدز والجداول", lastSyncLabel:"آخر مزامنة",
   liveConnecting:"جاري الاتصال…", liveOnline:"متصل، بيانات مباشرة", liveOffline:"تعذر الاتصال بالخادم. حاول مرة أخرى بعد لحظات",
   todayApptsTitle:"مواعيد اليوم", viewAll:"عرض الكل", details:"التفاصيل", noApptsToday:"لا توجد مواعيد اليوم",
-  apptsManageTitle:"إدارة المواعيد", leadsManageTitle:"متابعة الليدز", noMatching:"لا توجد نتائج مطابقة",
+  apptsManageTitle:"إدارة المواعيد", leadsManageTitle:"متابعة الليدز", noMatching:"لا توجد نتائج مطابقة",loadMore:"عرض المزيد",loadingWord:"جارٍ التحميل…",
   colTime:"الموعد", colPatient:"المريض", colService:"الخدمة", colDoctor:"الطبيب", colBranch:"الفرع", colSource:"المصدر", colStatus:"الحالة", colAction:"إجراء",
   colLead:"الاسم", colSourceCampaign:"المصدر / الحملة", colAgent:"الموظف", colEntry:"دخل من",
   colToday:"حجوزات اليوم", colPendingShort:"بانتظار", colArrivedShort:"حضروا", colNoShow:"لم يحضروا", colAttendRate:"نسبة الحضور", colUpcoming:"القادم",
@@ -3862,7 +3862,7 @@ const I18N = {
   integWaSub:"Automatic booking bot", leadFormTitle:"Lead intake", integLeadSub:"Website form and Meta ads", integN8nSub:"Automation and booking API", integGsSub:"Bookings, leads and schedules", lastSyncLabel:"Last sync",
   liveConnecting:"Connecting…", liveOnline:"Connected, live data", liveOffline:"Couldn't reach the server, try again in a moment",
   todayApptsTitle:"Today's appointments", viewAll:"View all", details:"Details", noApptsToday:"No appointments today",
-  apptsManageTitle:"Manage appointments", leadsManageTitle:"Lead follow-up", noMatching:"No matching results",
+  apptsManageTitle:"Manage appointments", leadsManageTitle:"Lead follow-up", noMatching:"No matching results",loadMore:"Show more",loadingWord:"Loading…",
   colTime:"Time", colPatient:"Patient", colService:"Service", colDoctor:"Doctor", colBranch:"Branch", colSource:"Source", colStatus:"Status", colAction:"Action",
   colLead:"Name", colSourceCampaign:"Source / campaign", colAgent:"Agent", colEntry:"Entered",
   colToday:"Today", colPendingShort:"Pending", colArrivedShort:"Attended", colNoShow:"No-shows", colAttendRate:"Attendance", colUpcoming:"Upcoming",
@@ -4176,7 +4176,7 @@ function normalizeData(d){
   const arr=x=>Array.isArray(x)?x.map(o=>{ if(!o||typeof o!=='object') return o; const c={}; for(const k in o) c[k]=clean(o[k]); return c; }):[];
   return {
     now:String(d.now||''), user:d.user||null, bookings:arr(d.bookings), leads:arr(d.leads), branches:arr(d.branches), services:arr(d.services),
-    doctors:arr(d.doctors), schedule:arr(d.schedule), activity:arr(d.activity), users:Array.isArray(d.users)?d.users:[]
+    doctors:arr(d.doctors), schedule:arr(d.schedule), activity:arr(d.activity), users:Array.isArray(d.users)?d.users:(D&&D.users)||[]
   };
 }
 function detectNew(){
@@ -4217,22 +4217,81 @@ function updateAppBadge(){
     (n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{});
   }catch(e){}
 }
+/* ========================= data sync =========================
+   First open: bookings from the last month + all future ones, open/recent leads (the server picks the window).
+   Every minute after that: only what changed since the last answer (nearly nothing when the clinic is quiet).
+   The last data is kept on this device, so the app opens at once and then catches up. Logging out wipes it. */
+const WINDOW_DAYS=31, CACHE_TTL=3*864e5;
+let SYNC={stamp:'',ver:''}, lastRenderDay='';
+function emptyData(){ return {now:'',bookings:[],leads:[],branches:[],services:[],doctors:[],schedule:[],activity:[],users:[]}; }
+function idb(){ return new Promise((res,rej)=>{ try{ const r=indexedDB.open('gdc-cache',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); }
+async function cacheGet(){ try{ const db=await idb(); return await new Promise(res=>{ const q=db.transaction('kv').objectStore('kv').get('d'); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }catch(e){ return null; } }
+async function cachePut(v){ try{ const db=await idb(); db.transaction('kv','readwrite').objectStore('kv').put(v,'d'); }catch(e){} }
+async function cacheClear(){ try{ const db=await idb(); db.transaction('kv','readwrite').objectStore('kv').clear(); }catch(e){} }
+let cacheTimer=null;
+function saveCache(){
+  clearTimeout(cacheTimer);
+  cacheTimer=setTimeout(()=>{ const u=getUser(); if(!u||!SYNC.stamp||!D.user) return;
+    const from=addDays(TODAY(),-WINDOW_DAYS); // older rows opened from a patient's file are not kept
+    cachePut({email:String(u.email||'').toLowerCase(),at:Date.now(),sync:SYNC,d:{...D,bookings:D.bookings.filter(b=>b.date>=from||b.status==='بانتظار الرد')}}); },1500);
+}
+function resetData(){ D=emptyData(); SYNC={stamp:'',ver:''}; seenBookings=null; seenLeads=null; PT.key=null; PT.rows=[]; PT.total=0; ptHist.clear(); STATS.c={}; GS.q=''; GS.rows=[]; cacheClear(); }
+async function loadCache(){
+  const c=await cacheGet(); const u=getUser();
+  if(!c||!u||!c.d||!c.d.user||c.email!==String(u.email||'').toLowerCase()||Date.now()-c.at>CACHE_TTL) return false;
+  D=c.d; SYNC=c.sync||{stamp:'',ver:''}; applyPerms(); fillSelects(); renderAll(); lastRenderDay=TODAY(); return true;
+}
+function upsertRows(list,rows){
+  if(!rows.length) return list;
+  const idx=new Map(list.map((x,i)=>[String(x.id),i])); const out=list.slice();
+  rows.forEach(r=>{ const i=idx.get(String(r.id)); if(i===undefined){ idx.set(String(r.id),out.length); out.push(r); } else out[i]=r; });
+  return out;
+}
+function mergeActivity(list,rows){
+  if(!rows.length) return list; const seen=new Set(list.map(a=>[a.time,a.actor,a.action,a.details].join('|')));
+  return list.concat(rows.filter(a=>!seen.has([a.time,a.actor,a.action,a.details].join('|')))).slice(-100);
+}
 async function loadData(showToast=false){
   if(loading) return loading;
   loading=(async()=>{
     try{
       setConnection(booted&&connState==='online'?'online':'connecting');
-      const data=await fetchJson(API.data,{method:'POST',body:new URLSearchParams({token:getToken()||''})});
+      const delta=!!(SYNC.stamp&&D.user);
+      const body={token:getToken()||''}; if(delta){ body.since=SYNC.stamp; body.ver=SYNC.ver; }
+      const data=await fetchJson(API.data,{method:'POST',body:new URLSearchParams(body)});
       if(data._http===401||data.code===401){ forceLogout(t('sessionExpired')); return; }
       if(!data.ok) throw new Error(data.error||'bad response');
-      const firstLoad=!D.user; D=normalizeData(data); applyPerms(); if(firstLoad&&D.user&&D.user.branch){ qf.appointments='today'; } if(!can(currentSection)) showSection('home');
-      loadMyPhoto(); lastSync=Date.now(); setConnection('online'); detectNew(); fillSelects(); renderAll(); updateAppBadge();
+      const firstLoad=!D.user; const nd=normalizeData(data); let changed=true, userChanged=true;
+      if(data.since&&D.user&&nd.user&&String(nd.user.email)===String(D.user.email)){
+        userChanged=JSON.stringify(nd.user)!==JSON.stringify(D.user);
+        changed=userChanged||!data.same||nd.bookings.length>0||nd.leads.length>0||nd.activity.length>0;
+        D.bookings=upsertRows(D.bookings,nd.bookings); D.leads=upsertRows(D.leads,nd.leads); D.activity=mergeActivity(D.activity,nd.activity);
+        D.now=nd.now; D.user=nd.user;
+        if(!data.same){ D.branches=nd.branches; D.services=nd.services; D.doctors=nd.doctors; D.schedule=nd.schedule; if(Array.isArray(data.users)) D.users=data.users; }
+        if(nd.bookings.length){ PT.stale=true; STATS.stale=true; }
+        if(nd.leads.length) STATS.stale=true;
+      } else { D=nd; PT.stale=true; STATS.stale=true; }
+      SYNC={stamp:String(data.stamp||''),ver:String(data.ver||''),fail:0};
+      lastSync=Date.now(); setConnection('online');
+      if(changed||lastRenderDay!==TODAY()){
+        if(userChanged){ applyPerms(); if(firstLoad&&D.user&&D.user.branch){ qf.appointments='today'; } if(!can(currentSection)) showSection('home'); loadMyPhoto(); }
+        detectNew(); fillSelects(); renderAll(); updateAppBadge(); lastRenderDay=TODAY(); saveCache();
+      }
       if(showToast) toast(t('toastDataRefreshed'));
     }catch(err){
+      // two failed catch-ups in a row: start over with a full load next time
+      if(SYNC.stamp){ SYNC.fail=(SYNC.fail||0)+1; if(SYNC.fail>=2) SYNC={stamp:'',ver:''}; }
       setConnection('offline'); if(showToast) toast(t('toastCantConnect'),true);
     }finally{ loading=null; }
   })();
   return loading;
+}
+// On-demand reads (old data): patients list, one patient's file, finance/report totals.
+async function viewData(params){
+  const d=await fetchJson(API.data,{method:'POST',body:new URLSearchParams({token:getToken()||'',...params})});
+  if(d._http===401||d.code===401){ forceLogout(t('sessionExpired')); throw new Error('unauthorized'); }
+  if(!d.ok) throw new Error(d.error||'bad response');
+  return d;
 }
 async function act(action,params){
   const body=new URLSearchParams({token:getToken()||'',action,...params});
@@ -4256,7 +4315,7 @@ function openModal(title,html){
   $("#modalTitle").textContent=title; $("#modalContent").innerHTML=html; $("#modal").classList.add('open'); $("#modalBack").hidden=!modalStack.length;
   const mc=$("#modalContent"); if(mc) mc.scrollTop=0;
 }
-function closeModal(){ modalStack=[]; modalRe=null; nextRe=null; pushNext=false; $("#modal").classList.remove('open'); }
+function closeModal(){ modalStack=[]; modalRe=null; nextRe=null; pushNext=false; curPatient=null; $("#modal").classList.remove('open'); }
 function animateNumber(el,value,suffix=""){
   const prev=Number(el.dataset.val||0);
   if(reduced||prev===value){ el.textContent=value.toLocaleString("en-US")+suffix; el.dataset.val=value; return; }
@@ -4421,14 +4480,28 @@ function buildPatients(bookings){
   bookings.forEach(b=>{ const k=b.phone||b.patient; if(!k) return; const p=map[k]||(map[k]={key:k,name:b.patient,phone:b.phone,bookings:0,visits:0,noshow:0,last:'',next:''}); p.bookings++; if(b.status==='حضر'){ p.visits++; if(b.date>p.last) p.last=b.date; } if(b.status==='لم يحضر') p.noshow++; if(b.date>=today&&(b.status==='مؤكد'||b.status==='بانتظار الرد')&&(!p.next||b.date<p.next)) p.next=b.date; });
   return Object.values(map);
 }
-function patientsList(){
-  const q=filt().q; let list=buildPatients(branchScope(D.bookings)); if(q) list=list.filter(p=>normAr(p.name+' '+p.phone).includes(q));
-  return list.sort((a,b)=>b.bookings-a.bookings||a.name.localeCompare(b.name));
+// The patients list comes from the server one page (50) at a time; search runs there too.
+const PT={key:null,rows:[],total:0,page:0,busy:false,seq:0,stale:false,timer:null,err:false};
+function ptKey(){ const f=filt(); return f.q+'|'+(D.user&&D.user.branch?'':(f.branch==='all'?'':f.branch)); }
+async function fetchPatients(more){
+  const key=ptKey(); const seq=++PT.seq; const page=more?PT.page+1:0; PT.busy=true; PT.err=false;
+  const [q,branch]=key.split('|');
+  try{
+    const d=await viewData({view:'patients',q,branch,page:String(page)});
+    if(seq!==PT.seq) return; const p=d.patients||{rows:[],total:0};
+    PT.rows=more?PT.rows.concat(p.rows):p.rows; PT.total=p.total; PT.page=page; PT.key=key; PT.stale=false;
+  }catch(e){ if(seq===PT.seq){ PT.err=true; PT.key=key; } }
+  finally{ if(seq===PT.seq){ PT.busy=false; renderPatients(); } }
 }
 function renderPatients(){
-  const list=patientsList(); $("#patientCount").textContent=list.length;
-  $("#patientsTable").innerHTML=list.slice(0,300).map(p=>`<tr class="clickable" data-patient="${escHtml(p.key)}"><td><b>${escHtml(p.name)}</b></td><td dir="ltr" style="text-align:start">${escHtml(p.phone)}</td><td>${p.visits}</td><td>${p.bookings}</td><td>${p.noshow?`<span class="badge b-red">${p.noshow}</span>`:'0'}</td><td>${p.last?escHtml(fmtDate(p.last)):'—'}</td><td>${p.next?escHtml(fmtDay(p.next)):'—'}</td></tr>`).join('')||`<tr><td colspan="7" class="empty">${t('noMatching')}</td></tr>`;
+  if(currentSection!=='patients'||!can('patients')) return;
+  const key=ptKey();
+  if(key!==PT.key||PT.stale){ clearTimeout(PT.timer); const wait=(PT.key!==null&&key.split('|')[0]!==String(PT.key).split('|')[0])?250:0; PT.stale=false; PT.timer=setTimeout(()=>fetchPatients(false),wait); if(PT.key===null){ $("#patientCount").textContent='…'; $("#patientsTable").innerHTML=`<tr><td colspan="7" class="empty">${t('loadingWord')}</td></tr>`; return; } }
+  const list=PT.rows; $("#patientCount").textContent=PT.total.toLocaleString('en-US');
+  const more=list.length<PT.total?`<tr><td colspan="7" class="empty"><button type="button" class="btn ghost" data-pt-more ${PT.busy?'disabled':''}>${PT.busy?t('loadingWord'):t('loadMore')}</button></td></tr>`:'';
+  $("#patientsTable").innerHTML=list.map(p=>`<tr class="clickable" data-patient="${escHtml(p.key)}"><td><b>${escHtml(p.name)}</b></td><td dir="ltr" style="text-align:start">${escHtml(p.phone)}</td><td>${p.visits}</td><td>${p.bookings}</td><td>${p.noshow?`<span class="badge b-red">${p.noshow}</span>`:'0'}</td><td>${p.last?escHtml(fmtDate(p.last)):'—'}</td><td>${p.next?escHtml(fmtDay(p.next)):'—'}</td></tr>`).join('')+more||`<tr><td colspan="7" class="empty">${PT.err?t('toastCantConnect'):t('noMatching')}</td></tr>`;
 }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-pt-more]')&&!PT.busy){ PT.busy=true; renderPatients(); fetchPatients(true); } });
 
 /* ========================= finance ========================= */
 let finPeriod='week';
@@ -4440,7 +4513,31 @@ function finDates(){
   if(finPeriod==='today') return {from:today,to:today};
   if(finPeriod==='week'){ const st=weekStartSat(today); return {from:st,to:addDays(st,6)}; }
   if(finPeriod==='month'){ const y=+today.slice(0,4), m=+today.slice(5,7); const last=new Date(Date.UTC(y,m,0)).getUTCDate(); return {from:today.slice(0,7)+'-01',to:today.slice(0,7)+'-'+String(last).padStart(2,'0')}; }
-  const ds=D.bookings.map(b=>b.date).filter(Boolean).sort(); return {from:ds[0]||today,to:ds[ds.length-1]||today};
+  const c=STATS.c[statsKey('fin','','',finBranch())]; const r=c&&c.data.range||{}; return {from:r.from||today,to:r.to||today};
+}
+// Totals from the server (all-time finance, reports). Kept per key; shown at once and refreshed in the background.
+const STATS={c:{},busy:{},stale:false};
+function finBranch(){ const v=$("#branch").value; return D.user&&D.user.branch?'':(v==='all'?'':v); }
+function statsKey(part,from,to,br){ return [part,from,to,br].join('|'); }
+function getStats(part,from,to,br,rerender){
+  const k=statsKey(part,from,to,br); const c=STATS.c[k];
+  const old=!c||(STATS.stale&&Date.now()-c.at>60000)||Date.now()-c.at>600000;
+  if(old&&!STATS.busy[k]){ STATS.busy[k]=true;
+    viewData({view:'stats',part,from,to,branch:br}).then(d=>{ STATS.c[k]={at:Date.now(),data:d.stats||{}}; if(Object.values(STATS.busy).filter(Boolean).length<=1) STATS.stale=false; rerender(); })
+      .catch(()=>{}).finally(()=>{ STATS.busy[k]=false; });
+  }
+  return c?c.data:null;
+}
+function finAggLocal(from,to,br){
+  const g={branches:{},pay:{},services:{},doctors:{}};
+  D.bookings.forEach(b=>{ if(b.date<from||b.date>to||(br!=='all'&&b.branch!==br)) return;
+    const x=g.branches[b.branch]||(g.branches[b.branch]={n:0,att:0,col:0,mat:0,exp:0,expN:0,min:0}); const p=priceOf(b);
+    if(b.status!=='ملغي'){ x.n++; x.min+=svcMinutes(b.service); }
+    if(b.status==='حضر'){ x.att++; x.col+=p; x.mat+=matOf(b); g.pay[b.payment||'']=(g.pay[b.payment||'']||0)+p; }
+    if(b.status==='مؤكد'||b.status==='بانتظار الرد'){ x.exp+=p; x.expN++; }
+    if(b.status==='حضر'||b.status==='مؤكد'||b.status==='بانتظار الرد'){ if(b.service) g.services[b.service]=(g.services[b.service]||0)+p; if(b.doctor) g.doctors[b.doctor]=(g.doctors[b.doctor]||0)+p; }
+  });
+  return g;
 }
 function scheduledMinutes(branch,from,to){
   let total=0, d=from, n=0;
@@ -4450,32 +4547,32 @@ function scheduledMinutes(branch,from,to){
 function renderFinance(){
   const box=$("#finKpis"); if(!box) return;
   document.querySelectorAll('[data-fin]').forEach(b=>b.classList.toggle('on',b.dataset.fin===finPeriod));
-  const {from,to}=finDates(); const br=$("#branch").value;
-  const inRange=D.bookings.filter(b=>b.date>=from&&b.date<=to&&(br==='all'||b.branch===br));
-  const live=inRange.filter(b=>b.status!=='ملغي');
-  const rev=inRange.filter(b=>b.status==='حضر'||b.status==='مؤكد'||b.status==='بانتظار الرد');
-  const done=inRange.filter(b=>b.status==='حضر'), exp=inRange.filter(b=>b.status==='مؤكد'||b.status==='بانتظار الرد');
-  const sumP=a=>a.reduce((x,b)=>x+priceOf(b),0);
+  const br=$("#branch").value; let g;
+  if(finPeriod==='all'){
+    if(currentSection!=='finance'||!can('finance')) return;
+    const s=getStats('fin','','',finBranch(),renderFinance); if(!s||!s.fin){ box.innerHTML=`<div class="fin-kpi"><small>${t('loadingWord')}</small><b>…</b></div>`; return; }
+    g=s.fin;
+  }
+  const {from,to}=finDates(); if(!g) g=finAggLocal(from,to,br);
+  const num=v=>Number(v)||0; const B=g.branches||{};
+  const totals=Object.values(B).reduce((a,x)=>{ ['n','att','col','mat','exp','expN','min'].forEach(k=>a[k]+=num(x[k])); return a; },{n:0,att:0,col:0,mat:0,exp:0,expN:0,min:0});
   const brs=D.branches.filter(x=>br==='all'||x.branch===br);
-  const sched=sum(brs,x=>scheduledMinutes(x.branch,from,to)); const booked=sum(live,b=>svcMinutes(b.service));
+  const sched=sum(brs,x=>scheduledMinutes(x.branch,from,to)); const booked=totals.min;
   const occ=pct(booked,sched);
-  box.innerHTML=`<div class="fin-kpi hl"><small>${t('finCollected')}</small><b>${money(sumP(done))}</b><span>${done.length} ${t('finVisits')} · ${t('finMaterials')} ${money(sum(done,matOf))}</span></div>
-  <div class="fin-kpi"><small>${t('finExpected')}</small><b>${money(sumP(exp))}</b><span>${exp.length} ${t('bookingsUnit')}</span></div>
-  <div class="fin-kpi"><small>${t('finNet')}</small><b>${money(sumP(done)-sum(done,matOf))}</b><span>${t('finNetSub')}</span></div>
+  box.innerHTML=`<div class="fin-kpi hl"><small>${t('finCollected')}</small><b>${money(totals.col)}</b><span>${totals.att} ${t('finVisits')} · ${t('finMaterials')} ${money(totals.mat)}</span></div>
+  <div class="fin-kpi"><small>${t('finExpected')}</small><b>${money(totals.exp)}</b><span>${totals.expN} ${t('bookingsUnit')}</span></div>
+  <div class="fin-kpi"><small>${t('finNet')}</small><b>${money(totals.col-totals.mat)}</b><span>${t('finNetSub')}</span></div>
   <div class="fin-kpi"><small>${t('finOccupancy')}</small><b>${occ}%</b><span>${(booked/60).toFixed(1)} / ${(sched/60).toFixed(0)} ${LANG==='ar'?'ساعة':'h'}</span></div>`;
   $("#finRange").textContent=`${t('finRange')}: ${fmtDate(from)} → ${fmtDate(to)} · ${t('finNote')}`;
-  const occCls=v=>v>=85?'danger':v>=60?'':'warn';
-  const row=(name,sub,bks)=>{ const lv=bks.filter(b=>b.status!=='ملغي'); const sc=scheduledMinutes(name,from,to); const o=pct(sum(lv,b=>svcMinutes(b.service)),sc); return {name,sub,n:lv.length,att:bks.filter(b=>b.status==='حضر').length,col:sumP(bks.filter(b=>b.status==='حضر')),net:sumP(bks.filter(b=>b.status==='حضر'))-sum(bks.filter(b=>b.status==='حضر'),matOf),exp:sumP(bks.filter(b=>b.status==='مؤكد'||b.status==='بانتظار الرد')),o,sc}; };
-  const rows=brs.map(x=>row(x.branch,x.area,inRange.filter(b=>b.branch===x.branch)));
+  const row=(name,sub)=>{ const x=B[name]||{}; const sc=scheduledMinutes(name,from,to); const o=pct(num(x.min),sc); return {name,sub,n:num(x.n),att:num(x.att),col:num(x.col),net:num(x.col)-num(x.mat),exp:num(x.exp),o,sc}; };
+  const rows=brs.map(x=>row(x.branch,x.area));
   const tot={n:sum(rows,r=>r.n),att:sum(rows,r=>r.att),col:sum(rows,r=>r.col),net:sum(rows,r=>r.net),exp:sum(rows,r=>r.exp),o:occ};
   $("#finBranches").innerHTML=rows.map(r=>`<tr><td><b>${escHtml(r.name)}</b>${r.sub&&r.sub!==r.name?`<small class="fin-sub" style="color:var(--muted)">${escHtml(r.sub)}</small>`:''}</td><td>${r.n}</td><td>${r.att}</td><td><b>${money(r.col)}</b></td><td>${money(r.net)}</td><td>${money(r.exp)}</td><td><div class="occ"><div class="progress"><b class="${r.o>=85?'danger':''}" data-w="${r.o>0?Math.max(r.o,3):0}"></b></div><b>${r.o}%</b></div></td></tr>`).join('')+(rows.length>1?`<tr class="total-row"><td>${t('finTotal')}</td><td>${tot.n}</td><td>${tot.att}</td><td>${money(tot.col)}</td><td>${money(tot.net)}</td><td>${money(tot.exp)}</td><td>${tot.o}%</td></tr>`:'')||`<tr><td colspan="7" class="empty">${t('noFinData')}</td></tr>`;
-  const byKey=(key)=>{ const m={}; rev.forEach(b=>{ const k=b[key]; if(!k) return; m[k]=(m[k]||0)+priceOf(b); }); return Object.keys(m).map(k=>({name:k,count:m[k]})).sort((a,b)=>b.count-a.count); };
+  const items=(o,label)=>Object.keys(o||{}).map(k=>({name:label?label(k):k,count:num(o[k])})).filter(x=>x.name).sort((a,b)=>b.count-a.count);
   const bars=(items,color)=>{ const tot=sum(items,x=>x.count); const mx=Math.max(...items.map(x=>x.count),1); return items.length?items.slice(0,8).map(it=>`<div class="channel-row"><div class="lbl"><span>${escHtml(it.name)}</span><b>${money(it.count)} · ${pct(it.count,tot)}%</b></div><div class="channel-bar"><b style="background:${color}" data-w="${Math.round(it.count/mx*100)}"></b></div></div>`).join(''):`<div class="panel-empty"><svg><use href="#i-wallet"/></svg>${t('noFinData')}</div>`; };
-  const payMap={}; done.forEach(b=>{ const k=b.payment||t('noPayment'); payMap[k]=(payMap[k]||0)+priceOf(b); });
-  const payItems=Object.keys(payMap).map(k=>({name:k,count:payMap[k]})).sort((a,b)=>b.count-a.count);
-  $("#finPay").innerHTML=bars(payItems,'var(--blue-light)');
-  $("#finServices").innerHTML=bars(byKey('service'),'var(--blue)');
-  $("#finDoctors").innerHTML=bars(byKey('doctor'),'var(--pink)');
+  $("#finPay").innerHTML=bars(items(g.pay,k=>k||t('noPayment')),'var(--blue-light)');
+  $("#finServices").innerHTML=bars(items(g.services),'var(--blue)');
+  $("#finDoctors").innerHTML=bars(items(g.doctors),'var(--pink)');
   requestAnimationFrame(()=>document.querySelectorAll("#finBranches .progress b,#finServices .channel-bar b,#finDoctors .channel-bar b,#finPay .channel-bar b").forEach(b=>b.style.width=b.dataset.w+"%"));
 }
 
@@ -4485,24 +4582,24 @@ function barRows(items,total,color){
   return items.map(it=>`<div class="channel-row"><div class="lbl"><span>${escHtml(it.name)}</span><b>${it.count} · ${pct(it.count,total)}%</b></div><div class="channel-bar"><b style="background:${color||'var(--blue)'}" data-w="${pct(it.count,total)}"></b></div></div>`).join('');
 }
 function renderReports(){
-  const L=D.leads; const bk=branchScope(D.bookings); const today=TODAY();
-  const contacted=L.filter(l=>l.status==='تم الاتصال'||l.status==='تم الحجز').length;
-  const booked=L.filter(l=>l.status==='تم الحجز').length;
-  const attended=L.filter(l=>{ const b=l.booking_id&&bookingById(l.booking_id); return b&&b.status==='حضر'; }).length;
-  const fr=(label,n)=>`<div class="fun-row"><div class="lbl"><span>${label}</span><b>${n} · ${pct(n,L.length)}%</b></div><div class="fun-bar"><b data-w="${pct(n,L.length)}"></b></div></div>`;
-  $("#repFunnel").innerHTML=L.length?fr(t('funLeads'),L.length)+fr(t('funContacted'),contacted)+fr(t('funBooked'),booked)+fr(t('funAttended'),attended):`<div class="panel-empty"><svg><use href="#i-funnel"/></svg>${t('noData')}</div>`;
-  const active=bk.filter(b=>b.status!=='ملغي');
-  $("#repServices").innerHTML=barRows(groupCount(active,'service').slice(0,7),active.length);
-  $("#repChannels").innerHTML=barRows(groupCount(active,'source'),active.length,'var(--pink)');
-  const srcRows=groupCount(L,'source').map(s=>{ const ls=L.filter(l=>l.source===s.name); const b=ls.filter(l=>l.status==='تم الحجز').length; return {name:s.name,n:ls.length,b,lost:ls.filter(l=>l.status==='ضايع').length}; });
+  if(currentSection!=='reports'||!can('reports')) return;
+  const st=getStats('rep','','',finBranch(),renderReports);
+  if(!st||!st.rep){ $("#repSummary").innerHTML=`<div class="status-row"><span class="who">${t('loadingWord')}</span><b>…</b></div>`; return; }
+  const R=st.rep, L=st.leads||{}; const num=v=>Number(v)||0;
+  const obj=(o,f)=>Object.keys(o||{}).map(k=>({name:k,count:f?f(o[k]):num(o[k])})).sort((a,b)=>b.count-a.count);
+  const Ln=num(L.total);
+  const fr=(label,n)=>`<div class="fun-row"><div class="lbl"><span>${label}</span><b>${n} · ${pct(n,Ln)}%</b></div><div class="fun-bar"><b data-w="${pct(n,Ln)}"></b></div></div>`;
+  $("#repFunnel").innerHTML=Ln?fr(t('funLeads'),Ln)+fr(t('funContacted'),num(L.contacted))+fr(t('funBooked'),num(L.booked))+fr(t('funAttended'),num(L.attended)):`<div class="panel-empty"><svg><use href="#i-funnel"/></svg>${t('noData')}</div>`;
+  const active=num(R.active), total=num(R.total);
+  $("#repServices").innerHTML=barRows(obj(R.services).slice(0,7),active);
+  $("#repChannels").innerHTML=barRows(obj(R.sources),active,'var(--pink)');
+  const srcRows=Object.keys(L.sources||{}).map(k=>({name:k,n:num(L.sources[k].n),b:num(L.sources[k].b),lost:num(L.sources[k].lost)})).sort((a,b)=>b.n-a.n);
   $("#repSources").innerHTML=srcRows.map(r=>`<tr><td><b>${escHtml(r.name)}</b></td><td>${r.n}</td><td>${r.b}</td><td>${r.lost}</td><td><span class="badge b-${pct(r.b,r.n)>=40?'green':pct(r.b,r.n)>=20?'yellow':'red'}">${pct(r.b,r.n)}%</span></td></tr>`).join('')||`<tr><td colspan="5" class="empty">${t('noData')}</td></tr>`;
-  const camp=groupCount(L.filter(l=>l.campaign&&l.campaign!=='—'),'campaign').map(c=>{ const ls=L.filter(l=>l.campaign===c.name); const b=ls.filter(l=>l.status==='تم الحجز').length; return {name:c.name,n:ls.length,b}; });
+  const camp=Object.keys(L.campaigns||{}).map(k=>({name:k,n:num(L.campaigns[k].n),b:num(L.campaigns[k].b)})).sort((a,b)=>b.n-a.n);
   $("#repCampaigns").innerHTML=camp.map(r=>`<tr><td><b>${escHtml(r.name)}</b></td><td>${r.n}</td><td>${r.b}</td><td><span class="badge b-${pct(r.b,r.n)>=40?'green':pct(r.b,r.n)>=20?'yellow':'red'}">${pct(r.b,r.n)}%</span></td></tr>`).join('')||`<tr><td colspan="4" class="empty">${t('noData')}</td></tr>`;
-  const cancelled=bk.filter(b=>b.status==='ملغي').length, noshow=bk.filter(b=>b.status==='لم يحضر').length;
-  const dates=[...new Set(bk.map(b=>b.date))]; const staleNew=L.filter(l=>l.status==='جديد'&&(ageMin(l.entry)||0)>120).length;
   const row=(k,v)=>`<div class="status-row"><span class="who">${k}</span><b>${v}</b></div>`;
-  $("#repSummary").innerHTML=row(t('repTotalBookings'),bk.length)+row(t('repCancelRate'),pct(cancelled,bk.length)+'%')+row(t('repNoShowRate'),pct(noshow,bk.length)+'%')+row(t('repAvgDaily'),dates.length?(active.length/dates.length).toFixed(1):'—')+row(t('repLostLeads'),L.filter(l=>l.status==='ضايع').length)+row(t('repAvgResp'),staleNew);
-  const lost=groupCount(L.filter(l=>l.status==='ضايع'),l=>l.loss||t('noReason'));
+  $("#repSummary").innerHTML=row(t('repTotalBookings'),total)+row(t('repCancelRate'),pct(num(R.cancelled),total)+'%')+row(t('repNoShowRate'),pct(num(R.noshow),total)+'%')+row(t('repAvgDaily'),num(R.days)?(active/num(R.days)).toFixed(1):'—')+row(t('repLostLeads'),num(L.lost))+row(t('repAvgResp'),num(L.stale));
+  const lost=Object.keys(L.loss||{}).map(k=>({name:k||t('noReason'),count:num(L.loss[k])})).sort((a,b)=>b.count-a.count);
   $("#repLost").innerHTML=barRows(lost,sum(lost,x=>x.count),'var(--danger)');
   requestAnimationFrame(()=>document.querySelectorAll("#repFunnel .fun-bar b,#repServices .channel-bar b,#repChannels .channel-bar b,#repLost .channel-bar b").forEach(b=>b.style.width=b.dataset.w+"%"));
 }
@@ -5052,9 +5149,20 @@ function openLeadForm(){
 }
 
 /* ========================= patient profile ========================= */
-function openPatient(key){ nextRe=()=>openPatient(key);
+const ptHist=new Set(); let curPatient=null;
+async function loadPatientHistory(key){
+  try{ const d=await viewData({view:'patient',key}); ptHist.add(key); D.bookings=upsertRows(D.bookings,normalizeData({bookings:d.bookings||[]}).bookings); return true; }catch(e){ return false; }
+}
+function openPatient(key,fetched){
   const bks=D.bookings.filter(b=>(b.phone||b.patient)===key).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  if(!fetched&&!ptHist.has(key)){
+    // older visits are not on the device: show what is here now, fill in the rest when it arrives
+    if(!bks.length) toast(t('loadingWord'));
+    loadPatientHistory(key).then(ok=>{ if(!ok) return; const open=$("#modal").classList.contains('open');
+      if(open&&curPatient===key){ backing=true; openPatient(key,true); } else if(!bks.length&&!open) openPatient(key,true); });
+  }
   if(!bks.length) return;
+  nextRe=()=>openPatient(key,true); curPatient=key;
   const today=TODAY(); const name=bks[0].patient, phone=bks[0].phone;
   const visits=bks.filter(b=>b.status==='حضر'), noshow=bks.filter(b=>b.status==='لم يحضر'), canc=bks.filter(b=>b.status==='ملغي');
   const next=bks.filter(b=>b.date>=today&&b.status!=='ملغي').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
@@ -5150,18 +5258,24 @@ function setAgenda(on){
 }
 
 /* ========================= global search popup ========================= */
+const GS={q:'',rows:[],timer:null};
 function renderGSearch(){
   const pop=$("#gsearchPop"); if(!pop) return; const raw=$("#search").value.trim(); const q=normAr(raw);
   if(q.length<2||$(".search-box").hidden||!['home','appointments','patients','leads'].includes(currentSection)){ pop.hidden=true; return; }
   const sec=currentSection;
-  const pts=(sec==='leads')?[]:buildPatients(D.bookings).filter(p=>normAr(p.name+' '+p.phone).includes(q)).slice(0,5);
+  let pts=[];
+  if(sec!=='leads'){
+    if(can('patients')){ if(GS.q===q) pts=GS.rows.slice(0,5); else { clearTimeout(GS.timer); GS.timer=setTimeout(async()=>{ try{ const d=await viewData({view:'patients',q,branch:'',page:'0'}); GS.q=q; GS.rows=(d.patients&&d.patients.rows)||[]; if(normAr($("#search").value.trim())===q) renderGSearch(); }catch(e){} },250); } }
+    else pts=buildPatients(D.bookings).filter(p=>normAr(p.name+' '+p.phone).includes(q)).slice(0,5);
+  }
   const lds=(sec==='home'||sec==='leads')?D.leads.filter(l=>normAr([l.name,l.phone,l.campaign].join(' ')).includes(q)).slice(0,4):[];
   const bks=(sec==='home'||sec==='appointments')&&/^\d+$/.test(raw)?D.bookings.filter(b=>String(b.id)===raw).slice(0,1):[];
   let html='';
   if(pts.length) html+=`<div class="gs-group">${t('gsPatients')}</div>`+pts.map(p=>`<button type="button" class="gs-item" data-patient="${escHtml(p.key)}"><div><b>${escHtml(p.name)}</b><small>${escHtml(p.phone||'')} · ${p.visits} ${t('pVisits')} · ${p.bookings} ${t('pBookings')}</small></div></button>`).join('');
   if(bks.length) html+=`<div class="gs-group">${t('gsBookings')}</div>`+bks.map(b=>`<button type="button" class="gs-item" data-view="b:${escHtml(b.id)}"><div><b>#${escHtml(b.id)} ${escHtml(b.patient)}</b><small>${escHtml(fmtDay(b.date))} · ${fmtTime(b.time)} · ${escHtml(b.service)}</small></div><span class="badge b-${(BS[b.status]||{c:'blue'}).c}">${escHtml(bsLabel(b.status))}</span></button>`).join('');
   if(lds.length) html+=`<div class="gs-group">${t('gsLeads')}</div>`+lds.map(l=>`<button type="button" class="gs-item" data-view="l:${escHtml(l.id)}"><div><b>${escHtml(l.name)}</b><small>${escHtml(l.phone)} · ${escHtml(l.source)}</small></div><span class="badge b-${(LS[l.status]||{c:'blue'}).c}">${escHtml(lsLabel(l.status))}</span></button>`).join('');
-  pop.innerHTML=html||`<div class="gs-group">${t('gsNone')}</div>`; pop.hidden=false;
+  const waiting=sec!=='leads'&&can('patients')&&GS.q!==q;
+  pop.innerHTML=html||`<div class="gs-group">${t(waiting?'loadingWord':'gsNone')}</div>`; pop.hidden=false;
 }
 
 /* ========================= export ========================= */
@@ -5273,7 +5387,7 @@ function setUser(u,remember){ localStorage.removeItem(USER_KEY); sessionStorage.
 function getUser(){ try{ return JSON.parse(localStorage.getItem(USER_KEY)||sessionStorage.getItem(USER_KEY)||"null"); }catch{ return null; } }
 function showApp(){ $("#loginScreen").hidden=true; $("#appRoot").hidden=false; window.scrollTo(0,0); renderUserChip(); boot(); }
 function showLogin(msg){ hideSplash(); $("#appRoot").hidden=true; $("#loginScreen").hidden=false; loginClock(); if(msg){ $("#loginError").hidden=false; $("#loginError").textContent=msg; } $("#loginPass").value=""; }
-function forceLogout(msg){ clearToken(); setUser(null); booted=false; showLogin(msg); }
+function forceLogout(msg){ clearToken(); setUser(null); booted=false; resetData(); showLogin(msg); }
 function renderUserChip(){
   const u=getUser(); if(!u||!(u.name||u.email)){ $("#userChip").hidden=true; return; }
   $("#userChip").hidden=false; $("#userName").textContent=u.name||u.email; $("#userEmail").textContent=u.email||"";
@@ -5293,7 +5407,7 @@ $("#loginForm").addEventListener("submit",async e=>{
   $("#loginError").hidden=true; $("#loginSubmit").disabled=true;
   try{
     const data=await fetchJson(API.auth,{method:"POST",body:new URLSearchParams({action:"login",email,password:pass})});
-    if(data&&data.ok&&data.token){ setToken(data.token,remember); setUser(data.user||{email},remember); showApp(); }
+    if(data&&data.ok&&data.token){ resetData(); setToken(data.token,remember); setUser(data.user||{email},remember); showApp(); }
     else if(data&&data.status==="pending") authMsg($("#loginError"),t('accountPending'));
     else authMsg($("#loginError"),authErr(data,'loginFailed'));
   }catch(err){ authMsg($("#loginError"),t('loginConnFailed')); }
@@ -5315,7 +5429,7 @@ $("#signupForm").addEventListener("submit",async e=>{
 });
 $("#userChip").addEventListener("click",e=>{ if(e.target.closest('#logoutBtn')) return; openProfile(); });
 function serverLogout(){ const tk=getToken(); if(tk){ try{ fetch(API.action,{method:'POST',body:new URLSearchParams({token:tk,action:'logout'}),keepalive:true}).catch(()=>{}); }catch(e){} } }
-$("#logoutBtn").addEventListener("click",()=>{ pushLeave(getToken()); serverLogout(); clearToken(); setUser(null); booted=false; showLogin(); });
+$("#logoutBtn").addEventListener("click",()=>{ pushLeave(getToken()); serverLogout(); clearToken(); setUser(null); booted=false; resetData(); showLogin(); });
 /* shared computers: sign out after 30 idle minutes, unless "remember me" was ticked */
 const IDLE_MS=30*60000; let lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ lastAct=Date.now(); },{passive:true}));
@@ -5337,7 +5451,7 @@ function boot(){
   if(booted){ loadData(false); return; }
   booted=true; pushEnable(true);
   const h=location.hash.slice(1); showSection(SECTIONS.includes(h)?h:'home');
-  loadData(false).then(()=>{ const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); }).finally(hideSplash);
+  loadCache().then(had=>{ if(had){ hideSplash(); const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); } return loadData(false); }).then(()=>{ const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); }).finally(hideSplash);
   setTimeout(hideSplash,4000);
 }
 applyTheme(document.documentElement.getAttribute('data-theme')||systemTheme());
