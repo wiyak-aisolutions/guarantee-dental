@@ -3358,6 +3358,10 @@ html[data-theme] body:not(#_) .section .card-head .btn,html[data-theme] body:not
 @media (max-width:380px){html[data-theme] body:not(#_) .set-about{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important}html[data-theme] body:not(#_) .set-about .set-t{width:100%!important}}
 @media (max-width:480px){html[data-theme] body:not(#_) .set-card{flex-wrap:wrap!important}html[data-theme] body:not(#_) .set-card .set-t{flex:1 1 140px!important;min-width:0}html[data-theme] body:not(#_) .set-card .set-row{flex:1 1 100%!important}}
 @media (max-width:380px){html[data-theme] body:not(#_) .set-about{justify-content:flex-start!important;min-height:0!important}html[data-theme] body:not(#_) .set-about .wy-credit{margin:0!important;position:static!important}}
+/* v74 scroll lock: while any window, sheet, drawer or + menu is open, the page behind stays still (iPhone Safari ignores overflow:hidden on its own) */
+html.scroll-locked body{position:fixed!important;left:0!important;right:0!important;width:100%!important;overflow:hidden!important}
+html.scroll-locked .install-banner{display:none!important}
+.modal,.drawer-backdrop{overscroll-behavior:contain}
 </style>
 
 </head>
@@ -3963,7 +3967,7 @@ function applyPerms(){
 let apptPage=1;
 let notifItems=[];
 let seenBookings=null, seenLeads=null;
-let loading=null;
+let loading=null, lastRenderMin='';
 
 /* status models */
 const BS={
@@ -4056,12 +4060,12 @@ const EN_NAMES={
  'تغيير حالة ليد':'Lead status changed','إعادة جدولة حجز':'Booking rescheduled','تأكيد حضور ودفع':'Attendance & payment confirmed','تحديث الملف الشخصي':'Profile updated','تحديث ليد':'Lead updated','تحويل ليد لحجز':'Lead converted to booking','تعديل مبلغ':'Amount edited','تغيير حالة حجز':'Booking status changed','حجز جديد':'New booking','ليد جديد':'New lead','متابعة اتحجزت':'Follow-up booked','المريض لغى الموعد':'Patient cancelled the appointment','المريض عدّل موعده':'Patient rescheduled','المريض أكّد الموعد':'Patient confirmed the appointment','طلب التحدث مع موظف':'Asked for a staff member','حالة عاجلة من واتساب':'Urgent case from WhatsApp','تقييم زيارة':'Visit rating','ملاحظة تقييم':'Rating note',
  'لم يحضر':'No-show','حضر':'Attended','مؤكد':'Confirmed','ملغي':'Cancelled','بانتظار الرد':'Awaiting reply','تم الاتصال':'Contacted','تم الحجز':'Booked','ضايع':'Lost','جديد':'New','خامات':'materials','ج':'EGP'
 };
-const EN_RE=new RegExp('(?<![\\u0600-\\u06FF])('+Object.keys(EN_NAMES).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0600-\\u06FF])','g');
+const EN_RE=new RegExp('(^|[^\\u0600-\\u06FF])('+Object.keys(EN_NAMES).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0600-\\u06FF])','g');
 function enifyNode(root){
   if(LANG!=='en') return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[\u0600-\u06FF]/.test(n.nodeValue)&&!n.parentElement.closest('script,style,textarea,input')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
-  nodes.forEach(n=>{ const v=n.nodeValue.replace(EN_RE,m=>EN_NAMES[m]); if(v!==n.nodeValue) n.nodeValue=v; });
+  nodes.forEach(n=>{ const v=n.nodeValue.replace(EN_RE,(m,pre,w)=>pre+EN_NAMES[w]); if(v!==n.nodeValue) n.nodeValue=v; });
 }
 let enPending=false;
 new MutationObserver(()=>{ if(LANG!=='en'||enPending) return; enPending=true; setTimeout(()=>{ enPending=false; enifyNode(document.body); },30); }).observe(document.body,{childList:true,subtree:true,characterData:true});
@@ -4231,11 +4235,11 @@ async function cacheClear(){ try{ const db=await idb(); db.transaction('kv','rea
 let cacheTimer=null;
 function saveCache(){
   clearTimeout(cacheTimer);
-  cacheTimer=setTimeout(()=>{ const u=getUser(); if(!u||!SYNC.stamp||!D.user) return;
+  cacheTimer=setTimeout(()=>{ const u=getUser(); if(!u||!SYNC.stamp||!D.user||!localStorage.getItem(AUTH_KEY)) return;
     const from=addDays(TODAY(),-WINDOW_DAYS); // older rows opened from a patient's file are not kept
     cachePut({email:String(u.email||'').toLowerCase(),at:Date.now(),sync:SYNC,d:{...D,bookings:D.bookings.filter(b=>b.date>=from||b.status==='بانتظار الرد')}}); },1500);
 }
-function resetData(){ D=emptyData(); SYNC={stamp:'',ver:''}; seenBookings=null; seenLeads=null; PT.key=null; PT.rows=[]; PT.total=0; ptHist.clear(); STATS.c={}; GS.q=''; GS.rows=[]; cacheClear(); }
+function resetData(){ D=emptyData(); SYNC={stamp:'',ver:''}; seenBookings=null; seenLeads=null; PT.key=null; PT.rows=[]; PT.total=0; ptHist.clear(); STATS.c={}; GS.q=''; GS.rows=[]; notifItems=[]; myPhoto=null; Object.assign(CH,{list:[],open:null,thread:null,seen:null,ready:null}); cacheClear(); }
 async function loadCache(){
   const c=await cacheGet(); const u=getUser();
   if(!c||!u||!c.d||!c.d.user||c.email!==String(u.email||'').toLowerCase()||Date.now()-c.at>CACHE_TTL) return false;
@@ -4251,8 +4255,8 @@ function mergeActivity(list,rows){
   if(!rows.length) return list; const seen=new Set(list.map(a=>[a.time,a.actor,a.action,a.details].join('|')));
   return list.concat(rows.filter(a=>!seen.has([a.time,a.actor,a.action,a.details].join('|')))).slice(-100);
 }
-async function loadData(showToast=false){
-  if(loading) return loading;
+async function loadData(showToast=false,force=false){
+  if(loading) return force?loading.then(()=>loadData(showToast)):loading;
   loading=(async()=>{
     try{
       setConnection(booted&&connState==='online'?'online':'connecting');
@@ -4275,8 +4279,9 @@ async function loadData(showToast=false){
       lastSync=Date.now(); setConnection('online');
       if(changed||lastRenderDay!==TODAY()){
         if(userChanged){ applyPerms(); if(firstLoad&&D.user&&D.user.branch){ qf.appointments='today'; } if(!can(currentSection)) showSection('home'); loadMyPhoto(); }
-        detectNew(); fillSelects(); renderAll(); updateAppBadge(); lastRenderDay=TODAY(); saveCache();
-      }
+        detectNew(); fillSelects(); renderAll(); updateAppBadge(); lastRenderDay=TODAY(); lastRenderMin=nowStr().slice(0,16); saveCache();
+      } else if(nowStr().slice(0,16)!==lastRenderMin){ renderAll(); lastRenderMin=nowStr().slice(0,16); }
+      if(userChanged&&!firstLoad&&data.since){ SYNC.stamp=''; setTimeout(()=>loadData(false,true),0); }
       if(showToast) toast(t('toastDataRefreshed'));
     }catch(err){
       // two failed catch-ups in a row: start over with a full load next time
@@ -4317,6 +4322,7 @@ function openModal(title,html){
 }
 function closeModal(){ modalStack=[]; modalRe=null; nextRe=null; pushNext=false; curPatient=null; $("#modal").classList.remove('open'); }
 function animateNumber(el,value,suffix=""){
+  el.dataset.target=value;
   const prev=Number(el.dataset.val||0);
   if(reduced||prev===value){ el.textContent=value.toLocaleString("en-US")+suffix; el.dataset.val=value; return; }
   const t0=performance.now(),dur=650;
@@ -4718,7 +4724,7 @@ function showSection(id){
   $("#branch").hidden=!caps.branch||!!(D.user&&D.user.branch);
   $("#advancedToggle").hidden=!caps.adv; if(!caps.adv) $("#advancedFilters").classList.remove('open');
   const af=$("#advancedFilters").children; af[0].hidden=af[1].hidden=!caps.date; af[2].hidden=!caps.doctor; af[3].hidden=!caps.source;
-  fillSectionFilters(); refreshSectionTitle(); closeDrawer(); renderAll(); if(id==='chats'||CH.ready===null) loadChats();
+  fillSectionFilters(); refreshSectionTitle(); if(window.gdcLockY) gdcLockY(0); closeDrawer(); renderAll(); if(id==='chats'||CH.ready===null) loadChats();
   window.scrollTo(0,0); const mn=document.querySelector('.main'); if(mn) mn.scrollTop=0; document.documentElement.scrollTop=0; document.body.scrollTop=0;
   if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
 }
@@ -4777,7 +4783,7 @@ async function loadChats(){
 async function loadThread(key,quiet){
   try{
     const d=await chatApi('thread',{key});
-    if(d&&d.ok&&CH.open===key){ const grew=!CH.thread||CH.thread.key!==key||(d.messages||[]).length!==CH.thread.messages.length; CH.thread={key,chat:d.chat,messages:d.messages||[]}; const c=CH.list.find(x=>x.key===key); if(c){ Object.assign(c,d.chat); c.unread=0; } renderChats(grew); }
+    if(d&&d.ok&&CH.open===key){ const grew=!CH.thread||CH.thread.key!==key||JSON.stringify((d.messages||[]).slice(-1))!==JSON.stringify(CH.thread.messages.slice(-1)); CH.thread={key,chat:d.chat,messages:d.messages||[]}; const c=CH.list.find(x=>x.key===key); if(c){ Object.assign(c,d.chat); c.unread=0; } renderChats(grew); }
     else if(!quiet) toast(t('chatErr'),true);
   }catch(e){ if(!quiet&&e.message!=='unauthorized') toast(t('chatErr'),true); }
 }
@@ -4821,14 +4827,16 @@ function renderChats(scrollDown){
     :canReply?`<button type="button" class="btn" data-chat-act="release">${t('chatRelease')}</button>`
     :`<span class="badge b-green">${escHtml(t('chatWith').replace('{n}',c.agent_name||''))}</span>`;
   const msgs=CH.thread&&CH.thread.key===c.key?CH.thread.messages:null;
-  box.innerHTML=`<div class="chat-head"><button type="button" class="btn icon-only chat-back" data-chat-back aria-label="${t('chatBack')}"><svg><use href="#i-back"/></svg></button>
+  const typing=document.activeElement&&document.activeElement.id==='chatReply'&&renderChats._k===c.key;
+  const html=`<div class="chat-head"><button type="button" class="btn icon-only chat-back" data-chat-back aria-label="${t('chatBack')}"><svg><use href="#i-back"/></svg></button>
       <div class="chat-who"><b>${escHtml(chatName(c))}</b><small>${t(CH_NAMES[c.channel]||'chWhatsapp')}${c.inbox?' · '+escHtml(c.inbox):''}${c.phone?' · <span dir="ltr">'+escHtml(c.phone)+'</span>':''}</small></div>
       <span class="badge ${m[1]}">${t(m[0])}</span>${act}</div>
     <div class="chat-msgs" id="chatMsgs">${msgs?msgs.map(x=>x.who==='system'?`<div class="chat-sys">${escHtml(x.author?x.author+' · ':'')}${escHtml(x.body)} · ${escHtml(chatWhen(x.created_at))}</div>`
       :`<div class="chat-msg m-${escHtml(x.who)}"><div class="chat-bub">${escHtml(x.body)}</div><small>${escHtml(x.who==='client'?chatName(c):x.who==='bot'?t('whoBot'):(x.author||''))} · ${escHtml(chatWhen(x.created_at))}${x.who==='agent'&&x.sent===false?' · '+t('chatUnsent'):''}</small></div>`).join('')||`<div class="chat-sys">${t('chatEmpty')}</div>`
       :`<div class="chat-sys">${t('chatLoading')}</div>`}</div>
     <form class="chat-reply" id="chatForm"><textarea id="chatReply" rows="1" maxlength="2000" placeholder="${canReply?t('chatPh'):t('chatTakeFirst')}" ${canReply?'':'disabled'}></textarea><button type="submit" class="btn primary" id="chatSend" ${canReply?'':'disabled'} aria-label="${t('chatSend')}"><svg><use href="#i-send"/></svg><span>${t('chatSend')}</span></button></form>`;
-  if(canReply&&keep) $("#chatReply").value=keep;
+  if(typing){ const tmp=document.createElement('div'); tmp.innerHTML=html; ['.chat-head','#chatMsgs'].forEach(q=>{ const o=box.querySelector(q), n=tmp.querySelector(q); if(o&&n) o.replaceWith(n); }); }
+  else { box.innerHTML=html; if(canReply&&keep) $("#chatReply").value=keep; }
   const mb=$("#chatMsgs"); if(mb&&(scrollDown||!renderChats._k||renderChats._k!==c.key)) mb.scrollTop=mb.scrollHeight; renderChats._k=c.key;
 }
 document.addEventListener('click',e=>{
@@ -4883,7 +4891,7 @@ function renderHero(){
   const g=$("#heroGreet"); if(!g) return; const u=getUser()||{}; const h=Number(nowStr().slice(11,13));
   g.textContent=(h<12?t('greetMorning'):t('greetEvening'))+(u.name?(LANG==='ar'?'، ':', ')+u.name.split(' ')[0]:'');
   $("#heroRole").textContent=t(D.user&&D.user.role==='admin'?'heroAdmin':'heroStaff'); $("#userEmail").textContent=$("#heroRole").textContent; $("#userEmail").style.direction='inherit';
-  const num=id=>{ const e=$("#"+id); const n=e&&!e.hidden?parseInt(e.textContent,10):0; return isNaN(n)?0:n; };
+  const num=id=>{ const e=$("#"+id); const n=e&&!e.hidden?parseInt(e.dataset.target??e.textContent,10):0; return isNaN(n)?0:n; };
   const pills=[[num('kToday'),'pillToday','appointments',''],[num('kPending'),'pillPending','appointments','w'],[num('navChatCount'),'pillChats','chats','w']].filter(p=>can(p[2]));
   $("#heroPills").innerHTML=pills.map(p=>`<button type="button" class="bm-pill${p[0]&&p[3]?' '+p[3]:''}" data-go="${p[2]}"><b>${p[0]}</b>${t(p[1])}</button>`).join('');
   const st=$("#heroState"); st.className='bm-state '+(connState==='online'?'on':connState==='offline'?'off':'wait'); st.textContent=t(connState==='online'?'heroOk':connState==='offline'?'heroOff':'heroWait');
@@ -4958,7 +4966,7 @@ async function runStatus(c){
   const isB=c.kind==='b'; const params=isB?{id:c.id,status:c.to}:{id:c.id,status:c.to,loss:c.loss||''};
   try{
     const d=await act(isB?'booking_status':'lead_update',params);
-    if(d.ok){ toast(t('toastUpdated')); await loadData(false); } else toast(errText(d),true);
+    if(d.ok){ toast(t('toastUpdated')); await loadData(false,true); } else toast(errText(d),true);
   }catch(e){ if(e.message!=='unauthorized') toast(t('toastActionFailed'),true); }
 }
 function errText(d){ if(d&&d.error==='invalid_followup') return t('invalidFollowup'); if(d&&d.error==='use_attend') return t('needAttendPerm'); if(d&&d.error==='forbidden') return t('toastForbidden'); if(d&&d.error==='duplicate_lead') return t('toastDupLead'); if(d&&d.error==='slot_taken') return t('toastSlotTaken'); if(d&&d.error==='duplicate_booking') return t('toastDuplicate'); return t('toastActionFailed'); }
@@ -5078,8 +5086,8 @@ async function submitBooking(e){
   $("#bkSave").disabled=true;
   try{
     const d=await act(action,params);
-    if(d.ok){ closeModal(); toast(rs?t('toastRescheduled'):t('toastBookingSaved')+' #'+d.booking_id); await loadData(false); if(!rs&&currentSection!=='appointments') showSection('appointments'); }
-    else{ err.hidden=false; err.textContent=errText(d); if(d.error==='slot_taken'){ await loadData(false); refreshSlots(); } }
+    if(d.ok){ closeModal(); toast(rs?t('toastRescheduled'):t('toastBookingSaved')+' #'+d.booking_id); await loadData(false,true); if(!rs&&currentSection!=='appointments') showSection('appointments'); }
+    else{ err.hidden=false; err.textContent=errText(d); if(d.error==='slot_taken'){ await loadData(false,true); refreshSlots(); } }
   }catch(ex){ if(ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('toastActionFailed'); } }
   $("#bkSave").disabled=false;
 }
@@ -5115,14 +5123,14 @@ function openAttend(id,edit){
     $("#attSave").disabled=true;
     try{
       const d=await act(edit?'booking_amount':'booking_attend',params);
-      if(d.ok){ closeModal(); toast(edit?t('toastAmountSaved'):(d.followup_date?t('toastAttendedFu').replace('{d}',fmtDay(d.followup_date)):t('toastAttended'))); await loadData(false); }
+      if(d.ok){ closeModal(); toast(edit?t('toastAmountSaved'):(d.followup_date?t('toastAttendedFu').replace('{d}',fmtDay(d.followup_date)):t('toastAttended'))); await loadData(false,true); }
       else{ err.hidden=false; err.textContent=errText(d); }
     }catch(ex){ if(ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('toastActionFailed'); } }
     $("#attSave").disabled=false;
   });
 }
 async function followupAction(id,status){
-  try{ const d=await act('followup_update',{id,status}); if(d.ok){ closeModal(); toast(t('toastUpdated')); await loadData(false); } else toast(errText(d),true); }
+  try{ const d=await act('followup_update',{id,status}); if(d.ok){ closeModal(); toast(t('toastUpdated')); await loadData(false,true); } else toast(errText(d),true); }
   catch(ex){ if(ex.message!=='unauthorized') toast(t('toastActionFailed'),true); }
 }
 
@@ -5141,7 +5149,7 @@ function openLeadForm(){
     e.preventDefault(); if($("#ldSave").disabled) return; const err=$("#ldError"); err.hidden=true; $("#ldSave").disabled=true;
     try{
       const d=await act('lead_create',{name:$("#ldName").value.trim(),phone:egPhone($("#ldPhone").value),service:$("#ldService").value,source:$("#ldSource").value,campaign:$("#ldCampaign").value.trim(),agent:$("#ldAgent").value.trim()});
-      if(d.ok){ closeModal(); toast(t('toastLeadSaved')+' #'+d.lead_id); await loadData(false); showSection('leads'); }
+      if(d.ok){ closeModal(); toast(t('toastLeadSaved')+' #'+d.lead_id); await loadData(false,true); showSection('leads'); }
       else{ err.hidden=false; err.textContent=d.error==='invalid_fields'?t('fillAll'):errText(d); }
     }catch(ex){ if(ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('toastActionFailed'); } }
     $("#ldSave").disabled=false;
@@ -5159,10 +5167,10 @@ function openPatient(key,fetched){
     // older visits are not on the device: show what is here now, fill in the rest when it arrives
     if(!bks.length) toast(t('loadingWord'));
     loadPatientHistory(key).then(ok=>{ if(!ok) return; const open=$("#modal").classList.contains('open');
-      if(open&&curPatient===key){ backing=true; openPatient(key,true); } else if(!bks.length&&!open) openPatient(key,true); });
+      if(open&&curPatient===key&&modalRe&&modalRe.pt===key){ backing=true; openPatient(key,true); } else if(!bks.length&&!open) openPatient(key,true); });
   }
   if(!bks.length) return;
-  nextRe=()=>openPatient(key,true); curPatient=key;
+  nextRe=Object.assign(()=>openPatient(key,true),{pt:key}); curPatient=key;
   const today=TODAY(); const name=bks[0].patient, phone=bks[0].phone;
   const visits=bks.filter(b=>b.status==='حضر'), noshow=bks.filter(b=>b.status==='لم يحضر'), canc=bks.filter(b=>b.status==='ملغي');
   const next=bks.filter(b=>b.date>=today&&b.status!=='ملغي').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
@@ -5196,7 +5204,7 @@ function resizePhoto(file){
 
 function openProfile(){
   closeDrawer(); const u=D.user||{}; nextRe=null; const st={photo:'',remove:false};
-  openModal(t('myProfile'),`<form id="prForm"><div class="p-edit-ph"><div class="p-ph big" id="prPh">${myPhoto?`<img src="${myPhoto}" alt="">`:escHtml((u.name||u.email||'?').trim().charAt(0).toUpperCase())}</div><div class="p-edit-btns"><label class="btn"><input type="file" id="prFile" accept="image/*" hidden>${t('pChoosePhoto')}</label><button type="button" class="btn" id="prRm"${myPhoto?'':' hidden'}>${t('pRemovePhoto')}</button></div></div>
+  openModal(t('myProfile'),`<form id="prForm"><div class="p-edit-ph"><div class="p-ph big" id="prPh">${myPhoto&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(myPhoto)?`<img src="${myPhoto}" alt="">`:escHtml((u.name||u.email||'?').trim().charAt(0).toUpperCase())}</div><div class="p-edit-btns"><label class="btn"><input type="file" id="prFile" accept="image/*" hidden>${t('pChoosePhoto')}</label><button type="button" class="btn" id="prRm"${myPhoto?'':' hidden'}>${t('pRemovePhoto')}</button></div></div>
   <div class="kv"><div><small>${t('fieldName')}</small><b>${escHtml(u.name||'—')}</b></div><div><small>${t('fieldEmail')}</small><b dir="ltr">${escHtml(u.email||'—')}</b></div></div>
   <div class="fgrid"><div class="fld"><label>${t('pBirth')}</label><input id="prBirth" type="date" max="${TODAY()}" value="${escHtml(u.birth_date||'')}"></div>
   <div class="fld"><label>${t('pGender')}</label><div class="paychips" id="prGender" data-sel="${escHtml(u.gender||'')}"><button type="button" class="paychip${u.gender==='ذكر'?' on':''}" data-g="ذكر">${t('pMale')}</button><button type="button" class="paychip${u.gender==='أنثى'?' on':''}" data-g="أنثى">${t('pFemale')}</button></div></div>
@@ -5214,7 +5222,7 @@ function openProfile(){
     if(st.photo) p.photo=st.photo; else if(st.remove) p.remove_photo='1';
     try{
       const d=await act('profile_save',p);
-      if(d.ok){ if(st.photo) myPhoto=st.photo; else if(st.remove) myPhoto=''; closeModal(); toast(t('toastProfileSaved')); await loadData(false); paintAvatar(); }
+      if(d.ok){ if(st.photo) myPhoto=st.photo; else if(st.remove) myPhoto=''; closeModal(); toast(t('toastProfileSaved')); await loadData(false,true); paintAvatar(); }
       else{ err.hidden=false; err.textContent=d.error==='invalid_photo'?t('pBadPhoto'):errText(d); }
     }catch(ex){ if(ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('toastActionFailed'); } }
     $("#prSave").disabled=false;
@@ -5279,7 +5287,7 @@ function renderGSearch(){
 }
 
 /* ========================= export ========================= */
-function csvCell(v){ let x=String(v??""); if(/^[=@\t\r]|^[+\-](?!\d)/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; }
+function csvCell(v){ let x=String(v??""); if(/^[=+\-@\t\r]/.test(x)&&!/^[+\-]?\d[\d .]*$/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; }
 function exportCsv(kind){
   const isLead=typeof kind==='string'?kind==='leads':currentSection==='leads';
   const rows=isLead?[['ID','Name','Phone','Source','Campaign','Service','Status','Agent','Entered','Loss reason'],...filteredLeads().map(l=>[l.id,l.name,l.phone,l.source,l.campaign,l.service,l.status,l.agent,l.entry,l.loss])]
@@ -5358,7 +5366,7 @@ window.addEventListener("resize",()=>{ const m=document.getElementById("statusAc
 window.addEventListener("scroll",()=>{ const m=document.getElementById("statusActionMenu"); const a=document.querySelector("[data-status-action][aria-expanded='true']"); if(m&&a) positionStatusMenu(m,a); },true);
 async function saveAgent(id){
   const v=($("#agentInput").value||'').trim();
-  try{ const d=await act('lead_update',{id,agent:v}); if(d.ok){ toast(t('toastUpdated')); await loadData(false); openLead(id); } else toast(errText(d),true); }
+  try{ const d=await act('lead_update',{id,agent:v}); if(d.ok){ toast(t('toastUpdated')); await loadData(false,true); openLead(id); } else toast(errText(d),true); }
   catch(e){ if(e.message!=='unauthorized') toast(t('toastActionFailed'),true); }
 }
 ["search","branch","status","dateFrom","dateTo","doctorFilter","sourceFilter"].forEach(id=>$("#"+id).addEventListener("input",()=>{ apptPage=1; $("#searchClear").hidden=!$("#search").value; renderAll(); }));
@@ -5387,7 +5395,7 @@ function setUser(u,remember){ localStorage.removeItem(USER_KEY); sessionStorage.
 function getUser(){ try{ return JSON.parse(localStorage.getItem(USER_KEY)||sessionStorage.getItem(USER_KEY)||"null"); }catch{ return null; } }
 function showApp(){ $("#loginScreen").hidden=true; $("#appRoot").hidden=false; window.scrollTo(0,0); renderUserChip(); boot(); }
 function showLogin(msg){ hideSplash(); $("#appRoot").hidden=true; $("#loginScreen").hidden=false; loginClock(); if(msg){ $("#loginError").hidden=false; $("#loginError").textContent=msg; } $("#loginPass").value=""; }
-function forceLogout(msg){ clearToken(); setUser(null); booted=false; resetData(); showLogin(msg); }
+function forceLogout(msg){ closeModal(); closeStatusMenu(); $("#confirmModal").classList.remove('open'); closeDrawer(); clearToken(); setUser(null); booted=false; resetData(); showLogin(msg); }
 function renderUserChip(){
   const u=getUser(); if(!u||!(u.name||u.email)){ $("#userChip").hidden=true; return; }
   $("#userChip").hidden=false; $("#userName").textContent=u.name||u.email; $("#userEmail").textContent=u.email||"";
@@ -5514,5 +5522,22 @@ if(getToken()) showApp(); else showLogin();
 })();
 </script>
 
+<script id="gdc-scroll-lock">
+/* v74: one scroll lock for every overlay. Watches the page, so any window opened from anywhere is covered. */
+(function(){
+  var root=document.documentElement, locked=false, y=0;
+  window.gdcLockY=function(v){ y=v; };
+  var SEL='.modal.open, .sidebar.open, #mFabMenu:not([hidden])';
+  var mq=matchMedia('(max-width:860px), (pointer:coarse)');
+  function sync(){
+    var want=!!document.querySelector(mq.matches?SEL:'.modal.open');
+    if(want===locked) return; locked=want;
+    if(want){ y=window.scrollY; document.body.style.top=(-y)+'px'; root.classList.add('scroll-locked'); }
+    else { root.classList.remove('scroll-locked'); document.body.style.top=''; window.scrollTo({top:y,left:0,behavior:'instant'}); }
+  }
+  new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
+  mq.addEventListener&&mq.addEventListener('change',sync);
+})();
+</script>
 </body>
 </html>
