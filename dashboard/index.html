@@ -3381,6 +3381,8 @@ input,textarea,select,[contenteditable],.chat-msgs,.kv b{-webkit-user-select:tex
 :root{--font:"GDC Alexandria",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important;--head:"GDC Alexandria",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important}
 body,button,input,select,textarea,h1,h2,h3,h4,.brand-name,.hero-title{font-family:var(--font)!important}
 html[data-theme] body .num,html[data-theme] body .money,html[data-theme] body .week-total b,html[data-theme] body .brand-sub,html[data-theme] body .login-kicker,html[data-theme] body .wy-by{font-family:var(--font)!important}
+/* v79 (owner, 2026-12-13): public sign-up closed — admins add staff from the Users page */
+html[data-theme] body .auth-tabs,.auth-tabs,#signupForm{display:none!important}
 </style>
 
 </head>
@@ -5431,7 +5433,7 @@ const AUTH_CODES={bad_credentials:'loginFailed',pending:'accountPending',disable
 function authErr(data,fallback){ const k=data&&AUTH_CODES[data.code]; return k?t(k):(data&&data.message)||t(fallback); }
 function authMsg(el,text,ok){ el.hidden=false; el.textContent=text; el.classList.toggle("login-ok",!!ok); }
 function switchAuthTab(tab){
-  document.querySelectorAll(".auth-tab").forEach(b=>b.classList.toggle("active",b.dataset.authTab===tab));
+  if(tab==="signup") tab="login"; document.querySelectorAll(".auth-tab").forEach(b=>b.classList.toggle("active",b.dataset.authTab===tab));
   $("#loginForm").hidden=tab!=="login"; $("#signupForm").hidden=tab!=="signup"; $("#loginError").hidden=true; $("#signupMsg").hidden=true;
 }
 document.querySelectorAll(".auth-tab").forEach(b=>b.addEventListener("click",()=>switchAuthTab(b.dataset.authTab)));

@@ -1,4 +1,4 @@
-const CACHE_NAME = "gdc-dashboard-v78";
+const CACHE_NAME = "gdc-dashboard-v79";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
