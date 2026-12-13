@@ -3988,7 +3988,7 @@ function applyPerms(){
 let apptPage=1;
 let notifItems=[];
 let seenBookings=null, seenLeads=null;
-let loading=null, lastRenderMin='';
+let loading=null, lastRenderMin='', GEN=0;
 
 /* status models */
 const BS={
@@ -4260,7 +4260,7 @@ function saveCache(){
     const from=addDays(TODAY(),-WINDOW_DAYS); // older rows opened from a patient's file are not kept
     cachePut({email:String(u.email||'').toLowerCase(),at:Date.now(),sync:SYNC,d:{...D,bookings:D.bookings.filter(b=>b.date>=from||b.status==='بانتظار الرد')}}); },1500);
 }
-function resetData(){ D=emptyData(); NOW_OFF=null; SYNC={stamp:'',ver:''}; seenBookings=null; seenLeads=null; PT.key=null; PT.rows=[]; PT.total=0; ptHist.clear(); STATS.c={}; GS.q=''; GS.rows=[]; notifItems=[]; myPhoto=null; Object.assign(CH,{list:[],open:null,thread:null,seen:null,ready:null}); cacheClear(); }
+function resetData(){ GEN++; loading=null; D=emptyData(); NOW_OFF=null; SYNC={stamp:'',ver:''}; seenBookings=null; seenLeads=null; PT.key=null; PT.rows=[]; PT.total=0; ptHist.clear(); STATS.c={}; GS.q=''; GS.rows=[]; notifItems=[]; myPhoto=null; Object.assign(CH,{list:[],open:null,thread:null,seen:null,ready:null}); cacheClear(); }
 async function loadCache(){
   const c=await cacheGet(); const u=getUser();
   if(!c||!u||!c.d||!c.d.user||c.email!==String(u.email||'').toLowerCase()||Date.now()-c.at>CACHE_TTL) return false;
@@ -4278,12 +4278,13 @@ function mergeActivity(list,rows){
 }
 async function loadData(showToast=false,force=false){
   if(loading) return force?loading.then(()=>loadData(showToast)):loading;
-  loading=(async()=>{
+  const gen=GEN, me=(async()=>{
     try{
       setConnection(booted&&connState==='online'?'online':'connecting');
       const delta=!!(SYNC.stamp&&D.user);
       const body={token:getToken()||''}; if(delta){ body.since=SYNC.stamp; body.ver=SYNC.ver; }
       const data=await fetchJson(API.data,{method:'POST',body:new URLSearchParams(body)});
+      if(gen!==GEN||body.token!==(getToken()||'')) return;
       if(data._http===401||data.code===401){ forceLogout(t('sessionExpired')); return; }
       if(!data.ok) throw new Error(data.error||'bad response');
       const firstLoad=!D.user; const nd=normalizeData(data); let changed=true, userChanged=true;
@@ -4297,10 +4298,11 @@ async function loadData(showToast=false,force=false){
         if(nd.leads.length) STATS.stale=true;
       } else { D=nd; PT.stale=true; STATS.stale=true; }
       SYNC={stamp:String(data.stamp||''),ver:String(data.ver||''),fail:0};
-      { const st=pdt(D.now); if(st) NOW_OFF=st-Date.now(); }
+      { const st=pdt(D.now); if(st){ const off=st-Date.now(); if(NOW_OFF===null||off>NOW_OFF+1000||off<NOW_OFF-60000) NOW_OFF=off; } }
       lastSync=Date.now(); setConnection('online');
       if(changed||lastRenderDay!==TODAY()){
         if(userChanged){ applyPerms(); if(firstLoad&&D.user&&D.user.branch){ qf.appointments='today'; } if(!can(currentSection)) showSection('home'); loadMyPhoto(); }
+        if(lastRenderDay&&lastRenderDay!==TODAY()) refreshSectionTitle();
         detectNew(); fillSelects(); renderAll(); updateAppBadge(); lastRenderDay=TODAY(); lastRenderMin=nowStr().slice(0,16); saveCache();
       } else if(nowStr().slice(0,16)!==lastRenderMin){ renderAll(); lastRenderMin=nowStr().slice(0,16); }
       if(userChanged&&!firstLoad&&data.since){ SYNC.stamp=''; setTimeout(()=>loadData(false,true),0); }
@@ -4309,9 +4311,10 @@ async function loadData(showToast=false,force=false){
       // two failed catch-ups in a row: start over with a full load next time
       if(SYNC.stamp){ SYNC.fail=(SYNC.fail||0)+1; if(SYNC.fail>=2) SYNC={stamp:'',ver:''}; }
       setConnection('offline'); if(showToast) toast(t('toastCantConnect'),true);
-    }finally{ loading=null; }
+    }finally{ if(loading===me) loading=null; }
   })();
-  return loading;
+  loading=me;
+  return me;
 }
 // On-demand reads (old data): patients list, one patient's file, finance/report totals.
 async function viewData(params){
@@ -4736,6 +4739,7 @@ function renderGreeting(){
 }
 function showSection(id){
   if(!SECTIONS.includes(id)||!can(id)) id='home';
+  if(id!=='chats'&&typeof CH!=='undefined'&&CH.open){ CH.open=null; CH.thread=null; }
   secSearch[currentSection]=$("#search").value; currentSection=id; document.body.dataset.sec=id; document.body.classList.remove('m-search'); $("#search").value=secSearch[id]||''; $("#searchClear").hidden=!$("#search").value; $("#gsearchPop").hidden=true; apptPage=1;
   SECTIONS.forEach(s=>{ const el=$("#"+s); if(el) el.hidden=s!==id; });
   { const se=$("#"+id); if(se){ se.classList.remove('section-enter'); void se.offsetWidth; se.classList.add('section-enter'); } }
@@ -5309,7 +5313,7 @@ function renderGSearch(){
 }
 
 /* ========================= export ========================= */
-function csvCell(v){ let x=String(v??""); if(/^[=+\-@\t\r]/.test(x)&&!/^[+\-]?\d[\d .]*$/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; }
+function csvCell(v){ let x=String(v??""); if(/^0\d{9,13}$|^\+?\d{11,15}$/.test(x)) return '"=""'+x+'"""'; if(/^[=+\-@\t\r]/.test(x)&&!/^[+\-]?\d[\d .]*$/.test(x)) x="'"+x; return '"'+x.replace(/"/g,'""')+'"'; }
 function exportCsv(kind){
   const isLead=typeof kind==='string'?kind==='leads':currentSection==='leads';
   const rows=isLead?[['ID','Name','Phone','Source','Campaign','Service','Status','Agent','Entered','Loss reason'],...filteredLeads().map(l=>[l.id,l.name,l.phone,l.source,l.campaign,l.service,l.status,l.agent,l.entry,l.loss])]
@@ -5459,7 +5463,7 @@ $("#signupForm").addEventListener("submit",async e=>{
 });
 $("#userChip").addEventListener("click",e=>{ if(e.target.closest('#logoutBtn')) return; openProfile(); });
 function serverLogout(){ const tk=getToken(); if(tk){ try{ fetch(API.action,{method:'POST',body:new URLSearchParams({token:tk,action:'logout'}),keepalive:true}).catch(()=>{}); }catch(e){} } }
-$("#logoutBtn").addEventListener("click",()=>{ pushLeave(getToken()); serverLogout(); clearToken(); setUser(null); booted=false; resetData(); showLogin(); });
+$("#logoutBtn").addEventListener("click",()=>{ closeModal(); closeDrawer(); pushLeave(getToken()); serverLogout(); clearToken(); setUser(null); booted=false; resetData(); showLogin(); });
 /* shared computers: sign out after 30 idle minutes, unless "remember me" was ticked */
 const IDLE_MS=30*60000; let lastAct=Date.now();
 ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{ lastAct=Date.now(); },{passive:true}));
@@ -5481,7 +5485,7 @@ function boot(){
   if(booted){ loadData(false); return; }
   booted=true; pushEnable(true);
   const h=location.hash.slice(1); showSection(SECTIONS.includes(h)?h:'home');
-  loadCache().then(had=>{ if(had){ hideSplash(); const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); } return loadData(false); }).then(()=>{ const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); }).finally(hideSplash);
+  loadCache().then(had=>{ if(had){ hideSplash(); const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)) showSection(hh); } return loadData(false); }).then(()=>{ const hh=location.hash.slice(1); if(SECTIONS.includes(hh)&&can(hh)&&hh!==currentSection) showSection(hh); }).finally(hideSplash);
   setTimeout(hideSplash,4000);
 }
 applyTheme(document.documentElement.getAttribute('data-theme')||systemTheme());
