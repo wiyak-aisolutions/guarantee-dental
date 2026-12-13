@@ -19,9 +19,15 @@ if(window.top!==window.self){ document.documentElement.style.display='none'; try
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <script>
 // iPhone and iPad zoom the page in when a field is tapped. This stops that jump; pinch zoom still works there.
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){ document.querySelector('meta[name="viewport"]').content+=',maximum-scale=1'; }
+(function(){
+  var m=document.querySelector('meta[name="viewport"]'), ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // v76 (owner, 2026-12-13): phones show everything 12% smaller, through the phone's own zoom, so windows, menus and scrolling stay consistent.
+  if(Math.min(screen.width,screen.height)<600){ m.content='width=device-width,initial-scale=0.88,minimum-scale=0.88'+(ios?',maximum-scale=0.88':'')+',viewport-fit=cover'; }
+  else if(ios){ m.content+=',maximum-scale=1'; }
+})();
 </script>
 <meta name="description" content="Bookings, patients, chats and branches in one place.">
 <meta property="og:type" content="website">
@@ -3362,6 +3368,9 @@ html[data-theme] body:not(#_) .section .card-head .btn,html[data-theme] body:not
 html.scroll-locked body{position:fixed!important;left:0!important;right:0!important;width:100%!important;overflow:hidden!important}
 html.scroll-locked .install-banner{display:none!important}
 .modal,.drawer-backdrop{overscroll-behavior:contain}
+/* v76: no text selection or iOS callout when tapping rows, cards, buttons and bars (fields and chat text stay selectable) */
+button,.btn,.clickable,tr,.card-head,.kpi,.tl-item,.qf-chip,.sidebar,#nav,#mBottomNav,.modal-head,.chat-item,.day-card,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],.chat-msgs,.kv b{-webkit-user-select:text;user-select:text}
 </style>
 
 </head>
