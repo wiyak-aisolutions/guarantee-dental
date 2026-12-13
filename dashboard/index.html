@@ -51,7 +51,13 @@ if(window.top!==window.self){ document.documentElement.style.display='none'; try
 <link rel="icon" type="image/jpeg" href="assets/logo-192.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* v77 (owner, 2026-12-13): the WIYAK CRM font (Alexandria), drawn 14% smaller than normal so it is not too wide on phones */
+@font-face{font-family:"GDC Alexandria";font-style:normal;font-weight:300 800;font-display:swap;size-adjust:86%;src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA5E64BdCIg.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"GDC Alexandria";font-style:normal;font-weight:300 800;font-display:swap;size-adjust:86%;src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeai3dA5E64Bc.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"GDC Alexandria";font-style:normal;font-weight:300 800;font-display:swap;size-adjust:86%;src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaiPdA5E64BdCIg.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113}
+</style>
 <style>
 :root{
   --ink:#2B1D10; --muted:#8F7C66; --muted-2:#A8977F;
@@ -3371,6 +3377,10 @@ html.scroll-locked .install-banner{display:none!important}
 /* v76: no text selection or iOS callout when tapping rows, cards, buttons and bars (fields and chat text stay selectable) */
 button,.btn,.clickable,tr,.card-head,.kpi,.tl-item,.qf-chip,.sidebar,#nav,#mBottomNav,.modal-head,.chat-item,.day-card,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],.chat-msgs,.kv b{-webkit-user-select:text;user-select:text}
+/* v77: one font everywhere */
+:root{--font:"GDC Alexandria",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important;--head:"GDC Alexandria",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important}
+body,button,input,select,textarea,h1,h2,h3,h4,.brand-name,.hero-title{font-family:var(--font)!important}
+html[data-theme] body .num,html[data-theme] body .money,html[data-theme] body .week-total b,html[data-theme] body .brand-sub,html[data-theme] body .login-kicker,html[data-theme] body .wy-by{font-family:var(--font)!important}
 </style>
 
 </head>
