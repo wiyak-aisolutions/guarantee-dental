@@ -3436,6 +3436,13 @@ html[data-theme] body .num,html[data-theme] body .money,html[data-theme] body .w
 html[data-theme] body .auth-tabs,.auth-tabs,#signupForm{display:none!important}
 /* 2026-12-14: English tab names differ a lot in length ("Appointments" was as wide as its pill): each tab takes its text plus the same share of free room */
 @media (max-width:860px){html[lang="en"][data-theme] body:not(#_) .m-bottomnav button{flex:1 1 auto!important;padding-inline:9px!important}}
+/* 2026-12-15 phone review: top bar centred (an old 8px side offset pushed it left), the page pager sits at the end of the list instead of floating over bookings, the time in the date box stays on one line */
+@media (max-width:860px){
+  html[data-theme] body:not(#_) .main>.m-topbar{left:auto!important;right:auto!important}
+  html[data-theme] body:not(#_) .orders-pagination{position:static!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:none!important}
+  html[data-theme] #apptTable tr{grid-template-columns:76px minmax(0,1fr) auto!important}
+  html[data-theme] #apptTable td small{white-space:nowrap}
+}
 </style>
 
 <!-- icon sprite -->
