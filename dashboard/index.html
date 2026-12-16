@@ -95,6 +95,55 @@ html[data-theme="dark"] #splash.wi{background:var(--wi-bg-d)}
 @keyframes wiRun{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){#splash.wi .wi-card,#splash.wi .wi-bar,#splash.wi .wi-bar i,#splash.wi .wi-card::before,#splash.wi .wi-card::after{animation:none!important}#splash.wi .wi-bar{opacity:1}}
 </style>
+<style id="plans-2026-12-16">
+/* treatment plan inside the patient file + the "part of the plan" box in the attendance form */
+.tp-wrap{margin:0 0 16px}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.tp-head h3{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}
+.tp-head h3 svg,.tp-att-h svg{width:18px;height:18px;color:var(--blue,var(--accent));flex:none}
+.tp-head .btn,.tp-acts .btn{min-height:36px;padding:7px 12px;font-size:13px}
+.tp-empty{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;text-align:center}
+.tp-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;margin:0 0 10px}
+.tp-card.closed{background:var(--panel-2)}
+.tp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tp-top b{font-size:14px;overflow-wrap:anywhere}.tp-top small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.tp-top .badge{flex:none}
+.tp-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.tp-sum div{background:var(--panel-2);border-radius:10px;padding:9px 10px;min-width:0}
+.tp-card.closed .tp-sum div{background:var(--panel)}
+.tp-sum small{display:block;color:var(--muted);font-size:11px}
+.tp-sum b{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:420px){.tp-sum{gap:6px}.tp-sum div{padding:8px}.tp-sum b{font-size:13.5px}}
+.tp-sum b.ok{color:var(--success)}.tp-sum b.due{color:var(--warning)}
+.tp-prog{height:6px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.tp-prog i{display:block;height:100%;background:var(--success);border-radius:inherit}
+.tp-prog-t{display:block;color:var(--muted);font-size:11.5px;margin:5px 0 8px}
+.tp-items{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tp-it{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line-soft)}
+.tp-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted-2);flex:none}
+.tp-it.done .tp-dot{background:var(--success);border-color:var(--success)}
+.tp-it.cancel{opacity:.55}.tp-it.cancel .tp-it-t b{text-decoration:line-through}
+.tp-it-t{flex:1;min-width:0}.tp-it-t b{display:block;font-size:13px;overflow-wrap:anywhere}.tp-it-t small{display:block;color:var(--muted);font-size:11px}
+.tp-it-p{font-size:13px;font-weight:700;white-space:nowrap}
+.tp-x{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none}
+.tp-x:hover{background:var(--line-soft);color:var(--danger)}.tp-x svg{width:14px;height:14px}
+.tp-link{color:var(--blue,var(--accent));font-size:12px;font-weight:700;padding:4px 2px;display:inline-flex;align-items:center;gap:4px;flex:none}
+.tp-link svg{width:14px;height:14px}
+.tp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tp-form{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--panel-2)}
+.tp-new-slot .tp-form{margin:0 0 10px}
+.tp-form>.fld{margin-bottom:8px}
+.tp-rows{display:grid;gap:8px}
+.tp-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 110px;gap:8px}
+@media(max-width:520px){.tp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tp-row .fld:first-child{grid-column:1/-1}}
+.tp-att{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--panel-2)}
+.tp-att-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.tp-att-h b{font-size:13.5px}.tp-att-h small{flex-basis:100%;color:var(--muted);font-size:11.5px}
+.tp-att-p>small{display:block;color:var(--muted);font-size:11px;margin:6px 0 2px}
+.tp-chk{display:flex;align-items:center;gap:10px;padding:8px 2px;cursor:pointer;font-size:13px}
+.tp-chk input{width:18px;height:18px;flex:none;accent-color:var(--success)}
+.tp-chk span{flex:1;min-width:0;overflow-wrap:anywhere}.tp-chk em{font-style:normal;font-weight:700;white-space:nowrap}
+</style>
 <style id="layout-2026-12-16">
 /* 2026-12-16: calmer top bar (title, search, + New, alerts), no greeting card, balanced home, logo-only brand card */
 html[data-theme] body:not(#_) #home .bm-hero{display:none!important}
@@ -3960,6 +4009,7 @@ const I18N = {
   viewList:"قائمة", viewAgenda:"جدول اليوم", agendaEmpty:"لا يوجد أطباء يعملون في هذا اليوم",
   myProfile:"ملفي الشخصي", saveProfile:"حفظ بياناتي", toastProfileSaved:"تم حفظ بياناتك", pEdit:"تعديل بيانات المريض", pBirth:"تاريخ الميلاد", pGender:"الجنس", pMale:"ذكر", pFemale:"أنثى", pNotes:"ملاحظات", pPhoto:"الصورة", pChoosePhoto:"اختيار / التقاط صورة", pRemovePhoto:"حذف الصورة", pSavePatient:"حفظ البيانات", toastPatientSaved:"تم حفظ بيانات المريض", pAge:"السن", pYears:"سنة", pBadPhoto:"الصورة غير صالحة",
   patientProfile:"ملف المريض", pVisits:"زيارات", pBookings:"حجوزات", pNoShows:"لم يحضر", pCancelled:"ملغي", pLastVisit:"آخر زيارة", pNext:"الموعد القادم", pHistory:"سجل الحجوزات", pLeads:"الليدز المرتبطة", pNew:"حجز جديد", pNone:"—",
+  tpTitle:"خطة العلاج", tpNew:"خطة جديدة", tpTotal:"الإجمالي", tpPaid:"المدفوع", tpLeft:"الباقي", tpAddItem:"إضافة بند", tpAddRow:"بند تاني", tpService:"الخدمة", tpTooth:"السنة", tpToothPh:"مثلاً 16", tpPrice:"السعر", tpPlanName:"اسم الخطة", tpPlanNamePh:"مثلاً: تركيبات الفك العلوي", tpSave:"حفظ", tpCancel:"رجوع", tpFinish:"قفل الخطة", tpReopen:"فتح الخطة تاني", tpEmpty:"مفيش خطة علاج للمريض ده لسه.", tpDefault:"خطة علاج", tpRemove:"شيل البند", tpUndo:"لسه متعملش", tpClosedErr:"الخطة دي مقفولة.", tpDoneErr:"البند ده اتعمل خلاص، رجّعه الأول.", tpFromPlan:"الجلسة دي من خطة العلاج", tpFromPlanNote:"علّم البنود اللي اتعملت في الجلسة دي", tpProgress:"{d} من {n} بنود اتعملت", tpLoadFail:"معرفناش نجيب خطة العلاج، جرّب تاني.", tpSaved:"اتحفظت خطة العلاج", tpDiscount:"خصم", tpS_open:"مفتوحة", tpS_done:"خلصت", tpS_cancel:"ملغية", tpI_plan:"مخطط", tpI_done:"اتعمل", tpI_cancel:"ملغي", tpLineNeeded:"اكتب الخدمة والسعر لكل بند.",
   gsPatients:"المرضى", gsLeads:"الليدز", gsBookings:"الحجوزات", gsNone:"لا توجد نتائج"
  },
  en:{
@@ -4031,6 +4081,7 @@ const I18N = {
   viewList:"List", viewAgenda:"Day schedule", agendaEmpty:"No doctors are working that day",
   myProfile:"My profile", saveProfile:"Save my details", toastProfileSaved:"Your details were saved", pEdit:"Edit patient details", pBirth:"Birth date", pGender:"Gender", pMale:"Male", pFemale:"Female", pNotes:"Notes", pPhoto:"Photo", pChoosePhoto:"Choose / take photo", pRemovePhoto:"Remove photo", pSavePatient:"Save details", toastPatientSaved:"Patient details saved", pAge:"Age", pYears:"yrs", pBadPhoto:"Invalid photo",
   patientProfile:"Patient profile", pVisits:"Visits", pBookings:"Bookings", pNoShows:"No-shows", pCancelled:"Cancelled", pLastVisit:"Last visit", pNext:"Next appointment", pHistory:"Booking history", pLeads:"Linked leads", pNew:"New booking", pNone:"—",
+  tpTitle:"Treatment plan", tpNew:"New plan", tpTotal:"Total", tpPaid:"Paid", tpLeft:"Left", tpAddItem:"Add item", tpAddRow:"Another item", tpService:"Service", tpTooth:"Tooth", tpToothPh:"e.g. 16", tpPrice:"Price", tpPlanName:"Plan name", tpPlanNamePh:"e.g. Upper jaw crowns", tpSave:"Save", tpCancel:"Back", tpFinish:"Close plan", tpReopen:"Reopen plan", tpEmpty:"No treatment plan for this patient yet.", tpDefault:"Treatment plan", tpRemove:"Remove item", tpUndo:"Not done yet", tpClosedErr:"This plan is closed.", tpDoneErr:"This item is already done. Mark it not done first.", tpFromPlan:"This visit is part of the treatment plan", tpFromPlanNote:"Tick the items done in this visit", tpProgress:"{d} of {n} items done", tpLoadFail:"Couldn't load the treatment plan. Try again.", tpSaved:"Treatment plan saved", tpDiscount:"Discount", tpS_open:"Open", tpS_done:"Finished", tpS_cancel:"Cancelled", tpI_plan:"Planned", tpI_done:"Done", tpI_cancel:"Cancelled", tpLineNeeded:"Enter a service and a price for each item.",
   gsPatients:"Patients", gsLeads:"Leads", gsBookings:"Bookings", gsNone:"No results"
  }
 };
@@ -5310,7 +5361,9 @@ function openAttend(id,edit){
   ${edit?'':`<div class="fgrid fu-box"><div class="fld"><label>${t('fuNeeded')}</label><div class="paychips" id="attFu" data-sel="">${FU.map(f=>`<button type="button" class="paychip${f[0]===''?' on':''}" data-fu="${f[0]}">${escHtml(f[1])}</button>`).join('')}</div></div>
   <div class="fld" id="attFuDateWrap" hidden><label>${t('fuDateLbl')}</label><input id="attFuDate" type="date" min="${addDays(TODAY(),1)}"></div>
   <div class="fld" id="attFuNoteWrap" hidden><label>${t('fuNoteLbl')}</label><input id="attFuNote" maxlength="120" placeholder="${escHtml(t('fuNotePh'))}"></div></div>`}
+  ${edit?'':tpAttendBox(b)}
   <div class="login-error" id="attErr" hidden></div><button type="submit" class="btn primary auth-submit" id="attSave"><svg><use href="#i-check"/></svg><span>${edit?t('saveAmount'):t('confirmAttend')}</span></button></form>`);
+  if(!edit) tpFillAttend(b);
   const net=()=>{ const a=Number($("#attAmount").value||0), m=Number($("#attMat").value||0); $("#attNet").textContent=`${t('netLbl')}: ${money(a-m)}`; };
   $("#attAmount").addEventListener('input',net); $("#attMat").addEventListener('input',net); net();
   const fuBox=$("#attFu");
@@ -5327,7 +5380,7 @@ function openAttend(id,edit){
     $("#attSave").disabled=true;
     try{
       const d=await act(edit?'booking_amount':'booking_attend',params);
-      if(d.ok){ closeModal(); toast(edit?t('toastAmountSaved'):(d.followup_date?t('toastAttendedFu').replace('{d}',fmtDay(d.followup_date)):t('toastAttended'))); await loadData(false,true); }
+      if(d.ok){ if(!edit) await tpMarkDone(id); closeModal(); toast(edit?t('toastAmountSaved'):(d.followup_date?t('toastAttendedFu').replace('{d}',fmtDay(d.followup_date)):t('toastAttended'))); await loadData(false,true); }
       else{ err.hidden=false; err.textContent=errText(d); }
     }catch(ex){ if(ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('toastActionFailed'); } }
     $("#attSave").disabled=false;
@@ -5383,10 +5436,108 @@ function openPatient(key,fetched){
   const cmap={green:'g',yellow:'y',red:'r',blue:'b'};
   openModal(`${t('patientProfile')}, ${name}`,`<div class="kv"><div><small>${t('patientLbl')}</small><b>${escHtml(name)}</b></div><div><small>${t('phoneLbl')}</small><b dir="ltr">${escHtml(phone||'—')}</b></div><div><small>${t('pLastVisit')}</small><b>${last?escHtml(fmtDay(last.date))+' · '+escHtml(last.service):t('pNone')}</b></div><div><small>${t('pNext')}</small><b>${next?escHtml(fmtDay(next.date))+' · '+fmtTime(next.time):t('pNone')}</b></div></div>
   <div class="pstats"><div><b>${visits.length}</b><small>${t('pVisits')}</small></div><div><b>${bks.length}</b><small>${t('pBookings')}</small></div><div><b>${noshow.length}</b><small>${t('pNoShows')}</small></div><div><b>${canc.length}</b><small>${t('pCancelled')}</small></div></div>
+  ${canPlan()?'<div class="tp-wrap" id="ptPlans"></div>':''}
   <h3 style="margin:6px 0 8px">${t('pHistory')}</h3><div class="tl">${bks.map(b=>{ const m=BS[b.status]||{c:'blue'}; return `<div class="tl-item ${cmap[m.c]||''} clickable" data-view="b:${escHtml(b.id)}"><div><b>${escHtml(b.service)}</b><small>${escHtml(fmtDay(b.date))} · ${fmtTime(b.time)} · ${escHtml(b.doctor)} · ${escHtml(b.branch)}</small></div><span class="badge b-${m.c}">${escHtml(bsLabel(b.status))}</span></div>`; }).join('')}</div>
   ${leads.length?`<h3 style="margin:6px 0 8px">${t('pLeads')}</h3><div class="tl">${leads.map(l=>{ const m=LS[l.status]||{c:'blue'}; return `<div class="tl-item ${cmap[m.c]||''} clickable" data-view="l:${escHtml(l.id)}"><div><b>${escHtml(l.source)}${l.campaign&&l.campaign!=='—'?' · '+escHtml(l.campaign):''}</b><small>${escHtml(fmtDT(l.entry))} · ${escHtml(l.service||'—')}</small></div><span class="badge b-${m.c}">${escHtml(lsLabel(l.status))}</span></div>`; }).join('')}</div>`:''}
   <div class="m-actions"><button type="button" class="btn primary" data-book-patient="${escHtml(key)}"><svg><use href="#i-plus"/></svg>${t('pNew')}</button></div>${contactLinks(phone)}`);
+  if(canPlan()) mountPlans(key,{name,branch:bks[0].branch,doctor:(last||bks[0]).doctor});
 }
+/* ========================= treatment plans (supabase/014_treatment_plans.sql) =========================
+   Inside the patient file: the patient's plans with total / paid / left, lines (service, tooth, price) and their state.
+   Seen and changed by the people who already see amounts (admin, «الحسابات», «تأكيد الحضور»); n8n checks it again. */
+function canPlan(){ const p=P(); return !!(p.admin||p.finance||p.attendance); }
+const TPC={}; // last plans per patient key, so the file paints at once and refreshes after
+async function planCall(p){ const d=await act('plan',{plan:JSON.stringify(p)}); return d; }
+function tpErr(d){ if(d&&d.error==='closed') return t('tpClosedErr'); if(d&&d.error==='is_done') return t('tpDoneErr'); if(d&&(d.error==='bad_value'||d.error==='invalid_fields')) return t('tpLineNeeded'); return errText(d); }
+function tpStatus(s){ return s==='خلصت'?t('tpS_done'):s==='ملغية'?t('tpS_cancel'):t('tpS_open'); }
+function tpItemSt(s){ return s==='اتعملت'?t('tpI_done'):s==='ملغي'?t('tpI_cancel'):t('tpI_plan'); }
+function tpSvcOpts(){ return `<datalist id="tpSvcList">${D.services.map(s=>`<option value="${escHtml(s.service)}">`).join('')}</datalist>`; }
+function tpRow(){ return `<div class="tp-row"><div class="fld"><label>${t('tpService')}</label><input class="tp-svc" list="tpSvcList" maxlength="120" required></div><div class="fld tp-tooth"><label>${t('tpTooth')}</label><input class="tp-th" inputmode="numeric" maxlength="40" pattern="[0-9 ,\\-]*" placeholder="${escHtml(t('tpToothPh'))}"></div><div class="fld tp-price"><label>${t('tpPrice')}</label><input class="tp-pr" type="number" min="0" step="1" inputmode="decimal" required></div></div>`; }
+function tpPlanCard(pl){
+  const live=pl.items.filter(i=>i.status!=='ملغي'), done=live.filter(i=>i.status==='اتعملت').length, open=pl.status==='مفتوحة';
+  const pct=live.length?Math.round(done*100/live.length):0;
+  return `<div class="tp-card${open?'':' closed'}" data-tp="${escHtml(pl.id)}">
+  <div class="tp-top"><div><b>${escHtml(pl.title||t('tpDefault'))}</b><small>${escHtml(fmtDT(pl.created_at))}${pl.doctor?' · '+escHtml(pl.doctor):''}${pl.branch?' · '+escHtml(pl.branch):''}</small></div><span class="badge b-${open?'blue':pl.status==='خلصت'?'green':'red'}">${escHtml(tpStatus(pl.status))}</span></div>
+  <div class="tp-sum"><div><small>${t('tpTotal')}</small><b>${money(pl.total)}</b></div><div><small>${t('tpPaid')}</small><b class="ok">${money(pl.paid)}</b></div><div><small>${t('tpLeft')}</small><b class="${Number(pl.left)>0?'due':''}">${money(pl.left)}</b></div></div>
+  <div class="tp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><small class="tp-prog-t">${escHtml(t('tpProgress').replace('{d}',done).replace('{n}',live.length))}${Number(pl.discount)>0?' · '+t('tpDiscount')+' '+money(pl.discount):''}</small>
+  <ul class="tp-items">${pl.items.map(i=>`<li class="tp-it ${i.status==='اتعملت'?'done':i.status==='ملغي'?'cancel':''}"><span class="tp-dot" aria-hidden="true"></span><div class="tp-it-t"><b>${escHtml(i.service)}</b><small>${i.tooth?escHtml(t('tpTooth'))+' '+escHtml(i.tooth)+' · ':''}${escHtml(tpItemSt(i.status))}${i.done_at?' · '+escHtml(fmtDT(i.done_at)):''}</small></div><span class="tp-it-p">${money(i.price)}</span>${open&&i.status==='مخطط'?`<button type="button" class="tp-x" data-tp-rm="${escHtml(i.id)}" aria-label="${escHtml(t('tpRemove'))}" title="${escHtml(t('tpRemove'))}"><svg><use href="#i-x"/></svg></button>`:''}${open&&i.status==='اتعملت'?`<button type="button" class="tp-link" data-tp-undo="${escHtml(i.id)}">${t('tpUndo')}</button>`:''}</li>`).join('')}</ul>
+  <div class="tp-acts">${open?`<button type="button" class="btn ghost" data-tp-add="${escHtml(pl.id)}"><svg><use href="#i-plus"/></svg>${t('tpAddItem')}</button><button type="button" class="btn ghost" data-tp-close="${escHtml(pl.id)}"><svg><use href="#i-check"/></svg>${t('tpFinish')}</button>`:`<button type="button" class="btn ghost" data-tp-reopen="${escHtml(pl.id)}">${t('tpReopen')}</button>`}</div>
+  <div class="tp-form-slot"></div></div>`;
+}
+function paintPlans(key){
+  const box=$("#ptPlans"); if(!box||box.dataset.key!==key) return;
+  const plans=TPC[key];
+  const body=plans===undefined?`<div class="tp-empty">${t('loadingWord')}</div>`:plans===null?`<div class="tp-empty">${t('tpLoadFail')}</div>`:
+    (plans.length?plans.slice().sort((a,b)=>(a.status==='مفتوحة'?0:1)-(b.status==='مفتوحة'?0:1)).map(tpPlanCard).join(''):`<div class="tp-empty">${t('tpEmpty')}</div>`);
+  box.innerHTML=`<div class="tp-head"><h3><svg><use href="#i-tooth"/></svg>${t('tpTitle')}</h3><button type="button" class="btn ghost" data-tp-new><svg><use href="#i-plus"/></svg>${t('tpNew')}</button></div><div class="tp-new-slot"></div>${body}`;
+}
+async function loadPlans(key){
+  try{ const d=await planCall({act:'read',pkey:key}); TPC[key]=d.ok&&Array.isArray(d.plans)?d.plans:(TPC[key]||null); }
+  catch(e){ if(e.message!=='unauthorized') TPC[key]=TPC[key]||null; }
+  paintPlans(key); return TPC[key];
+}
+function putPlan(key,pl){ const a=(TPC[key]||[]).filter(x=>String(x.id)!==String(pl.id)); a.unshift(pl); TPC[key]=a; paintPlans(key); }
+function tpOpenForm(slot,mode,ctx){
+  const box=$("#ptPlans"); box.querySelectorAll('.tp-form').forEach(f=>f.remove());
+  slot.innerHTML=`<form class="tp-form">${tpSvcOpts()}${mode==='new'?`<div class="fld"><label>${t('tpPlanName')}</label><input class="tp-name" maxlength="120" placeholder="${escHtml(t('tpPlanNamePh'))}"></div>`:''}<div class="tp-rows">${tpRow()}</div>
+  ${mode==='new'?`<button type="button" class="tp-link tp-more"><svg><use href="#i-plus"/></svg>${t('tpAddRow')}</button>`:''}<div class="login-error tp-err" hidden></div>
+  <div class="tp-acts"><button type="submit" class="btn primary"><svg><use href="#i-check"/></svg>${t('tpSave')}</button><button type="button" class="btn ghost tp-cancel">${t('tpCancel')}</button></div></form>`;
+  const f=slot.querySelector('form');
+  // the service's list price goes in by itself; the doctor can change it
+  f.addEventListener('input',e=>{ if(!e.target.classList.contains('tp-svc')) return; const sv=D.services.find(s=>s.service===e.target.value.trim()); const pr=e.target.closest('.tp-row').querySelector('.tp-pr'); if(sv&&sv.price&&!pr.value) pr.value=String(sv.price).replace(/[^0-9.]/g,''); });
+  const more=f.querySelector('.tp-more'); if(more) more.addEventListener('click',()=>{ if(f.querySelectorAll('.tp-row').length>=40) return; f.querySelector('.tp-rows').insertAdjacentHTML('beforeend',tpRow()); f.querySelector('.tp-row:last-child .tp-svc').focus(); });
+  f.querySelector('.tp-cancel').addEventListener('click',()=>{ slot.innerHTML=''; });
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); const err=f.querySelector('.tp-err'); err.hidden=true; const btn=f.querySelector('[type=submit]'); if(btn.disabled) return;
+    const rows=[...f.querySelectorAll('.tp-row')].map(r=>({service:r.querySelector('.tp-svc').value.trim(),tooth:r.querySelector('.tp-th').value.trim(),price:r.querySelector('.tp-pr').value.trim()})).filter(r=>r.service||r.price);
+    if(!rows.length||rows.some(r=>!r.service||!/^\d{1,8}(\.\d{1,2})?$/.test(r.price)||!/^[0-9 ,-]{0,40}$/.test(r.tooth))){ err.hidden=false; err.textContent=t('tpLineNeeded'); return; }
+    btn.disabled=true;
+    try{
+      const d=mode==='new'?await planCall({act:'create',pkey:ctx.key,patient:ctx.name,branch:ctx.branch,doctor:ctx.doctor,title:f.querySelector('.tp-name').value.trim(),items:rows})
+                          :await planCall(Object.assign({act:'add_item',plan_id:String(ctx.plan)},rows[0]));
+      if(d.ok&&d.plan){ toast(t('tpSaved')); putPlan(ctx.key,d.plan); }
+      else{ err.hidden=false; err.textContent=tpErr(d); btn.disabled=false; }
+    }catch(ex){ if(ex.message!=='unauthorized'){ err.hidden=false; err.textContent=t('toastActionFailed'); } btn.disabled=false; }
+  });
+  const first=f.querySelector('input'); if(first) first.focus();
+}
+function mountPlans(key,ctx){
+  const box=$("#ptPlans"); if(!box) return; box.dataset.key=key; paintPlans(key); loadPlans(key);
+  box.addEventListener('click',async e=>{
+    if(e.target.closest('[data-tp-new]')) return tpOpenForm(box.querySelector('.tp-new-slot'),'new',Object.assign({key},ctx));
+    const add=e.target.closest('[data-tp-add]'); if(add) return tpOpenForm(add.closest('.tp-card').querySelector('.tp-form-slot'),'add',{key,plan:add.dataset.tpAdd});
+    let p=null; const rm=e.target.closest('[data-tp-rm]'), un=e.target.closest('[data-tp-undo]'), cl=e.target.closest('[data-tp-close]'), ro=e.target.closest('[data-tp-reopen]');
+    if(rm) p={act:'edit_item',item_id:String(rm.dataset.tpRm),status:'ملغي'};
+    else if(un) p={act:'undone',item_id:String(un.dataset.tpUndo)};
+    else if(cl) p={act:'plan',plan_id:String(cl.dataset.tpClose),status:'خلصت'};
+    else if(ro) p={act:'plan',plan_id:String(ro.dataset.tpReopen),status:'مفتوحة'};
+    if(!p) return; const b=rm||un||cl||ro; if(b.disabled) return; b.disabled=true;
+    try{ const d=await planCall(p); if(d.ok&&d.plan) putPlan(key,d.plan); else{ toast(tpErr(d),true); b.disabled=false; } }
+    catch(ex){ if(ex.message!=='unauthorized') toast(t('toastActionFailed'),true); b.disabled=false; }
+  });
+}
+// Attendance form: the patient's planned lines, to tick the ones done in this visit
+function tpAttendBox(b){
+  if(!canPlan()) return '';
+  return `<div class="tp-att" id="attPlan" data-key="${escHtml(b.phone||b.patient)}" hidden></div>`;
+}
+async function tpFillAttend(b){
+  const box=$("#attPlan"); if(!box) return; const key=box.dataset.key;
+  const plans=TPC[key]!==undefined&&TPC[key]!==null?TPC[key]:await loadPlans(key);
+  if(!$("#attPlan")||!Array.isArray(plans)) return;
+  const open=plans.filter(p=>p.status==='مفتوحة'&&p.items.some(i=>i.status==='مخطط')); if(!open.length) return;
+  box.innerHTML=`<div class="tp-att-h"><svg><use href="#i-tooth"/></svg><b>${t('tpFromPlan')}</b><small>${t('tpFromPlanNote')}</small></div>${open.map(p=>`<div class="tp-att-p"><small>${escHtml(p.title||t('tpDefault'))}</small>${p.items.filter(i=>i.status==='مخطط').map(i=>`<label class="tp-chk"><input type="checkbox" data-plan="${escHtml(p.id)}" value="${escHtml(i.id)}"${i.service===b.service?' checked':''}><span>${escHtml(i.service)}${i.tooth?' · '+escHtml(t('tpTooth'))+' '+escHtml(i.tooth):''}</span><em>${money(i.price)}</em></label>`).join('')}</div>`).join('')}`;
+  box.hidden=false;
+}
+async function tpMarkDone(bookingId){
+  const box=$("#attPlan"); if(!box) return; const key=box.dataset.key; const by={};
+  box.querySelectorAll('input[type=checkbox]:checked').forEach(c=>{ (by[c.dataset.plan]=by[c.dataset.plan]||[]).push(String(c.value)); });
+  for(const pid of Object.keys(by)){
+    try{ const d=await planCall({act:'done',item_ids:by[pid],booking_id:String(bookingId)}); if(d.ok&&d.plan) putPlan(key,d.plan); else toast(tpErr(d),true); }
+    catch(ex){ if(ex.message!=='unauthorized') toast(t('toastActionFailed'),true); }
+  }
+}
+
 let myPhoto=null;
 function paintAvatar(){ const av=$("#userAvatar"); if(!av) return; if(myPhoto&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(myPhoto)) av.innerHTML=`<img src="${myPhoto}" alt="">`; else{ const u=getUser()||{}; av.textContent=(u.name||u.email||"?").trim().charAt(0).toUpperCase(); } }
 async function loadMyPhoto(){
