@@ -1,9 +1,10 @@
-const CACHE_NAME = "gdc-dashboard-v87";
+const CACHE_NAME = "gdc-dashboard-v88";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./assets/logo-192.jpg",
+  "./assets/logo-tile.png",
   "./assets/logo-512.jpg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
