@@ -46,7 +46,7 @@ html,body{background:#FFFFFF;margin:0}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px;touch-action:pan-x pan-y}
 body{color:var(--text);font-family:var(--font);font-weight:400;font-size:var(--fs-body);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -307,7 +307,7 @@ footer.site img{height:72px;width:auto}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Guarantee Dental Center"><img src="assets/logo-gold.png" alt="Guarantee Dental Center" width="159" height="200"></a>
-    <nav class="links" aria-label="القائمة">
+    <nav class="links" aria-label="القائمة" data-en-al="Menu">
       <a href="#services" data-en="Treatments">الخدمات</a>
       <a href="#results" data-en="Results">النتائج</a>
       <a href="#doctors" data-en="Doctors">الأطباء</a>
@@ -340,10 +340,10 @@ footer.site img{height:72px;width:auto}
 
     <div class="hero-visual rv" style="--d:.25s">
       <div class="ba" id="heroBA" style="--p:50%">
-        <img src="assets/ba-0-before.webp" alt="قبل العلاج" width="900" height="600" fetchpriority="high">
-        <img class="after" src="assets/ba-0-after.webp" alt="بعد العلاج: ابتسامة هوليوود" width="900" height="600" fetchpriority="high">
+        <img src="assets/ba-0-before.webp" alt="قبل العلاج" data-en-al="Before treatment" width="900" height="600" fetchpriority="high">
+        <img class="after" src="assets/ba-0-after.webp" alt="بعد العلاج: ابتسامة هوليوود" data-en-al="After treatment: Hollywood Smile" width="900" height="600" fetchpriority="high">
         <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
-        <input type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد">
+        <input type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد" data-en-al="Compare before and after">
       </div>
       <div class="cap"><span data-en="A real case from our centres">حالة حقيقية من مراكزنا</span><span data-en="Drag to compare">اسحب للمقارنة</span></div>
     </div>
@@ -406,20 +406,20 @@ footer.site img{height:72px;width:auto}
     <div class="res-grid">
       <div class="rv">
         <div class="ba" id="galBA" style="--p:50%">
-          <img id="galB" src="assets/ba-1-11-before.webp" alt="قبل العلاج" width="900" height="600">
-          <img id="galA" class="after" src="assets/ba-1-11-after.webp" alt="بعد العلاج" width="900" height="600">
+          <img id="galB" src="assets/ba-1-11-before.webp" alt="قبل العلاج" data-en-al="Before treatment" width="900" height="600">
+          <img id="galA" class="after" src="assets/ba-1-11-after.webp" alt="بعد العلاج" data-en-al="After treatment" width="900" height="600">
           <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
-          <input type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد">
+          <input type="range" min="0" max="100" value="50" aria-label="قارن قبل وبعد" data-en-al="Compare before and after">
         </div>
       </div>
       <div class="rv" style="--d:.15s">
         <div class="thumbs" id="thumbs">
-          <button class="thumb" type="button" aria-pressed="true" data-k="1-11" aria-label="حالة 1"><img src="assets/ba-1-11-after.webp" alt="" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="2" aria-label="حالة 2"><img src="assets/ba-2-after.webp" alt="" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="5-6" aria-label="حالة 3"><img src="assets/ba-5-6-after.webp" alt="" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="3-7" aria-label="حالة 4"><img src="assets/ba-3-7-after.webp" alt="" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="7-3" aria-label="حالة 5"><img src="assets/ba-7-3-after.webp" alt="" decoding="async" width="900" height="600"></button>
-          <button class="thumb" type="button" aria-pressed="false" data-k="0" aria-label="حالة 6"><img src="assets/ba-0-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="true" data-k="1-11" aria-label="حالة 1" data-en-al="Case 1"><img src="assets/ba-1-11-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="2" aria-label="حالة 2" data-en-al="Case 2"><img src="assets/ba-2-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="5-6" aria-label="حالة 3" data-en-al="Case 3"><img src="assets/ba-5-6-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="3-7" aria-label="حالة 4" data-en-al="Case 4"><img src="assets/ba-3-7-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="7-3" aria-label="حالة 5" data-en-al="Case 5"><img src="assets/ba-7-3-after.webp" alt="" decoding="async" width="900" height="600"></button>
+          <button class="thumb" type="button" aria-pressed="false" data-k="0" aria-label="حالة 6" data-en-al="Case 6"><img src="assets/ba-0-after.webp" alt="" decoding="async" width="900" height="600"></button>
         </div>
         <p class="res-note" data-en="<strong>Every case is different.</strong> Your doctor will explain what suits your teeth at your first visit."><strong>كل حالة مختلفة.</strong> يشرح لك الطبيب ما يناسب أسنانك في الزيارة الأولى.</p>
       </div>
@@ -445,7 +445,7 @@ footer.site img{height:72px;width:auto}
       <div class="doc"><div class="mono">أ</div><h3 data-en="Dr. Osama Elewa">د. أسامة عليوة</h3><p data-en="Dentist">طبيب أسنان</p></div>
       <div class="doc"><div class="mono">ع</div><h3 data-en="Dr. Ammar Abdelrahman">د. عمار عبد الرحمن</h3><p data-en="General dentist">طبيب أسنان عام</p></div>
       <div class="doc"><div class="mono">م</div><h3 data-en="Dr. Mayada Hamdy">د. ميادة حمدي</h3><p data-en="Dentist">طبيبة أسنان</p></div>
-      <div class="doc"><div class="mono">G</div><h3 data-en="Your visit">زيارتك القادمة</h3><p data-en="Call 15723 and we’ll match you with the right specialist."><a href="tel:15723" style="color:var(--gold-hi)">اتصل بـ 15723</a> ونوجّهك للطبيب المناسب لحالتك.</p></div>
+      <div class="doc"><div class="mono">G</div><h3 data-en="Your visit">زيارتك القادمة</h3><p data-en="Call 15723 and we’ll match you with the right specialist."><a href="tel:15723" style="color:var(--gold-text)">اتصل بـ 15723</a> ونوجّهك للطبيب المناسب لحالتك.</p></div>
     </div>
   </div>
 </section>
@@ -679,7 +679,15 @@ footer.site img{height:72px;width:auto}
     form.reset();lastBooking=null;box.classList.remove('ok');form.querySelectorAll('.f.bad').forEach(function(f){f.classList.remove('bad')});form.elements['name'].focus();
   });
 
+  // a treatment card opens the form with that treatment already chosen
+  document.querySelectorAll('a.svc').forEach(function(a){
+    var v=a.querySelector('b span').textContent.trim();
+    a.addEventListener('click',function(){var sel=document.getElementById('bService');sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}))});
+  });
+
   // language
+  var als=document.querySelectorAll('[data-en-al]');
+  als.forEach(function(n){n.dataset.arAl=n.getAttribute(n.alt?'alt':'aria-label')});
   var nodes=document.querySelectorAll('[data-en]');
   nodes.forEach(function(n){n.dataset.ar=n.innerHTML});
   var btn=document.getElementById('lang'),lang='ar';
@@ -688,6 +696,7 @@ footer.site img{height:72px;width:auto}
     document.documentElement.lang=l;document.documentElement.dir=en?'ltr':'rtl';
     nodes.forEach(function(n){n.innerHTML=en?n.dataset.en:n.dataset.ar});
     btn.textContent=en?'عربي':'EN';
+    als.forEach(function(n){n.setAttribute(n.alt?'alt':'aria-label',en?n.dataset.enAl:n.dataset.arAl)});
     phs.forEach(function(n){n.placeholder=en?n.dataset.enPh:n.dataset.ph});
     fillDays();
     document.querySelectorAll('.f.bad').forEach(function(f){showErr(f)});

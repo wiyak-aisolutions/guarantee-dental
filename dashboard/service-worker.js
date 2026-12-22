@@ -1,4 +1,4 @@
-const CACHE_NAME = "gdc-dashboard-v86";
+const CACHE_NAME = "gdc-dashboard-v87";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -54,7 +54,7 @@ self.addEventListener("fetch", (event) => {
 // A push arrives with no content (nothing private travels through the push service): show a short note.
 self.addEventListener("push", (event) => {
   event.waitUntil(self.registration.showNotification("Guarantee Dental Center", {
-    body: "جديد في اللوحة: حجز أو ليد أو محادثة",
+    body: "جديد في الـ Dashboard: حجز أو ليد أو محادثة",
     icon: "assets/logo-192.jpg", badge: "assets/logo-192.jpg",
     tag: "gdc-new", renotify: true, lang: "ar", dir: "rtl", vibrate: [120, 60, 120], data: { section: "home" }
   }));
