@@ -2858,7 +2858,7 @@ html[data-theme] .chat-pick{flex:1;display:flex;flex-direction:column;align-item
 html[data-theme] .m-bottomnav button{position:relative}
 html[data-theme] .m-bottomnav .nav-count{position:absolute;top:4px;inset-inline-end:18%;margin:0;min-width:18px;height:18px;font-size:12px;padding:0 4px}
 @media (max-width:860px){
-  html[data-theme] .chat-wrap{grid-template-columns:1fr;height:calc(100dvh - 176px);min-height:0}
+  html[data-theme] .chat-wrap{grid-template-columns:1fr;height:calc(100dvh - 176px - env(safe-area-inset-top,0px));min-height:0}
   html[data-theme] .chat-wrap .chat-thread-card{display:none}
   html[data-theme] .chat-wrap.open-thread .chat-list-card{display:none}
   html[data-theme] .chat-wrap.open-thread .chat-thread-card{display:flex}
@@ -3406,7 +3406,9 @@ html[data-theme="dark"] body:not(#_) .main::before{background:#0E0D10!important}
 @media (max-width:860px){html[data-theme] body:not(#_) #finBranches td:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important}}
 
 /* v70: phone top bar lines up with the cards under it */
-@media (max-width:860px){html[data-theme] body:not(#_) .main>.m-topbar{margin:8px 0 10px!important}}
+@media (max-width:860px){html[data-theme] body:not(#_) .main>.m-topbar{margin:calc(env(safe-area-inset-top,0px) + 8px) 0 10px!important}}
+/* v89: the installed iPhone app reports no notch space and iOS blurs the first strip under the clock, so the bar starts lower there */
+@supports (-webkit-touch-callout:none){@media (max-width:860px) and (display-mode:standalone){html[data-theme] body:not(#_) .main>.m-topbar{margin-top:calc(env(safe-area-inset-top,0px) + 30px)!important}html[data-theme] body:not(#_) .m-fab{top:calc(100px + env(safe-area-inset-top,0px))!important}html[data-theme] .chat-wrap{height:calc(100dvh - 198px - env(safe-area-inset-top,0px))}}}
 
 /* v71: liquid glass on the phone bars. Clear, strongly refracting capsule with a lit rim; the active tab is a tinted glass bubble. */
 @media (max-width:860px){
