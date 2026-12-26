@@ -1,4 +1,4 @@
-const CACHE_NAME = "gdc-dashboard-v89";
+const CACHE_NAME = "gdc-dashboard-v90";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,9 @@ const SHELL_ASSETS = [
   "./assets/icon-512.png",
   "./assets/icon-maskable-512.png",
   "./assets/apple-touch-icon.png",
+  "./assets/whatsapp.png",
+  "./assets/instagram.png",
+  "./assets/messenger.png",
   "./assets/wy-horizontal.png",
   "./assets/wy-horizontal-white.png"
 ];
